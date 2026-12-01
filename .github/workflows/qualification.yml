@@ -16,13 +16,21 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - run: npm test
+      - run: |
+          mkdir -p renders
+          set -o pipefail
+          npm test | tee renders/tests.log
       - run: npm run build
-      - run: npm run qualify
-      - run: node tools/patchbay.mjs benchmark --seconds 3 --out renders/benchmark.json
+      - run: node tools/qualify.mjs --duration 8 --out renders/qualification.json
+      - run: node tools/longform.mjs --out renders/longform.json
+      - run: node tools/audit-macros.mjs --out renders/macro-audit.json
+      - run: node tools/benchmark-suite.mjs --out renders/benchmark.json
       - run: node tools/patchbay.mjs render glasshouse --duration 20 --out renders/glasshouse.wav
       - run: node tools/patchbay.mjs render rust-circuit --duration 20 --out renders/rust-circuit.wav
       - run: node tools/patchbay.mjs render clockwork-orchard --duration 20 --out renders/clockwork-orchard.wav
+      - name: Record durable qualification evidence
+        if: always()
+        run: node tools/ci-record.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -73,6 +81,9 @@ jobs:
       - name: Exercise the musical editor
         if: ${{ !cancelled() && steps.server.outcome == 'success' }}
         run: node tools/browser-smoke.mjs --browser ${{ matrix.browser }} --out renders/product-${{ matrix.browser }}.json
+      - name: Record browser reports and review images
+        if: always()
+        run: node tools/ci-record.mjs --browser ${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
