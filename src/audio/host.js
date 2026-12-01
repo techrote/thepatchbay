@@ -76,7 +76,8 @@ export class AudioHost {
     const context = new Context({ latencyHint: "interactive" });
     this.context = context;
     let node = null,
-      master = null;
+      master = null,
+      startupTimer;
     try {
       if (!context.audioWorklet)
         throw new Error(
@@ -84,11 +85,24 @@ export class AudioHost {
         );
       // Resume is invoked while a Play gesture is still on the stack when possible.
       const resume = this.desiredPlaying ? context.resume() : Promise.resolve();
-      await Promise.all([
-        resume,
-        context.audioWorklet.addModule(
-          new URL("./processor.js", import.meta.url),
-        ),
+      await Promise.race([
+        Promise.all([
+          resume,
+          context.audioWorklet.addModule(
+            new URL("./processor.js", import.meta.url),
+          ),
+        ]),
+        new Promise((_, reject) => {
+          startupTimer = setTimeout(
+            () =>
+              reject(
+                new Error(
+                  "Audio initialization did not complete within 10 seconds. Check the browser audio permission and output device, then press Play to retry.",
+                ),
+              ),
+            10000,
+          );
+        }),
       ]);
       if (this.disposed || this.context !== context)
         throw new Error("Audio initialization was cancelled.");
@@ -151,6 +165,8 @@ export class AudioHost {
         this.node = this.master = null;
       }
       throw error;
+    } finally {
+      clearTimeout(startupTimer);
     }
   }
 

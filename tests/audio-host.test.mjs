@@ -209,6 +209,36 @@ test("module initialization failure closes resources and permits retry", async (
   assert.equal(b.host.playing, true);
 });
 
+test("a stalled audio resume times out, closes resources and permits a fresh Play", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const resume = deferred(),
+    options = { resume },
+    b = browser(t, options),
+    playing = b.host.play(patch("stalled")),
+    rejected = assert.rejects(playing, /Audio initialization.*10 seconds/);
+  t.mock.timers.tick(9999);
+  await tick();
+  assert.equal(b.contexts[0].closed, 0);
+  assert.equal(b.host.playing, false);
+  t.mock.timers.tick(1);
+  await rejected;
+  assert.equal(b.contexts[0].state, "closed");
+  assert.equal(b.host.context, null);
+  assert.equal(b.host.node, null);
+  assert.equal(b.host.initializing, null);
+  assert.equal(b.host.desiredPlaying, false);
+  options.resume = null;
+  assert.equal(await b.host.play(patch("recovered")), true);
+  const current = b.host.context;
+  resume.resolve();
+  await tick();
+  assert.equal(b.host.context, current);
+  assert.equal(b.contexts.length, 2);
+  assert.equal(b.nodes.length, 1);
+  assert.equal(b.host.patch.metadata.name, "recovered");
+  assert.equal(b.host.playing, true);
+});
+
 test("disposal during initialization prevents resurrection and rejects later use", async (t) => {
   const module = deferred(),
     b = browser(t, { module }),

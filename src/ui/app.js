@@ -41,7 +41,7 @@ function initialize(){
   requestAnimationFrame(drawMonitor);
   document.title=`${patch.metadata.name} — PATCHBAY`;
   // A read-only snapshot surface for browser qualification and user exploration.
-  Object.defineProperty(window,'PATCHBAY',{value:Object.freeze({version:ENGINE_VERSION,getPatch:()=>clone(patch),validate:()=>validatePatch(patch),getState:()=>({playing:state.playing,sampleRate:state.sampleRate,frame:state.frame})}),configurable:false});
+  Object.defineProperty(window,'PATCHBAY',{value:Object.freeze({version:ENGINE_VERSION,getPatch:()=>clone(patch),validate:()=>validatePatch(patch),getState:()=>({playing:state.playing,sampleRate:state.sampleRate,frame:state.frame,busy:state.busy,contextState:host.context?.state??null,contextTime:host.context?.currentTime??null,pendingCommands:host.pending?.size??0})}),configurable:false});
 }
 
 function buildShell(){
@@ -218,6 +218,7 @@ async function importFile(){
 }
 
 function renderInspector(){
+  lastPlayhead=-1;
   refs.inspector.replaceChildren();
   if(state.cable){renderCableInspector();return;}
   if(state.selection.size>1){
@@ -506,7 +507,7 @@ function clearPlayheads(){lastPlayhead=-1;for(const cell of refs.inspector.query
 function updatePlayhead(beat){
   const grid=refs.inspector.querySelector('.step-grid');if(!grid)return;
   const sequence=patch.nodes.find(node=>node.id===grid.dataset.node),connection=patch.connections.find(c=>c.to.node===sequence?.id&&c.to.port==='clock'),clock=patch.nodes.find(node=>node.id===connection?.from.node);
-  if(clock?.type!=='clock'||sequence.params.direction==='random'||clock.params.swing>0||state.tempoEdited)return;
+  if(clock?.type!=='clock'||sequence.params.direction==='random'||clock.params.swing>0||state.tempoEdited){if(lastPlayhead!==-1)clearPlayheads();return;}
   const length=sequence.params.pattern.length,index=Math.floor(Math.max(0,beat-(clock.params.phase||0))*clock.params.division);
   let step=index%length;if(sequence.params.direction==='reverse')step=length-1-step;else if(sequence.params.direction==='pendulum'){const pos=index%Math.max(1,2*length-2);step=pos<length?pos:2*length-2-pos;}
   if(lastPlayhead===step)return;lastPlayhead=step;for(const cell of grid.children)cell.classList.toggle('playhead',Number(cell.dataset.step)===step);

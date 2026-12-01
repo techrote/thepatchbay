@@ -49,6 +49,15 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Start clocked virtual audio output
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1 --log-target=file:/tmp/patchbay-pulse.log
+          pactl load-module module-null-sink sink_name=patchbay rate=48000 channels=2
+          pactl set-default-sink patchbay
+          pactl info
+          pactl list short sinks
       - name: Start local instrument server
         id: server
         run: |

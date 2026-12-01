@@ -134,13 +134,16 @@ try {
           ),
         ),
       ]);
+    let hostPhase = "stop during initialization";
     try {
       const pending = host.play(getFactoryPatch("glasshouse"));
       host.stop();
       const cancelled = await timeout(pending);
       results.host.stopDuringInitialization =
         cancelled === false && !host.playing;
+      hostPhase = "start live playback";
       await timeout(host.play(getFactoryPatch("rust-circuit")));
+      hostPhase = "receive live telemetry";
       const started = Date.now();
       while (!meters.some((m) => m.peak > 0) && Date.now() - started < 2000)
         await new Promise((resolve) => setTimeout(resolve, 25));
@@ -155,12 +158,14 @@ try {
             m.waveform.every(Number.isFinite),
         );
       const count = meters.length;
+      hostPhase = "stop and suppress stale telemetry";
       host.stop();
       await new Promise((resolve) => setTimeout(resolve, 120));
       results.host.staleTelemetrySuppressed =
         meters.length === count + 1 &&
         meters.at(-1).peak === 0 &&
         !host.playing;
+      hostPhase = "apply latest transport intent";
       const first = host.play(getFactoryPatch("glasshouse")),
         latest = host.loadPatch(getFactoryPatch("clockwork-orchard")),
         completed = await timeout(Promise.all([first, latest]));
@@ -170,6 +175,7 @@ try {
         host.patch.metadata.id === "clockwork-orchard" &&
         host.playing;
       host.stop();
+      hostPhase = "render WAV in worker";
       const rendered = await timeout(
         host.render(getFactoryPatch("glasshouse"), {
           duration: 1,
@@ -195,6 +201,17 @@ try {
         errors.length === 0;
     } catch (error) {
       results.host.error = error.message;
+      results.host.failedPhase = hostPhase;
+      results.host.diagnostics = {
+        contextState: host.context?.state ?? null,
+        contextTime: host.context?.currentTime ?? null,
+        sampleRate: host.context?.sampleRate ?? null,
+        initializing: Boolean(host.initializing),
+        processorCreated: Boolean(host.node),
+        playing: host.playing,
+        desiredPlaying: host.desiredPlaying,
+        errors,
+      };
       results.host.pass = false;
     } finally {
       await host.dispose();
