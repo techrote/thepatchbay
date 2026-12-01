@@ -3,10 +3,11 @@ import { dirname, resolve } from 'node:path';
 import { FACTORY_PATCHES } from '../src/factory/index.js';
 import { validatePatch } from '../src/engine/patch.js';
 import { qualifyPatch, environment } from './lab.mjs';
+import { engineFingerprint } from './provenance.mjs';
 
 const args=process.argv.slice(2),option=(key,fallback)=>args.includes(key)?args[args.indexOf(key)+1]:fallback;
 const duration=Number(option('--duration','6')),out=option('--out','renders/qualification.json');
-const report={mission:'PATCHBAY-GENESIS-001',generated:new Date().toISOString(),environment:environment(),duration,results:[]};
+const report={mission:'PATCHBAY-GENESIS-001',generated:new Date().toISOString(),environment:environment(),source:engineFingerprint(),duration,results:[]};
 for(const patch of FACTORY_PATCHES) {
   const validation=validatePatch(patch);
   if(!validation.ok){report.results.push({id:patch.metadata.id,pass:false,errors:validation.errors});console.log(`FAIL ${patch.metadata.id}: ${validation.errors.join('; ')}`);continue;}

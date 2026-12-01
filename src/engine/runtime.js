@@ -88,7 +88,7 @@ export class GraphEngine {
   }
 
   setParam(nodeId, name, value) {
-    const record = this.byId.get(nodeId), definition = record?.def.params[name];
+    const record = this.byId.get(nodeId), definition = record&&Object.hasOwn(record.def.params,name)?record.def.params[name]:undefined;
     if (!record || !definition) throw new Error(`Unknown parameter ${nodeId}.${name}.`);
     if (typeof definition.default === 'number') {
       if (!Number.isFinite(value)) throw new Error('Parameter value must be finite.');
@@ -126,7 +126,11 @@ export class GraphEngine {
         g.buffer.fill(0,0,length);
         for (const route of g.routes) for (let i=0;i<length;i++) g.buffer[i] += route.buffer[i]*route.gain;
         const bound=g.domain==='control'?1e6:64;
-        for(let i=0;i<length;i++)g.buffer[i]=clamp(g.buffer[i],-bound,bound);
+        for(let i=0;i<length;i++){
+          const value=g.buffer[i];
+          if(!Number.isFinite(value)){g.buffer[i]=0;this.stats.nonFinite++;}
+          else if(Math.abs(value)>bound){g.buffer[i]=clamp(value,-bound,bound);this.stats.boundedSamples++;}
+        }
       }
     }
   }

@@ -30,6 +30,8 @@ test('negative scale degrees and fractional MIDI preserve musical pitch', () => 
   assert.equal(quantizeMidi(61.2, 60, custom), 61.5);
   assert.equal(degreeToMidi(5, 60, custom, 19), 79);
   assert.deepEqual(getScale('custom', 'bad, -5, 1200, 0, 0, 300'), [0, 3]);
+  assert.equal(degreeToMidi(1, 48, getScale('major', '', 2400), 24), 52);
+  assert.equal(degreeToMidi(7, 48, getScale('major', '', 2400), 24), 72);
 });
 
 test('voice leading reduces aggregate movement without changing pitch classes', () => {
@@ -81,6 +83,11 @@ test('ratchets survive block boundaries, retain durations and remain ordered', (
   assert.deepEqual(result.map(e => e.frame), [120, 320, 520, 720]);
   assert.ok(result.every(e => Math.abs(e.duration - 0.02) < 1e-12 && e.note === 60));
 });
+test('very slow clock gates stay within runtime note-duration limits', () => {
+  const r = rig('sequencer', { gate: 8, probability: 1 });
+  const events = r.step(0, { clock: [{ offset: 0, interval: 24, value: 1, index: 0 }] }).out;
+  assert.equal(events.length, 1); assert.equal(events[0].duration, 120);
+});
 
 test('strummed chord notes cross blocks without loss', () => {
   const r = rig('chord', { quality: 'major', strum: 20, voiceLeading: 'off' }), result = [];
@@ -96,6 +103,13 @@ test('arpeggiator observes chord updates before simultaneous clock ticks', () =>
   const notes = [60, 64, 67].map(note => ({ offset: 0, note })).concat([62, 65, 69].map(note => ({ offset: 75, note })));
   const clock = [0, 50, 100].map((offset, index) => ({ offset, index, value: 1, interval: 0.1 }));
   assert.deepEqual(r.step(0, { notes, clock }).out.map(e => e.note), [60, 64, 69]);
+});
+test('arpeggiator starting root responds to live edits before chord capture', () => {
+  const r = rig('arpeggiator', { root: 60, octaves: 1 });
+  const tick = { offset: 0, index: 0, value: 1, interval: 0.1 };
+  assert.equal(r.step(0, { clock: [tick] }).out[0].note, 60);
+  r.params.root = 72;
+  assert.equal(r.step(128, { clock: [{ ...tick, index: 1 }] }).out[0].note, 75);
 });
 
 function generated(type, seed, overrides = {}, ticks = 160) {
@@ -118,6 +132,17 @@ test('locked memory loom repeats its register cycle', () => {
   const notes = generated('shiftRegister', 17, { length: 12, mutation: 0, density: 1 }, 36);
   assert.deepEqual(notes.slice(0, 12), notes.slice(12, 24));
   assert.deepEqual(notes.slice(12, 24), notes.slice(24));
+});
+test('short shift registers retain a usable pitch range', () => {
+  const notes = generated('shiftRegister', 17, { length: 4, mutation: 0, density: 1, range: 14 }, 16);
+  assert.ok(new Set(notes).size > 1);
+  assert.ok(Math.max(...notes) > 55);
+});
+test('zero velocity is preserved by note generation and chord expansion', () => {
+  const sequence = rig('sequencer', { probability: 1 });
+  assert.equal(sequence.step(0, { clock: [{ offset: 0, index: 0, value: 0, interval: 0.1 }] }).out[0].velocity, 0);
+  const chord = rig('chord');
+  assert.ok(chord.step(0, { in: [{ offset: 0, note: 60, velocity: 0, duration: 0.1 }] }).out.every(e => e.velocity === 0));
 });
 test('remembered notes respect live changes to walk bounds', () => {
   const r = rig('randomWalk', { root: 48, low: -7, high: 0, memory: 1, probability: 1 });

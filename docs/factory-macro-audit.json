@@ -429,6 +429,86 @@
         "minRmsDb": -48.7777715702699,
         "maxRmsDb": -16.03170630573336,
         "maxSampleStep": 0.5337398946285248
+      },
+      "currentPatchSHA256": "45063ffa7c0bab40e20984d3f544a7ad5b13fc3ac61fd5815a401f615fb8b9bf",
+      "patchEquivalence": {
+        "date": "2026-12-01",
+        "change": "Compact two-row node positions only.",
+        "originalPatchSHA256": "2049c1450a7f0a1adfa4c0b879e0c5c6e88a2be07b434d6f23fc3967cc7a7488",
+        "currentPatchSHA256": "45063ffa7c0bab40e20984d3f544a7ad5b13fc3ac61fd5815a401f615fb8b9bf",
+        "verification": "The exact original document hash was reconstructed and checked, then original/current documents rendered across every audited macro case. All 17 PCM WAV byte hashes match in the current engine.",
+        "sampleRate": 48000,
+        "duration": 4,
+        "cases": [
+          {
+            "label": "default",
+            "wavSHA256": "93518332d5d20a5f85f871ea5fa11406dfb1e6d98c0548a5fa23a5f25257317d"
+          },
+          {
+            "label": "0000",
+            "wavSHA256": "2c8f166a4cbb051820a4a164e765e3d5b273ed638def57dc6a1035919da4acca"
+          },
+          {
+            "label": "0001",
+            "wavSHA256": "252411d5edbb115981eaf24f44ea291adaa11faa064d6bf90d7a4680d9894fb7"
+          },
+          {
+            "label": "0010",
+            "wavSHA256": "6d4008acca5c3fc4c3b5e9ad32a6eed3e80bbdb2383c6cf02bdca99a59caabf2"
+          },
+          {
+            "label": "0011",
+            "wavSHA256": "1168b3e2036bf4cfce9af4611e625cc6447658ca25b514815539c53291547510"
+          },
+          {
+            "label": "0100",
+            "wavSHA256": "bc54b045886372cc5af32c6e3adb3458db5df45efd2987e841f36d8a72ebc9db"
+          },
+          {
+            "label": "0101",
+            "wavSHA256": "f0eb0d5c225d4a4500dd6a9a57c1031cad4dbc726891b4489a8784a5f3487a53"
+          },
+          {
+            "label": "0110",
+            "wavSHA256": "035f5abfd1ddaa1e949c6e32f04267085eee17ea7cc05f7f968835918b0e430b"
+          },
+          {
+            "label": "0111",
+            "wavSHA256": "b837192ddbfd5ae384de459479d52ec1117ba76875a043a32867dba2bb5f16bc"
+          },
+          {
+            "label": "1000",
+            "wavSHA256": "c3e579686a995a058e1d3ac777f6cdc533744dca04e27a124d467b347b16775e"
+          },
+          {
+            "label": "1001",
+            "wavSHA256": "1db6ca00acf325ef820388fcd063e57fed6a2dc42ec58f2969e2d0422470d6e5"
+          },
+          {
+            "label": "1010",
+            "wavSHA256": "110dff71fed34d26e930dff93097e7932e1993ff05907174203df5281752912b"
+          },
+          {
+            "label": "1011",
+            "wavSHA256": "153521fbf68de5417fcbcfbcb7c28f9740eff06ee24bf0936749cdffe47e7b8f"
+          },
+          {
+            "label": "1100",
+            "wavSHA256": "81c5d4f0bd78b7baf56873a1fd6fd8bcb4c21346ba11dc281a5074827835e22e"
+          },
+          {
+            "label": "1101",
+            "wavSHA256": "ac210cdefa48caf18cb1ec427555af495e5021c545648e6568cf2472819378fd"
+          },
+          {
+            "label": "1110",
+            "wavSHA256": "57a48009a387d0db83085a73e1632a7c420b4058e6b4ccad39174234bce2aa6e"
+          },
+          {
+            "label": "1111",
+            "wavSHA256": "caa26f4453b82b2966c80f5847640f15506f3f07b1585d787c7826ee8430bf44"
+          }
+        ]
       }
     },
     {
@@ -5517,6 +5597,86 @@
         "minRmsDb": -35.33658292022685,
         "maxRmsDb": -14.69838164879371,
         "maxSampleStep": 0.8956452906131744
+      },
+      "currentPatchSHA256": "463c0bb871fcefa5ab366eee7c576a3b48d478078bd98d99002e0dd92ff437ae",
+      "patchEquivalence": {
+        "date": "2026-12-01",
+        "change": "Description clarified to match implemented stereo room reflections.",
+        "originalPatchSHA256": "0ce7daf098c0e34d0915d22d95e157c3cced3d31368fdb146f4d4bd9ec7e7942",
+        "currentPatchSHA256": "463c0bb871fcefa5ab366eee7c576a3b48d478078bd98d99002e0dd92ff437ae",
+        "verification": "The exact original document hash was reconstructed and checked, then original/current documents rendered across every audited macro case. All 17 PCM WAV byte hashes match in the current engine.",
+        "sampleRate": 48000,
+        "duration": 4,
+        "cases": [
+          {
+            "label": "default",
+            "wavSHA256": "40b345074857ae4e1deafc58eac7a166bc7280ab581f431166ab776057a9d333"
+          },
+          {
+            "label": "0000",
+            "wavSHA256": "135d1297ec347799591719576645e3484f9ba37c30258b15760e24d958a88ab6"
+          },
+          {
+            "label": "0001",
+            "wavSHA256": "415b95dd40a2de76d5f2498f13a4e658d5d13b7223795762b3657d8c4f128735"
+          },
+          {
+            "label": "0010",
+            "wavSHA256": "f7268222f908d943b5fb52bdbfd61fc882fa453499874bac5f005ab5c65665be"
+          },
+          {
+            "label": "0011",
+            "wavSHA256": "83a0855fbed4a5ee3e24989d959ba435baf1950bd2824e0e2bd5291e92c8a455"
+          },
+          {
+            "label": "0100",
+            "wavSHA256": "853c41834694ac031e929efb482136303aac07920e9c2a7c8da3c90a04df00ab"
+          },
+          {
+            "label": "0101",
+            "wavSHA256": "3fe89b79e1df5dc18a61d7a95fff77071abe7fc6da61791cf914778c9bf4ad7a"
+          },
+          {
+            "label": "0110",
+            "wavSHA256": "043b9b44b5da712770eff0f60131886612356ff524d277a9250b4d26c4a4177e"
+          },
+          {
+            "label": "0111",
+            "wavSHA256": "d675d03f1637b470ca671b4180337592fd9b79565d6a65d41e6010a570bb4de5"
+          },
+          {
+            "label": "1000",
+            "wavSHA256": "7f9311cd6e0445c0db2840409b910c6882ea1d4addb7c14381d2945d8fd27ce2"
+          },
+          {
+            "label": "1001",
+            "wavSHA256": "7a1272c34d6d49c94e9a153ce69113a08e92a6a7e353d98e7c7fb2ded91f595f"
+          },
+          {
+            "label": "1010",
+            "wavSHA256": "0a8009bbadc9496c4cadd842692cc441d48dea8560e991c91da52989524d00fa"
+          },
+          {
+            "label": "1011",
+            "wavSHA256": "ec05138424898fc75a584b328598ad5eb576a6e81f0f969b62f04a68c126bb76"
+          },
+          {
+            "label": "1100",
+            "wavSHA256": "f561e1e568248c561557a4e4654cf1899286a9d819507631c4710f3ff90ff04c"
+          },
+          {
+            "label": "1101",
+            "wavSHA256": "5916fd767b11e3e066b4880c837f5e37a5fe396d9b8720b7dc640efbadbc7779"
+          },
+          {
+            "label": "1110",
+            "wavSHA256": "03e289f5dc9c3c1534e37867bb1b9dfef866ab85e24fff6a2d18ce4e17cab487"
+          },
+          {
+            "label": "1111",
+            "wavSHA256": "73a755aa83ba48a2feae0bf7fdca7545f8aaecaad1b4989b23a0d1e13f912a64"
+          }
+        ]
       }
     },
     {

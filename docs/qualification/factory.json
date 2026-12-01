@@ -1,0 +1,1675 @@
+{
+  "mission": "PATCHBAY-GENESIS-001",
+  "generated": "2026-12-01T01:06:34.052Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "engine": "0.1.0",
+    "note": "Hosted CPU measurements; not owner hardware or audio-device latency."
+  },
+  "source": {
+    "sha256": "4a3170faea65910af1bcd4f4be5ea0511db68cf6850495427ecb2e3ce292e3ca",
+    "files": [
+      {
+        "path": "src/audio/dsp.js",
+        "sha256": "f4f2eb5d5dc43af5f793e21c8fb7eec0e56d5a2250d0f8d8dfe51b6cf831e1b9"
+      },
+      {
+        "path": "src/composition/harmony.js",
+        "sha256": "80f7a8e6265defc383d417b1dfdc535a3b6f94b7e574ca8e14c1f3ec1058fcb7"
+      },
+      {
+        "path": "src/composition/nodes.js",
+        "sha256": "c5baf3591bdbd244f0ab69c0af1897d65151daf963bff61dbae283ca0df61edd"
+      },
+      {
+        "path": "src/engine/analysis.js",
+        "sha256": "49a7ab36080aad9e68471e0aae82d8b5d18864fa7da4004e5b56e9a2a8835d49"
+      },
+      {
+        "path": "src/engine/math.js",
+        "sha256": "1acd55833a84795ede8f8ccf2c5fdbf7ff9a7b92d74358d2e3f74a1ce1bcaeeb"
+      },
+      {
+        "path": "src/engine/patch.js",
+        "sha256": "236e7fb1188d5dff05affe6c3923c26442be8f80b630895543c354836a127bc4"
+      },
+      {
+        "path": "src/engine/registry.js",
+        "sha256": "f7bcb0f8a8151478b51d4a9e5ef48b150810a8894fedcaa476bd32db3f94a921"
+      },
+      {
+        "path": "src/engine/render.js",
+        "sha256": "ab162e40c92e3d5936725ed0ff2206d414f8be9d3a229dc58692067a452c14c6"
+      },
+      {
+        "path": "src/engine/runtime.js",
+        "sha256": "12e78f6d996ea0f4c98089d2179e9ca9389222a1fcd408dcaaca27ef1c753634"
+      },
+      {
+        "path": "src/engine/wav.js",
+        "sha256": "69918dedd4d266ffaef4ffd95804d1da04cb10deaac6e707632bcef5b6e59c2d"
+      },
+      {
+        "path": "src/factory/builders.js",
+        "sha256": "384713bbef7a2d7a8a6f17d3b266b146176105a134b63a58ff73097fe64a954a"
+      },
+      {
+        "path": "src/factory/index.js",
+        "sha256": "c4ae92dd23c881206fd25c793a5f3858db361b99b8164e08be4433dc03dcfde2"
+      },
+      {
+        "path": "src/factory/population.js",
+        "sha256": "7b0f21b8631412199361c7ae3e8073d6e7873f7b28119b8ed86e5c1658eef210"
+      }
+    ]
+  },
+  "duration": 8,
+  "results": [
+    {
+      "id": "glasshouse",
+      "name": "Glasshouse",
+      "nodes": 8,
+      "cables": 8,
+      "seed": 2049,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.3847438395023346,
+        "peakDb": -8.296566506813962,
+        "rms": 0.03830753202674264,
+        "rmsDb": -28.334316533135517,
+        "crestFactor": 10.043555905239298,
+        "dc": {
+          "left": 0.000010331667759736808,
+          "right": 0.000009372915425278335
+        },
+        "zeroCrossingsPerSecond": 1934.875,
+        "silenceRatio": 0.0816640625,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.1629037968814373,
+        "transientsPerSecond": 2.625,
+        "stereoCorrelation": 0.9746032215022186,
+        "spectralCentroid": 779.2089291408466,
+        "spectralSpread": 511.8990709419127,
+        "bandEnergy": {
+          "sub": 0.000009733455745399356,
+          "bass": 0.004872410225196062,
+          "lowMid": 0.28802821749284,
+          "mid": 0.677142050891723,
+          "presence": 0.02990326478245631,
+          "air": 0.00004432315203656388
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 37,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.12211707979440689,
+        "rms": 0.06886408919095567
+      },
+      "sha256": {
+        "left": "8b9072e51fc55b6f30940caf870ec34c1da537987fcf2a95ccc606c82d3586a1",
+        "right": "39efe08d07fe3bf06e4793c68c860868181a904f152fbfe0b4bb898f20e2e02f",
+        "wav": "6d0aa20d6c290a785aa08f1cf90545bcafd870487136bb2e2f66eced1eb9e111"
+      },
+      "elapsedMs": 670.9284710000001
+    },
+    {
+      "id": "rust-circuit",
+      "name": "Rust Circuit",
+      "nodes": 8,
+      "cables": 8,
+      "seed": 303,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.23010678589344025,
+        "peakDb": -12.76141147429158,
+        "rms": 0.05181294997986306,
+        "rmsDb": -25.71123360745039,
+        "crestFactor": 4.441105669197961,
+        "dc": {
+          "left": 0.000010117712681888139,
+          "right": 0.000010117712681888139
+        },
+        "zeroCrossingsPerSecond": 196.125,
+        "silenceRatio": 0.0005,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.05855822470039129,
+        "transientsPerSecond": 9.5,
+        "stereoCorrelation": 1,
+        "spectralCentroid": 156.3291511445131,
+        "spectralSpread": 230.2015544412984,
+        "bandEnergy": {
+          "sub": 0.22413181281006753,
+          "bass": 0.6367668156866054,
+          "lowMid": 0.08528334796261891,
+          "mid": 0.05192435966508832,
+          "presence": 0.0018905263074237098,
+          "air": 0.000003137568197261506
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 122,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.18439313769340515,
+        "rms": 0.13571103010798247
+      },
+      "sha256": {
+        "left": "8d18f41358fc16a1f92b1213429549202a7ce18c292813df23a4ad668432b44d",
+        "right": "8d18f41358fc16a1f92b1213429549202a7ce18c292813df23a4ad668432b44d",
+        "wav": "33cf41bbe6d56db3a71ee6e8aed083daaf76798a3fdd6e4a4874fae410c40696"
+      },
+      "elapsedMs": 370.2154180000001
+    },
+    {
+      "id": "clockwork-orchard",
+      "name": "Clockwork Orchard",
+      "nodes": 9,
+      "cables": 9,
+      "seed": 1776,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.20471374690532684,
+        "peakDb": -13.777059853670544,
+        "rms": 0.04498076148955864,
+        "rmsDb": -26.93946393135856,
+        "crestFactor": 4.551140090254963,
+        "dc": {
+          "left": -1.203078749745697e-7,
+          "right": 1.5731133332349174e-7
+        },
+        "zeroCrossingsPerSecond": 956.875,
+        "silenceRatio": 0.0000026041666666666666,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.06475386768579483,
+        "transientsPerSecond": 7.25,
+        "stereoCorrelation": 0.9852463623002691,
+        "spectralCentroid": 485.3462641630986,
+        "spectralSpread": 456.1644516494019,
+        "bandEnergy": {
+          "sub": 0.0000116158939242039,
+          "bass": 0.47516649507212544,
+          "lowMid": 0.2032764894342817,
+          "mid": 0.317041804286451,
+          "presence": 0.004503523028820333,
+          "air": 7.228439828515248e-8
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 140,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.040158141404390335,
+        "rms": 0.025167423734506415
+      },
+      "sha256": {
+        "left": "d35de35291b9ef2e9a31968c9e7778729cf10bd1f500a0c1bd4e13dcdd41445a",
+        "right": "c290a2b5189221a5a09db5339da107f33bb7459559f8cbcb7570cca56899ffe1",
+        "wav": "6af5b4c98c5a71912092caa4a89b26870e877693803c76eb3d822e6640994ddc"
+      },
+      "elapsedMs": 834.291393
+    },
+    {
+      "id": "basalt-engine",
+      "name": "Basalt Engine",
+      "nodes": 10,
+      "cables": 11,
+      "seed": 801,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.635083019733429,
+        "peakDb": -3.94338997745462,
+        "rms": 0.06645391233961662,
+        "rmsDb": -23.54958891519546,
+        "crestFactor": 9.556743875180741,
+        "dc": {
+          "left": 2.3205447959752842e-7,
+          "right": 2.3205447959752842e-7
+        },
+        "zeroCrossingsPerSecond": 10055,
+        "silenceRatio": 0.011130208333333334,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.4173806309700012,
+        "transientsPerSecond": 6.125,
+        "stereoCorrelation": 1,
+        "spectralCentroid": 461.35523763193964,
+        "spectralSpread": 2377.654587160083,
+        "bandEnergy": {
+          "sub": 0.08977077179532994,
+          "bass": 0.8749677341336151,
+          "lowMid": 0.005032972020604715,
+          "mid": 0.0029515015473779277,
+          "presence": 0.003941465292487776,
+          "air": 0.023335555210587448
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 126,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.004681767430156469,
+        "rms": 0.002178938733570612
+      },
+      "sha256": {
+        "left": "e4d083594063b939dd4424fc880db7eeccdd6aa4b227944ecc1c9aaff03da15e",
+        "right": "e4d083594063b939dd4424fc880db7eeccdd6aa4b227944ecc1c9aaff03da15e",
+        "wav": "dca3a1264cbcc62fb2ce011486b52d5c8aa4de8de2a9133520aec192a9da9bb8"
+      },
+      "elapsedMs": 551.6928670000002
+    },
+    {
+      "id": "meridian-bells",
+      "name": "Meridian Bells",
+      "nodes": 7,
+      "cables": 7,
+      "seed": 4102,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.16129164397716522,
+        "peakDb": -15.847762629729656,
+        "rms": 0.03958513763872924,
+        "rmsDb": -28.04935681333005,
+        "crestFactor": 4.074550540891917,
+        "dc": {
+          "left": -9.636849963347017e-7,
+          "right": -7.702975187367696e-7
+        },
+        "zeroCrossingsPerSecond": 4923.375,
+        "silenceRatio": 0.0000026041666666666666,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.13081227242946625,
+        "transientsPerSecond": 3.375,
+        "stereoCorrelation": 0.9677456819256061,
+        "spectralCentroid": 2813.733201951158,
+        "spectralSpread": 1853.985897336926,
+        "bandEnergy": {
+          "sub": 7.341207807125645e-8,
+          "bass": 0.000047887266889800805,
+          "lowMid": 0.08488660081036319,
+          "mid": 0.2794774457796375,
+          "presence": 0.5644064761744004,
+          "air": 0.07118151655663028
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 46,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.05868719518184662,
+        "rms": 0.02655708104852214
+      },
+      "sha256": {
+        "left": "ea3817f17eddb6b0879e8899706348fcb181494c85d03a316270e11b30e930ce",
+        "right": "61bc471d306a08fa0364676dfe34ee16ff989e0c2fd0b12ca8a3933d2a6cd117",
+        "wav": "5fbdbebea7bab73b582a37fd285f3cc87104f652c0eec537709166041d9ad68e"
+      },
+      "elapsedMs": 597.2245849999999
+    },
+    {
+      "id": "driftwood",
+      "name": "Driftwood",
+      "nodes": 9,
+      "cables": 9,
+      "seed": 551,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.3399750292301178,
+        "peakDb": -9.371059604203314,
+        "rms": 0.02559706520932414,
+        "rmsDb": -31.83619650349722,
+        "crestFactor": 13.281797207996972,
+        "dc": {
+          "left": 5.639619373630037e-8,
+          "right": 7.01910416599158e-8
+        },
+        "zeroCrossingsPerSecond": 2799,
+        "silenceRatio": 0.000020833333333333333,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.35953904688358307,
+        "transientsPerSecond": 2,
+        "stereoCorrelation": 0.9874626964832818,
+        "spectralCentroid": 7528.037095983384,
+        "spectralSpread": 7123.038964470111,
+        "bandEnergy": {
+          "sub": 0.00010624313167884783,
+          "bass": 0.028340542584525473,
+          "lowMid": 0.05269139058440619,
+          "mid": 0.24289851693942824,
+          "presence": 0.22884370258784975,
+          "air": 0.4471196041721114
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 121,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.007817566394805908,
+        "rms": 0.003493642589404336
+      },
+      "sha256": {
+        "left": "2e380a4059ac05e87ec3a7f933f3a597fe7617457f8ea2867b3bdb2c97fc402f",
+        "right": "d47715d6a8180aa2578a20f16850ce859583c7f2d87bee888a96d872da300f01",
+        "wav": "0ed27a90fbb4bb7aa4cb7dce4f853b229046b99085599f9567ce229a09610992"
+      },
+      "elapsedMs": 485.4293910000001
+    },
+    {
+      "id": "magnetic-fields",
+      "name": "Magnetic Fields",
+      "nodes": 10,
+      "cables": 12,
+      "seed": 921,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.33772388100624084,
+        "peakDb": -9.428764572157915,
+        "rms": 0.04443557387639206,
+        "rmsDb": -27.04538413269313,
+        "crestFactor": 7.600304250502059,
+        "dc": {
+          "left": -5.664191882704025e-7,
+          "right": -4.5555764550606986e-7
+        },
+        "zeroCrossingsPerSecond": 1774.5,
+        "silenceRatio": 0.03613020833333333,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.10406869277358055,
+        "transientsPerSecond": 4.375,
+        "stereoCorrelation": 0.8173061874462556,
+        "spectralCentroid": 1006.5403280701205,
+        "spectralSpread": 1204.4202505534565,
+        "bandEnergy": {
+          "sub": 0.00001384234335286256,
+          "bass": 0.11571734547857561,
+          "lowMid": 0.0027748790343882462,
+          "mid": 0.7900605303842764,
+          "presence": 0.07333891313471447,
+          "air": 0.018094489624695002
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 146,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.05352499336004257,
+        "rms": 0.023585282321023228
+      },
+      "sha256": {
+        "left": "df3e3cbb483f86fa0196c6a9278106986fd5516b31b3ce900732bd79668bdeb8",
+        "right": "46699f18254889174aec2431fe6e650a50e074fa044c53c5cd1ab99eb8c83a45",
+        "wav": "ebeeaa3ec6976a13ec201379681d39c5a0719dc3d1ecaad771c78b20d219b84d"
+      },
+      "elapsedMs": 1031.8827520000004
+    },
+    {
+      "id": "oxygen-ledger",
+      "name": "Oxygen Ledger",
+      "nodes": 10,
+      "cables": 10,
+      "seed": 711,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.12022726237773895,
+        "peakDb": -18.399940836728184,
+        "rms": 0.03104726332317357,
+        "rmsDb": -30.15953349816956,
+        "crestFactor": 3.872394842865321,
+        "dc": {
+          "left": 0.0000013545385665854106,
+          "right": 8.941565220982004e-7
+        },
+        "zeroCrossingsPerSecond": 561.5,
+        "silenceRatio": 0.00009114583333333334,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.005892458371818066,
+        "transientsPerSecond": 4,
+        "stereoCorrelation": 0.9134797125512447,
+        "spectralCentroid": 243.89120126162177,
+        "spectralSpread": 150.48549352856352,
+        "bandEnergy": {
+          "sub": 0.000008750347561783083,
+          "bass": 0.6678043858149721,
+          "lowMid": 0.28857320849373463,
+          "mid": 0.04360987314075454,
+          "presence": 0.0000037822029625193264,
+          "air": 2.196152989191757e-14
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 6,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.02194400504231453,
+        "rms": 0.009527224806619786
+      },
+      "sha256": {
+        "left": "4773f57d7f7adb8e05edacb7a6a064f1593db4a68ca3fde582242c119aca7386",
+        "right": "f8ac0a70f5bea9b7b1d3f3e34f0d180a153831798504d5fc9683cd6d3d0298c5",
+        "wav": "b7d8ccbd577f22018327cde110f7eb95447c783395406119d51b33dd9e986c02"
+      },
+      "elapsedMs": 1004.5459020000008
+    },
+    {
+      "id": "memory-loom",
+      "name": "Memory Loom",
+      "nodes": 8,
+      "cables": 9,
+      "seed": 4612,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.21134957671165466,
+        "peakDb": -13.499972352675279,
+        "rms": 0.044681766395436,
+        "rmsDb": -26.99739332678345,
+        "crestFactor": 4.730107911159996,
+        "dc": {
+          "left": -2.53734738331494e-7,
+          "right": -4.831924947202119e-7
+        },
+        "zeroCrossingsPerSecond": 603.375,
+        "silenceRatio": 0.0000078125,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.01069612056016922,
+        "transientsPerSecond": 6.625,
+        "stereoCorrelation": 0.9941070095539949,
+        "spectralCentroid": 362.37223558060526,
+        "spectralSpread": 117.185260377669,
+        "bandEnergy": {
+          "sub": 0.00020865233682249064,
+          "bass": 0.09179241787534366,
+          "lowMid": 0.8953652032045739,
+          "mid": 0.012257758954231824,
+          "presence": 0.0003759644833418226,
+          "air": 3.145692457221525e-9
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 107,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.051573798060417175,
+        "rms": 0.029321689300413296
+      },
+      "sha256": {
+        "left": "7d2ed86f58316afda2bb5df7644a0221570993e6382f5ead51e8d7a21a6d0957",
+        "right": "5ab79f389fb0a1c82abe077f748a8fdc4e5e303e8499f8773e2cf2d47c3e6b43",
+        "wav": "1e9cae5d27cc69d36740c8e66544f0c30b3762c5b062b328e204080163fcaed2"
+      },
+      "elapsedMs": 620.229851
+    },
+    {
+      "id": "folded-copper",
+      "name": "Folded Copper",
+      "nodes": 8,
+      "cables": 9,
+      "seed": 188,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.2281588912010193,
+        "peakDb": -12.835252047859186,
+        "rms": 0.04936604488993636,
+        "rmsDb": -26.131433324065032,
+        "crestFactor": 4.621777817317733,
+        "dc": {
+          "left": -0.0000033142519648462393,
+          "right": -0.0000033142519648462393
+        },
+        "zeroCrossingsPerSecond": 943,
+        "silenceRatio": 0.005520833333333333,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.05502779968082905,
+        "transientsPerSecond": 7,
+        "stereoCorrelation": 1,
+        "spectralCentroid": 519.6604409596931,
+        "spectralSpread": 386.91523652035085,
+        "bandEnergy": {
+          "sub": 0.0009811339985646018,
+          "bass": 0.2971978055144122,
+          "lowMid": 0.24370707906031527,
+          "mid": 0.4531213038532566,
+          "presence": 0.004992394496734001,
+          "air": 2.8307671668405345e-7
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 95,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.07352962344884872,
+        "rms": 0.04317861136177617
+      },
+      "sha256": {
+        "left": "9e3429bb3ab59d7e7b867d449e49a8e9afbfcc255626b8467e3f0ad624264827",
+        "right": "9e3429bb3ab59d7e7b867d449e49a8e9afbfcc255626b8467e3f0ad624264827",
+        "wav": "83129ccc84b75b847cffc4e04ff8a783927b414a0328eeabd4846bdc06cea216"
+      },
+      "elapsedMs": 649.188924
+    },
+    {
+      "id": "dub-cartography",
+      "name": "Dub Cartography",
+      "nodes": 10,
+      "cables": 11,
+      "seed": 9001,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.16675150394439697,
+        "peakDb": -15.55860480918092,
+        "rms": 0.04639282687517614,
+        "rmsDb": -26.670983272243745,
+        "crestFactor": 3.5943380728459626,
+        "dc": {
+          "left": -0.00000167125763427776,
+          "right": -0.000002112692056617867
+        },
+        "zeroCrossingsPerSecond": 258.5,
+        "silenceRatio": 0.0000546875,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.0019380785524845123,
+        "transientsPerSecond": 3.5,
+        "stereoCorrelation": 0.9993720309697248,
+        "spectralCentroid": 76.33659238384364,
+        "spectralSpread": 24.186817130263368,
+        "bandEnergy": {
+          "sub": 0.20314864661417403,
+          "bass": 0.795885125605345,
+          "lowMid": 0.0007602299950174982,
+          "mid": 0.00020599748789906653,
+          "presence": 2.880358240338834e-10,
+          "air": 9.530837659399517e-12
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 70,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.010749823413789272,
+        "rms": 0.005639930931261682
+      },
+      "sha256": {
+        "left": "a958db4f08c22f6dc19e5eee55b265785a3bcaad34b6b5d27da59fb574ecfadf",
+        "right": "c4dfee724c6d1f6e05fe55fee7fdcbd25d43b2c0361b3e4365f33e01f188b278",
+        "wav": "9172d415184a1e0c210b17490c1b627a9707c62c340b7acd21565e3e9bdc18fb"
+      },
+      "elapsedMs": 559.1846830000004
+    },
+    {
+      "id": "small-hours",
+      "name": "Small Hours",
+      "nodes": 9,
+      "cables": 10,
+      "seed": 502,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.33790919184684753,
+        "peakDb": -9.423999886664319,
+        "rms": 0.034338007454799764,
+        "rmsDb": -29.284498188447863,
+        "crestFactor": 9.840675592247116,
+        "dc": {
+          "left": -1.3166427800587188e-7,
+          "right": 7.972690898445656e-7
+        },
+        "zeroCrossingsPerSecond": 4586.875,
+        "silenceRatio": 0,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.5547868013381958,
+        "transientsPerSecond": 10.125,
+        "stereoCorrelation": 0.5277509118501619,
+        "spectralCentroid": 5322.213115532433,
+        "spectralSpread": 5744.9734819743,
+        "bandEnergy": {
+          "sub": 0.00009178996743578603,
+          "bass": 0.0018945198720494102,
+          "lowMid": 0.09874311041675546,
+          "mid": 0.296215747853475,
+          "presence": 0.28188930446840127,
+          "air": 0.3211655274218832
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 242,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.23951953649520874,
+        "rms": 0.08901872573172344
+      },
+      "sha256": {
+        "left": "14fe84193ee2c0b8c5cd125d3f78690d9333b525802f7243dafc503caaed1d81",
+        "right": "c1d0e7818f15ef4713431da3a388a1eb1a9be7550e94b2ec90275af5746d41ee",
+        "wav": "7d94e90fd2894da408a241f5506dcb9d9c315f4a6fd6c2e2fb393d7931b9d40d"
+      },
+      "elapsedMs": 338.461507
+    },
+    {
+      "id": "weather-station",
+      "name": "Weather Station",
+      "nodes": 9,
+      "cables": 9,
+      "seed": 2917,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.2909664809703827,
+        "peakDb": -10.723140767914314,
+        "rms": 0.06059483355582744,
+        "rmsDb": -24.351288062498128,
+        "crestFactor": 4.801836458586992,
+        "dc": {
+          "left": 0.0000015512613967545071,
+          "right": 8.596991268479126e-7
+        },
+        "zeroCrossingsPerSecond": 2955.625,
+        "silenceRatio": 0,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.15675134025514126,
+        "transientsPerSecond": 1.375,
+        "stereoCorrelation": 0.9547286390408799,
+        "spectralCentroid": 1514.0744299778337,
+        "spectralSpread": 1361.1231012057474,
+        "bandEnergy": {
+          "sub": 0.00751970065038065,
+          "bass": 0.03247304903051469,
+          "lowMid": 0.14195514778700472,
+          "mid": 0.5514393070537522,
+          "presence": 0.2560503907064058,
+          "air": 0.0105624047719397
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 5,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.20327091217041016,
+        "rms": 0.06609046797795191
+      },
+      "sha256": {
+        "left": "e6794aa7b2258bc98448e5efe9b9e713e5b9402b9730ebd90103ba1af36cad36",
+        "right": "bdfc27c646e15d9e0efbc83c9415344a44ca7690b6de448191d177c5fb52675d",
+        "wav": "f2f9339deaf4ba0e426e34824d8a17bfdf55aad35eb9abf8ee1e39c1c38b11bb"
+      },
+      "elapsedMs": 487.01552399999946
+    },
+    {
+      "id": "tidal-garden",
+      "name": "Tidal Garden",
+      "nodes": 9,
+      "cables": 12,
+      "seed": 3031,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.22251364588737488,
+        "peakDb": -13.05286700585295,
+        "rms": 0.03972524860941027,
+        "rmsDb": -28.01866752401912,
+        "crestFactor": 5.601315376907798,
+        "dc": {
+          "left": -1.5523990904041847e-7,
+          "right": -1.5382898830927174e-7
+        },
+        "zeroCrossingsPerSecond": 983.25,
+        "silenceRatio": 0.13010416666666666,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.07977483794093132,
+        "transientsPerSecond": 1.75,
+        "stereoCorrelation": 0.9811589453378197,
+        "spectralCentroid": 635.9405377166911,
+        "spectralSpread": 607.0332619011688,
+        "bandEnergy": {
+          "sub": 1.3427231940946515e-8,
+          "bass": 0.0021001724980313145,
+          "lowMid": 0.5469115260606972,
+          "mid": 0.39020150315401014,
+          "presence": 0.06078557868412485,
+          "air": 0.0000012061759032068678
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 50,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.006503548473119736,
+        "rms": 0.004129882317839045
+      },
+      "sha256": {
+        "left": "fed8252e5a00632fe20e9f2f8646c04d04499f433890679ce3c89243e6df10cc",
+        "right": "401dfa9ee80d278bcf4523b079d486dea3c207f3b99134f93b6b58222b0a4d87",
+        "wav": "d5329982ebfbc5d1801abe0b6a9ec4662cbf073597fe0bb1e8ca665da114c2bd"
+      },
+      "elapsedMs": 454.8915820000002
+    },
+    {
+      "id": "ratchet-atlas",
+      "name": "Ratchet Atlas",
+      "nodes": 8,
+      "cables": 8,
+      "seed": 8871,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.3905703127384186,
+        "peakDb": -8.166015410613795,
+        "rms": 0.03772898029538253,
+        "rmsDb": -28.4664986471452,
+        "crestFactor": 10.351997580656018,
+        "dc": {
+          "left": 0.0000035195459486844125,
+          "right": 0.0000035195459486844125
+        },
+        "zeroCrossingsPerSecond": 4684,
+        "silenceRatio": 0.025854166666666668,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.4040970206260681,
+        "transientsPerSecond": 12.5,
+        "stereoCorrelation": 1,
+        "spectralCentroid": 2165.458921408123,
+        "spectralSpread": 1776.8094728240721,
+        "bandEnergy": {
+          "sub": 0.016940077891086865,
+          "bass": 0.04299804320442341,
+          "lowMid": 0.042772459490784946,
+          "mid": 0.3640194868576746,
+          "presence": 0.5232935140772631,
+          "air": 0.009976418478766845
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 127,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.03325936570763588,
+        "rms": 0.019397204245194213
+      },
+      "sha256": {
+        "left": "ff75d0ef537532aa9679edc0645fbbf7c862702f11bb6f51ac2bc426414225c3",
+        "right": "ff75d0ef537532aa9679edc0645fbbf7c862702f11bb6f51ac2bc426414225c3",
+        "wav": "f129e7632f63ffe08038ff752c12c0e08517bb6bd0f349a05571f5fd92f30296"
+      },
+      "elapsedMs": 634.1491160000005
+    },
+    {
+      "id": "subterranean",
+      "name": "Subterranean",
+      "nodes": 10,
+      "cables": 11,
+      "seed": 1238,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.26329439878463745,
+        "peakDb": -11.59116759591119,
+        "rms": 0.0732868507876923,
+        "rmsDb": -22.699478799843185,
+        "crestFactor": 3.5926553802589476,
+        "dc": {
+          "left": -0.00001150246623990192,
+          "right": -0.00001150246623990192
+        },
+        "zeroCrossingsPerSecond": 135.75,
+        "silenceRatio": 0.0046484375,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.03752126544713974,
+        "transientsPerSecond": 12.875,
+        "stereoCorrelation": 1,
+        "spectralCentroid": 73.90990956376758,
+        "spectralSpread": 113.70414575061457,
+        "bandEnergy": {
+          "sub": 0.6348768944293048,
+          "bass": 0.3269943483410771,
+          "lowMid": 0.02474054976146576,
+          "mid": 0.013164340248834576,
+          "presence": 0.00022337759139063183,
+          "air": 4.896279276494641e-7
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 93,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.06488659977912903,
+        "rms": 0.05549346351568414
+      },
+      "sha256": {
+        "left": "c912d1b11337c91e0de8c529308d7e1a3808cdc32d0aaf01f348838b4e041f7e",
+        "right": "c912d1b11337c91e0de8c529308d7e1a3808cdc32d0aaf01f348838b4e041f7e",
+        "wav": "1537be3fe26cb4c7689b4e89116c8380de095bbedd77306f4840280a2b9690bc"
+      },
+      "elapsedMs": 535.8976380000004
+    },
+    {
+      "id": "paper-moons",
+      "name": "Paper Moons",
+      "nodes": 6,
+      "cables": 6,
+      "seed": 3337,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.1683751940727234,
+        "peakDb": -15.474437813837746,
+        "rms": 0.030911896290359033,
+        "rmsDb": -30.197487046467188,
+        "crestFactor": 5.446938372565553,
+        "dc": {
+          "left": 0.000001768485081311999,
+          "right": 0.0000021063583769527863
+        },
+        "zeroCrossingsPerSecond": 927,
+        "silenceRatio": 0.0000026041666666666666,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.0319741228595376,
+        "transientsPerSecond": 5,
+        "stereoCorrelation": 0.9840543758154452,
+        "spectralCentroid": 402.14843744712084,
+        "spectralSpread": 254.30104687871486,
+        "bandEnergy": {
+          "sub": 0.000025881685594717095,
+          "bass": 0.42393954024247255,
+          "lowMid": 0.3120660146826518,
+          "mid": 0.2637891696412842,
+          "presence": 0.00017939336588387918,
+          "air": 3.8211328730176513e-10
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 37,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.0367714986205101,
+        "rms": 0.016314304950161933
+      },
+      "sha256": {
+        "left": "380cae560e365c45584211fc2f1cfebc5734866d6997b771f8089a955836d7cb",
+        "right": "a204cc502d5712465ed7b2b813632875cd01652419a6b458aba1181de6aceb3d",
+        "wav": "d6b84cd80bc42ddd276852ab04592d62c3fef438f62623087d53ec3e49972db2"
+      },
+      "elapsedMs": 478.459581000001
+    },
+    {
+      "id": "chromatic-moss",
+      "name": "Chromatic Moss",
+      "nodes": 8,
+      "cables": 8,
+      "seed": 5813,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.20280668139457703,
+        "peakDb": -13.8583548284902,
+        "rms": 0.03305687619697508,
+        "rmsDb": -29.614763774223377,
+        "crestFactor": 6.135083066715637,
+        "dc": {
+          "left": 0.0000014730718490247225,
+          "right": 0.0000016192054590018443
+        },
+        "zeroCrossingsPerSecond": 949.5,
+        "silenceRatio": 0.0004557291666666667,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.04836059361696243,
+        "transientsPerSecond": 4.125,
+        "stereoCorrelation": 0.9852791106655716,
+        "spectralCentroid": 454.01489583328,
+        "spectralSpread": 634.8041631790261,
+        "bandEnergy": {
+          "sub": 0.00008648455960563468,
+          "bass": 0.4097475520013319,
+          "lowMid": 0.4280465175595431,
+          "mid": 0.12920829203564815,
+          "presence": 0.03264395566842036,
+          "air": 0.0002671981754498116
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 120,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.07315309345722198,
+        "rms": 0.04119669722034568
+      },
+      "sha256": {
+        "left": "54d9508f7c155b4820c4bde11ec27c91c53455586b10ba9836794edfe3079785",
+        "right": "db9ff35db1c34f1871948d91fc79c6b7d97367129630c6227a2e4e3c55ebd97e",
+        "wav": "aa99df5e857ea5286383dfeb4f9054e351bcdbe3be8a85e4736a0eebbf24276c"
+      },
+      "elapsedMs": 884.5228729999999
+    },
+    {
+      "id": "night-transit",
+      "name": "Night Transit",
+      "nodes": 15,
+      "cables": 17,
+      "seed": 12026,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.5239953994750977,
+        "peakDb": -5.61345051953729,
+        "rms": 0.06067783938235443,
+        "rmsDb": -24.33939783952126,
+        "crestFactor": 8.635696405951453,
+        "dc": {
+          "left": 0.000006161432420917249,
+          "right": 0.000006161432420917249
+        },
+        "zeroCrossingsPerSecond": 2552.875,
+        "silenceRatio": 0.0032526041666666667,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.2713945433497429,
+        "transientsPerSecond": 8.25,
+        "stereoCorrelation": 1,
+        "spectralCentroid": 127.61158833880188,
+        "spectralSpread": 917.3381413072102,
+        "bandEnergy": {
+          "sub": 0.2558811466893696,
+          "bass": 0.7386366073557344,
+          "lowMid": 0.0007358243190641381,
+          "mid": 0.0002794320793289948,
+          "presence": 0.001016956592444255,
+          "air": 0.0034500329640575127
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 184,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.0688818097114563,
+        "rms": 0.04013534423045315
+      },
+      "sha256": {
+        "left": "7ffd671e9ca47ddc0075873e614347eb2fe45f638d345e2db749f1f26895b53e",
+        "right": "7ffd671e9ca47ddc0075873e614347eb2fe45f638d345e2db749f1f26895b53e",
+        "wav": "ebf2e06c90ac1badd9ff6065965d2a7f6f4421c6992ec9c7d12fdcf1325ee97b"
+      },
+      "elapsedMs": 787.7290439999997
+    },
+    {
+      "id": "still-current",
+      "name": "Still Current",
+      "nodes": 11,
+      "cables": 11,
+      "seed": 117,
+      "duration": 8,
+      "reproducedSeconds": 8,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 384000,
+        "sampleRate": 48000,
+        "duration": 8,
+        "peak": 0.14222659170627594,
+        "peakDb": -16.940383943907726,
+        "rms": 0.038159500834005856,
+        "rmsDb": -28.367946299094015,
+        "crestFactor": 3.727160696492409,
+        "dc": {
+          "left": -0.000014870289185737888,
+          "right": -0.000011932778649076084
+        },
+        "zeroCrossingsPerSecond": 246.875,
+        "silenceRatio": 0.0000026041666666666666,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.0026106983423233032,
+        "transientsPerSecond": 0.25,
+        "stereoCorrelation": 0.8841526525767576,
+        "spectralCentroid": 120.97961451553411,
+        "spectralSpread": 54.302209245862436,
+        "bandEnergy": {
+          "sub": 0.0006792813762220485,
+          "bass": 0.9725165554852082,
+          "lowMid": 0.02260149029568467,
+          "mid": 0.004202665856602822,
+          "presence": 6.983692501096111e-9,
+          "air": 2.594153507098702e-12
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 3000,
+        "frames": 384000,
+        "events": 0,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.09709955006837845,
+        "rms": 0.0738721430001289
+      },
+      "sha256": {
+        "left": "49f1dcd2c170f063d9995b53ee653dd7a7d56254b851f2881d6af066b5b93a1d",
+        "right": "b3dce7e29a0045ccfc1dbe950305e142f2b3c5e56b310cf9d5f2796a8026d267",
+        "wav": "47df609112f1270c63fb459580a0bbfdf84df451fbd76c601c977a431fb14a38"
+      },
+      "elapsedMs": 789.6743449999994
+    }
+  ],
+  "pass": true,
+  "patches": 20
+}

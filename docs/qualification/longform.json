@@ -1,0 +1,255 @@
+{
+  "generated": "2026-12-01T00:48:13.215Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "engine": "0.1.0",
+    "note": "Hosted CPU measurements; not owner hardware or audio-device latency."
+  },
+  "scope": "Three 90-second autonomous compositions, each re-rendered in full for exact float PCM equality. No listening or physical claims.",
+  "results": [
+    {
+      "id": "tidal-garden",
+      "name": "Tidal Garden",
+      "nodes": 9,
+      "cables": 12,
+      "seed": 3031,
+      "duration": 90,
+      "reproducedSeconds": 90,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 4320000,
+        "sampleRate": 48000,
+        "duration": 90,
+        "peak": 0.2583474814891815,
+        "peakDb": -11.755915356698296,
+        "rms": 0.04259727214688615,
+        "rmsDb": -27.412364228972265,
+        "crestFactor": 6.064883230041919,
+        "dc": {
+          "left": 3.73728298352601e-7,
+          "right": 3.9285797658852665e-7
+        },
+        "zeroCrossingsPerSecond": 1038.4,
+        "silenceRatio": 0.08964907407407408,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.0988056929782033,
+        "transientsPerSecond": 1.4777777777777779,
+        "stereoCorrelation": 0.9814279394122244,
+        "spectralCentroid": 520.1350033711001,
+        "spectralSpread": 408.5723432591741,
+        "bandEnergy": {
+          "sub": 2.2323138414986513e-8,
+          "bass": 0.00035270405023344063,
+          "lowMid": 0.7521107518058013,
+          "mid": 0.2369559298380442,
+          "presence": 0.010580578749698921,
+          "air": 1.3233084123923278e-8
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 33750,
+        "frames": 4320000,
+        "events": 572,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.07069043815135956,
+        "rms": 0.053601453631121065
+      },
+      "sha256": {
+        "left": "d3f03a1e6667d27b0e91318006ad4efccd362d9c77a6106ff91a9a9fc157fcc6",
+        "right": "da327b10ddd51a69a6878c0949c19e46fae605f1a3ef21865813a787fcf83990",
+        "wav": "0fbb22a4725b585cec266aa096775e1f539c014687878c0fa9b2b2956d0cf016"
+      },
+      "elapsedMs": 15197.265139
+    },
+    {
+      "id": "night-transit",
+      "name": "Night Transit",
+      "nodes": 15,
+      "cables": 17,
+      "seed": 12026,
+      "duration": 90,
+      "reproducedSeconds": 90,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 4320000,
+        "sampleRate": 48000,
+        "duration": 90,
+        "peak": 0.5336737632751465,
+        "peakDb": -5.4544829532935335,
+        "rms": 0.0601537539053897,
+        "rmsDb": -24.414745305127553,
+        "crestFactor": 8.871828084320603,
+        "dc": {
+          "left": -1.287490206019831e-10,
+          "right": -1.287490206019831e-10
+        },
+        "zeroCrossingsPerSecond": 1983.0222222222221,
+        "silenceRatio": 0.002959490740740741,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.32995179295539856,
+        "transientsPerSecond": 7.5777777777777775,
+        "stereoCorrelation": 1,
+        "spectralCentroid": 194.88145577213763,
+        "spectralSpread": 1350.7422674297677,
+        "bandEnergy": {
+          "sub": 0.17577482855108534,
+          "bass": 0.8091180762839079,
+          "lowMid": 0.004104020997104986,
+          "mid": 0.0019173648586566503,
+          "presence": 0.001735191159390217,
+          "air": 0.00735051814985702
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 33750,
+        "frames": 4320000,
+        "events": 2001,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.00012100034655304626,
+        "rms": 0.00008072932084352082
+      },
+      "sha256": {
+        "left": "5baa0b79e67c7811355dc1674487e11b27282c1aca741482be6894162abd6843",
+        "right": "5baa0b79e67c7811355dc1674487e11b27282c1aca741482be6894162abd6843",
+        "wav": "811277c7a68dcd8b67f9110693b253b44f47e255b80e29acbeba22409c68a12f"
+      },
+      "elapsedMs": 13865.534794000001
+    },
+    {
+      "id": "still-current",
+      "name": "Still Current",
+      "nodes": 11,
+      "cables": 11,
+      "seed": 117,
+      "duration": 90,
+      "reproducedSeconds": 90,
+      "sampleRate": 48000,
+      "pass": true,
+      "checks": {
+        "finite": true,
+        "noNodeErrors": true,
+        "noEventOverflow": true,
+        "noInternalRunaway": true,
+        "audibleEnergy": true,
+        "outputBounded": true,
+        "dcBounded": true,
+        "clippingBounded": true,
+        "deterministic": true
+      },
+      "analysis": {
+        "frames": 4320000,
+        "sampleRate": 48000,
+        "duration": 90,
+        "peak": 0.18873073160648346,
+        "peakDb": -14.483147531367457,
+        "rms": 0.046786063038281284,
+        "rmsDb": -26.59766996714857,
+        "crestFactor": 4.033909231731258,
+        "dc": {
+          "left": -3.885237564538492e-7,
+          "right": -8.226794971472207e-7
+        },
+        "zeroCrossingsPerSecond": 234.2888888888889,
+        "silenceRatio": 2.3148148148148148e-7,
+        "clippingRatio": 0,
+        "nonFinite": 0,
+        "maxSampleStep": 0.0036076605319976807,
+        "transientsPerSecond": 0.022222222222222223,
+        "stereoCorrelation": 0.8772269503355026,
+        "spectralCentroid": 115.57488123490941,
+        "spectralSpread": 41.769498950688664,
+        "bandEnergy": {
+          "sub": 0.0006662691260344197,
+          "bass": 0.984395553203749,
+          "lowMid": 0.012865798066056507,
+          "mid": 0.0020723729956246147,
+          "presence": 6.606071142189988e-9,
+          "air": 2.4686265848202715e-12
+        },
+        "method": {
+          "spectralWindows": 12,
+          "fftSize": 2048,
+          "window": "Hann",
+          "spectralWeight": "power",
+          "silenceThreshold": 0.00001,
+          "clipThreshold": 0.97999
+        }
+      },
+      "stats": {
+        "blocks": 33750,
+        "frames": 4320000,
+        "events": 0,
+        "droppedEvents": 0,
+        "nonFinite": 0,
+        "limitedSamples": 0,
+        "boundedSamples": 0,
+        "nodeErrors": 0,
+        "lastError": null,
+        "peak": 0.060627881437540054,
+        "rms": 0.03675161590690813
+      },
+      "sha256": {
+        "left": "a143ff4fad7080fd6e0d7014c2d4146922566dfa6877f00386513cfd4f1e0cac",
+        "right": "5802013fc6fb33bd3f32b41e47cd515a1383ee5eb29cf61f7afe772a05a4c5c1",
+        "wav": "b16ac2ebacfc9f395b287147431cb917422eb5e3c951150f443bb5146dc7b6e0"
+      },
+      "elapsedMs": 24833.046694999997
+    }
+  ]
+}

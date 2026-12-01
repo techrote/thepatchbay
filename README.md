@@ -15,6 +15,10 @@ npm ci
 npm start
 ```
 
+Windows users can also double-click **start-patchbay.cmd**. The complete evaluator artifact from
+[GitHub Actions](https://github.com/techrote/thepatchbay/actions) includes the static app, launchers,
+factory JSON files and reference WAV renders. Extract the whole artifact before launching.
+
 Open **http://127.0.0.1:4173** in a current desktop Firefox, Chrome, Edge or Safari. Click Play to
 enable audio. Begin with **Glasshouse**, **Rust Circuit**, or **Clockwork Orchard**. The four macro
 controls make each factory patch immediately performable. Start with a comfortable listening level.
@@ -52,6 +56,11 @@ validation, analysis and benchmark commands remain available in the source check
 
 ## Design
 
+The first release contains **39 working module types and 20 original factory instruments**.
+The editor includes typed click/drag cables, parameter modulation, a sequencer grid, searchable
+libraries, pan/zoom, group movement, duplication, undo/redo, performance macros, autosave, JSON
+import/export, live metering and browser WAV export.
+
 - **Four cable domains:** audio, control, note events and trigger/clock events.
 - **Numeric parameter ports:** connect motion directly to a parameter with an explicit cable depth.
 - **Musical time:** sample-positioned clocks, swing, independent divisions, polymeter and ratchets.
@@ -62,11 +71,28 @@ validation, analysis and benchmark commands remain available in the source check
 
 ## Documentation
 
+- [Owner evaluation: 5, 15 and 30 minutes](docs/OWNER-EVALUATION.md)
+- [Make your first patch](docs/FIRST-PATCH.md)
+- [GENESIS-001 mission report](docs/GENESIS-001-REPORT.md)
+- [Architecture and decisions](docs/ARCHITECTURE.md)
 - [Engine contract](docs/ENGINE-CONTRACT.md)
 - [DSP modules and technical boundaries](docs/DSP.md)
 - [Sequencing and generative composition](docs/COMPOSITION.md)
 - [Factory catalogue](docs/FACTORY.md)
 - [Editor guide](docs/EDITOR.md)
+- [Audio host, transport and browser qualification](docs/AUDIO-HOST.md)
+- [Performance measurements and limits](docs/PERFORMANCE.md)
+
+For the full macro endpoint audit and repeatable capacity measurements:
+
+```sh
+npm run audit:macros
+node tools/benchmark-suite.mjs --out renders/benchmark-suite.json
+```
+
+Optional browser qualification uses Playwright separately from the dependency-free application.
+CI runs both Chromium and Firefox. See [the audio-host guide](docs/AUDIO-HOST.md) for setup and
+the distinction between browser numerical evidence and physical listening acceptance.
 
 GENESIS-001 is a cloud-built first release. Automated DSP checks establish technical properties;
 subjective sound quality, owner interaction, hardware latency and device-specific reliability

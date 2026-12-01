@@ -35,9 +35,12 @@ export function validatePatch(patch) {
   const fail = message => { if (errors.length < 64) errors.push(message); };
   if (!object(patch)) return { ok: false, errors: ['Patch must be a JSON object.'], warnings };
   if (patch.format !== 'patchbay') fail('Expected format "patchbay".');
-  if (patch.version !== 1) fail(`Unsupported patch version: ${String(patch.version)}. This engine reads version 1.`);
+  if (patch.version !== 1) fail(`Unsupported patch version (${typeof patch.version === 'number' ? patch.version : typeof patch.version}). This engine reads version 1.`);
   if (!Number.isInteger(patch.seed) || patch.seed < 0 || patch.seed > 0xffffffff) fail('Seed must be an unsigned 32-bit integer.');
   if (!object(patch.metadata) || typeof patch.metadata.name !== 'string' || patch.metadata.name.length > 160) fail('Patch needs a name of at most 160 characters.');
+  if (patch.metadata?.id !== undefined && (typeof patch.metadata.id !== 'string' || !idPattern.test(patch.metadata.id))) fail('Patch metadata ID must use 1–64 letters, digits, underscores or hyphens.');
+  if (patch.metadata?.category !== undefined && (typeof patch.metadata.category !== 'string' || patch.metadata.category.length > 80)) fail('Patch category must be text of at most 80 characters.');
+  if (patch.metadata?.tags !== undefined && (!Array.isArray(patch.metadata.tags) || patch.metadata.tags.length > 32 || patch.metadata.tags.some(tag=>typeof tag!=='string'||tag.length>64))) fail('Patch tags must be an array of at most 32 text tags, each at most 64 characters.');
   if (patch.metadata?.description !== undefined && (typeof patch.metadata.description !== 'string' || patch.metadata.description.length > 8000)) fail('Patch description must be text of at most 8000 characters.');
   if (!object(patch.transport) || !Number.isFinite(patch.transport.bpm) || patch.transport.bpm < 20 || patch.transport.bpm > 300) fail('Tempo must be between 20 and 300 BPM.');
   if (patch.transport?.beatsPerBar !== undefined && (!Number.isInteger(patch.transport.beatsPerBar) || patch.transport.beatsPerBar < 1 || patch.transport.beatsPerBar > 16)) fail('Beats per bar must be an integer from 1 to 16.');
@@ -47,9 +50,10 @@ export function validatePatch(patch) {
   const nodes = new Map();
   for (const node of patch.nodes) {
     if (!object(node)) { fail('Each module must be an object.'); continue; }
-    if (typeof node.id !== 'string' || !idPattern.test(node.id)) fail('Module IDs must use 1–64 letters, digits, underscores or hyphens.');
+    if (typeof node.id !== 'string' || !idPattern.test(node.id)) {fail('Module IDs must use 1–64 letters, digits, underscores or hyphens.');continue;}
     if (nodes.has(node.id)) fail(`Duplicate module ID: ${node.id}.`);
     nodes.set(node.id, node);
+    if (typeof node.type!=='string') {fail(`Module ${node.id} type must be a registered type name.`);continue;}
     const def = getDefinition(node.type);
     if (!def) { fail(`Unknown module type "${node.type}" (${node.id}).`); continue; }
     if (!Number.isFinite(node.x) || !Number.isFinite(node.y) || Math.abs(node.x) > 100000 || Math.abs(node.y) > 100000) fail(`Invalid workspace position for ${node.id}.`);
@@ -72,8 +76,10 @@ export function validatePatch(patch) {
   const indegree = new Map(patch.nodes.map(n => [n?.id, 0]));
   for (const c of patch.connections) {
     if (!object(c) || !object(c.from) || !object(c.to)) { fail('Each cable needs from and to endpoints.'); continue; }
-    if (typeof c.id !== 'string' || !idPattern.test(c.id) || connectionIds.has(c.id)) fail(`Invalid or duplicate cable ID: ${c.id}.`);
+    if (typeof c.id !== 'string' || !idPattern.test(c.id)) {fail('Cable IDs must use 1–64 letters, digits, underscores or hyphens.');continue;}
+    if (connectionIds.has(c.id)) fail(`Duplicate cable ID: ${c.id}.`);
     connectionIds.add(c.id);
+    if ([c.from.node,c.from.port,c.to.node,c.to.port].some(value=>typeof value!=='string'||value.length>128)) {fail(`Cable ${c.id} endpoint node and port names must be strings of at most 128 characters.`);continue;}
     const from = nodes.get(c.from.node), to = nodes.get(c.to.node);
     if (!from || !to) { fail(`Cable ${c.id} references a missing module.`); continue; }
     const sourceDef=getDefinition(from.type),source = sourceDef&&Object.hasOwn(sourceDef.outputs,c.from.port)?sourceDef.outputs[c.from.port]:undefined;
@@ -110,6 +116,7 @@ export function validatePatch(patch) {
     if (typeof m.name !== 'string' || m.name.length > 80 || !Number.isFinite(m.value) || m.value < 0 || m.value > 1) fail(`Invalid macro ${m.id}.`);
     if (!Array.isArray(m.targets) || m.targets.length > 64) { fail(`Macro ${m.id} needs at most 64 targets.`); continue; }
     for (const t of m.targets) {
+      if (!object(t) || typeof t.node!=='string' || typeof t.param!=='string') {fail(`Macro ${m.id} target node and parameter must be strings.`);continue;}
       const def = getDefinition(nodes.get(t?.node)?.type)?.params[t?.param];
       if (!def || typeof def.default !== 'number' || !Number.isFinite(t.min) || !Number.isFinite(t.max) ||
         Math.min(t.min,t.max) < (def.min ?? -Infinity) || Math.max(t.min,t.max) > (def.max ?? Infinity) ||

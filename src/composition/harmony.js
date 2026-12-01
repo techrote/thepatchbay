@@ -11,8 +11,11 @@ export const SCALES = Object.freeze({
 export const SCALE_NAMES = Object.freeze([...Object.keys(SCALES), 'custom']);
 export function positiveMod(n, m) { return ((n % m) + m) % m; }
 export function getScale(name = 'minor', custom = '0,200,300,500,700,800,1000', period = 1200) {
-  if (name !== 'custom') return SCALES[name] || SCALES.minor;
   const extent = Number.isFinite(period) && period > 0 ? period : 1200;
+  if (name !== 'custom') {
+    const source = SCALES[name] || SCALES.minor;
+    return extent === 1200 ? source : source.map(note => note * extent / 1200);
+  }
   const values = (Array.isArray(custom) ? custom : String(custom).split(/[\s,]+/))
     .map(Number).filter(v => Number.isFinite(v) && v >= 0 && v < extent).map(v => v / 100);
   return values.length ? [...new Set(values)].sort((a, b) => a - b).slice(0, 64) : [0];

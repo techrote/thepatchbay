@@ -4,7 +4,7 @@ export function el(tag, attributes = {}, ...children) {
     if (value === null || value === undefined || value === false) continue;
     if (key === 'class') element.className = value;
     else if (key === 'dataset') Object.assign(element.dataset, value);
-    else if (key === 'style' && typeof value === 'object') Object.assign(element.style, value);
+    else if (key === 'style' && typeof value === 'object') {for (const [property,setting] of Object.entries(value)) {if(property.startsWith('--'))element.style.setProperty(property,setting);else element.style[property]=setting;}}
     else if (key.startsWith('on') && typeof value === 'function') element.addEventListener(key.slice(2).toLowerCase(), value);
     else if (['value', 'checked', 'disabled', 'selected', 'hidden'].includes(key)) element[key] = value;
     else element.setAttribute(key, value === true ? '' : String(value));

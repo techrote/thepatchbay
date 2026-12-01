@@ -28,8 +28,8 @@ function push(out, event) { if (out.length < LIMIT) out.push(event); }
 function sample(input, offset, fallback = 0) { return input ? input[offset] ?? fallback : fallback; }
 function pitchContext(p, offset = 0) { const period = param(p, 'period', offset) / 100; return { root: param(p, 'root', offset), scale: getScale(p.scale, p.custom, period * 100), period }; }
 function noteFor(degree, p, offset = 0) { const h = pitchContext(p, offset); return clamp(degreeToMidi(degree, h.root, h.scale, h.period), 0, 127); }
-function duration(tick, p, ctx, offset = tick.offset) { return Math.max(0.002, param(p, 'gate', offset) * (tick.interval || 60 / ctx.bpm / 4)); }
-function musicalEvent(tick, note, p, ctx, gain = 1) { return { offset: tick.offset, note, velocity: clamp(param(p, 'velocity', tick.offset) * (tick.value ?? 1) * gain, 0.001, 1), duration: duration(tick, p, ctx) }; }
+function duration(tick, p, ctx, offset = tick.offset) { return clamp(param(p, 'gate', offset) * (tick.interval || 60 / ctx.bpm / 4), 0.002, 120); }
+function musicalEvent(tick, note, p, ctx, gain = 1) { return { offset: tick.offset, note, velocity: clamp(param(p, 'velocity', tick.offset) * (tick.value ?? 1) * gain, 0, 1), duration: duration(tick, p, ctx) }; }
 function heldPitch(out, events, length, state, key = 'pitch') {
   const buffer = out[key]; if (!buffer) return;
   let at = 0;
@@ -133,6 +133,7 @@ function createExtended(type, initial, env) {
     let state = 0, count = 0; const held = { value: initial.root ?? 48 };
     return { process(input, output, p, ctx) {
       const degrees = Array.isArray(p.degrees) && p.degrees.length ? p.degrees : [0, 2, 4, 7];
+      state = positiveMod(state, degrees.length);
       const phrase = Math.round(param(p, 'phrase')); let at = 0, normalizedState = state / Math.max(1, degrees.length - 1);
       for (const tick of input.clock || []) {
         output.state.fill(normalizedState, at, tick.offset);
@@ -150,11 +151,11 @@ function createExtended(type, initial, env) {
   if (type === 'shiftRegister') {
     let register = Math.floor(random() * 0xffffff) || 1, voltage = 0; const held = { value: initial.root ?? 48 };
     return { process(input, output, p, ctx) {
-      const length = Math.round(param(p, 'length')), mask = (1 << length) - 1; let at = 0;
+      const length = Math.round(param(p, 'length')), mask = (1 << length) - 1, voltageMask = (1 << Math.min(8, length)) - 1; let at = 0;
       for (const tick of input.clock || []) {
         output.voltage.fill(voltage, at, tick.offset);
         const i = tick.offset, flip = random() < param(p, 'mutation', i) ? 1 : 0, bit = ((register >>> (length - 1)) & 1) ^ flip;
-        register = ((register << 1) | bit) & mask; voltage = (register & 255) / 255;
+        register = ((register << 1) | bit) & mask; voltage = (register & voltageMask) / voltageMask;
         const degree = Math.floor(voltage * param(p, 'range', i));
         if (random() < param(p, 'density', i)) push(output.out, musicalEvent(tick, noteFor(degree, p, i), p, ctx)); at = i;
       }
@@ -182,7 +183,7 @@ function createHarmonyNode(type, initial, env) {
         if (p.voiceLeading === 'on') notes = voiceLead(notes, previous); previous = notes;
         const spread = Math.round(param(p, 'spread', i));
         for (let j = 0; j < notes.length; j++) {
-          const note = clamp(notes[j] + (j % 2 ? spread * 12 : 0), 0, 127), emitted = { note, velocity: clamp(event.velocity * param(p, 'velocity', i), 0.001, 1), duration: event.duration };
+          const note = clamp(notes[j] + (j % 2 ? spread * 12 : 0), 0, 127), emitted = { note, velocity: clamp(event.velocity * param(p, 'velocity', i), 0, 1), duration: event.duration };
           pending.emit(output.out, emitted, ctx.frame + i + Math.round(j * param(p, 'strum', i) * ctx.sampleRate / 1000), ctx);
         }
       }
@@ -190,8 +191,9 @@ function createHarmonyNode(type, initial, env) {
     } };
   }
   if (type === 'arpeggiator') {
-    let chord = [initial.root ?? 60, (initial.root ?? 60) + 3, (initial.root ?? 60) + 7], index = 0, groupFrame = -1; const held = { value: initial.root ?? 60 };
+    let chord = [initial.root ?? 60, (initial.root ?? 60) + 3, (initial.root ?? 60) + 7], index = 0, groupFrame = -1, hasCapturedChord = false; const held = { value: initial.root ?? 60 };
     function accept(event, frame) {
+      hasCapturedChord = true;
       if (groupFrame !== frame) { chord = []; groupFrame = frame; }
       if (chord.length < 16 && !chord.includes(event.note)) chord.push(event.note); chord.sort((a, b) => a - b);
     }
@@ -199,6 +201,7 @@ function createHarmonyNode(type, initial, env) {
       const events = input.notes || [], clocks = input.clock || []; let at = 0;
       for (const tick of clocks) {
         while (at < events.length && events[at].offset <= tick.offset) { accept(events[at], ctx.frame + events[at].offset); at++; }
+        if (!hasCapturedChord) { const root = param(p, 'root', tick.offset); chord[0] = root; chord[1] = root + 3; chord[2] = root + 7; }
         if (!chord.length) continue;
         const size = chord.length * Math.round(param(p, 'octaves')); let step;
         if (p.direction === 'random') step = Math.floor(random() * size);
