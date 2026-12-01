@@ -2,11 +2,14 @@
 
 **Engine:** 0.1.0 · **Mission date:** 1 December 2026 · **Environment:** cloud only
 
-**Report status:** implementation and retained engine evidence assembled; final clean-checkout
-acceptance and actual-browser CI results are **pending principal integration**. This draft does
-not claim a successful browser run, a final release commit or owner listening approval. The
-principal should replace the release acceptance record below with completed command results
-and the final repository revision before closing the mission.
+**Report status:** core and extended technical qualification passed. The accepted application is
+`dbd6336012667921a189d7782eb37e28d80641f9`; extended evidence comes from clean revision
+`88b0c78926b442d82e02f99f68ada56196665561`, whose application source is unchanged.
+[Run 46554335885](https://github.com/techrote/thepatchbay/actions/runs/46554335885) records
+87 tests, build, Chromium/Firefox acceptance, full factory and long-form qualification, macro
+extremes and benchmarks. The release record below identifies the accepted source, retained evidence
+and evaluator package.
+Physical listening, device latency and owner interaction acceptance remain unverified.
 
 ## Contents
 
@@ -44,10 +47,13 @@ cases had finite, nonzero output without runtime faults, internal amplitude boun
 limiting or clipping. Three contrasting compositions passed complete 90-second repeat renders.
 Additional one-second checks covered all factories at 44.1 and 96 kHz. These observations
 establish specific technical properties, not aesthetic quality or flawless live playback.
+The complete CI benchmark was favorable, while earlier hosted runs contained substantial
+callback-time overruns. Both remain in the performance evidence; no portable deadline or
+physical-device reliability guarantee follows from these measurements.
 
-The product is ready for a meaningful owner evaluation once final browser/build acceptance is
-recorded. Subjective sound quality, physical output, device latency, hardware controllers and
-the feel of real editing remain unverified. The mission had no owner listening environment,
+The product is ready for a meaningful owner evaluation: its build, numerical engine and scripted
+Chromium/Firefox workflows passed. Subjective sound quality, physical output, device latency,
+hardware controllers and the feel of real editing remain unverified. The mission had no owner listening environment,
 MIDI controller or audio interface.
 
 ## Delivered instrument
@@ -62,8 +68,9 @@ port highlighting, node and cable inspection, parameter controls, a scale-degree
 Euclidean rhythm previews, group selection and movement, duplication, deletion, pan/zoom,
 undo/redo, local autosave and portable JSON import/export. A waveform snapshot, stereo meters,
 transport position and available worklet timing provide decimated visual feedback. The graph
-editor is an instrument workspace with a library, canvas and inspector. Actual visual and
-interaction acceptance is still subject to the final browser run.
+editor is an instrument workspace with a library, canvas and inspector. Scripted Chromium and
+Firefox interaction checks passed; their scope does not establish every screen size, keyboard
+sequence or owner usability judgement.
 
 Ordinary parameter and macro edits update the running engine. Topology changes compile a new
 graph and restart its musical time, with a short host crossfade. Stop followed by Play restarts
@@ -232,7 +239,8 @@ an earlier render had started, closed render dialogs could leak preview URLs, Sp
 both a port and transport, and dense duplication could exceed the cable limit. The editor now
 freezes render identity, owns preview lifetimes, preserves native keyboard activation, and
 validates duplicate candidates. Pointer-cancel cleanup was also corrected. Model tests and code
-review support these repairs; actual browser interaction acceptance remains a separate gate.
+review support these repairs. Subsequent Chromium and Firefox qualification adds actual browser
+coverage for the documented product paths.
 A final cross-review corrected a hidden 128-entry sequencer cap so all 256 schema-valid motif
 entries play before repetition; the new regression failed before the fix and passes afterward.
 
@@ -282,9 +290,11 @@ listening and refinement targets.
 | Long-form autonomous systems | Tidal Garden, Night Transit and Still Current; 90 seconds each, full repeat equality; all pass. | [longform.json](qualification/longform.json) |
 | Factory macro extremes | 16 binary combinations plus defaults for each of 20 patches; 340 four-second 48 kHz renders; no failures or silent cases. | [factory-macro-audit.json](factory-macro-audit.json) |
 | Additional sample rates | All 20 defaults at 44.1 and 96 kHz; 40 one-second checks; finite nonzero output and no runtime faults. | [factory-sample-rates.json](factory-sample-rates.json) |
+| Complete automated suite | 87/87 pass, zero failures, clean checked-out source and clean build manifest. | [CI record](qualification/ci-record.json) |
+| Browser product paths | 13 product checks pass in each browser, alongside actual AudioWorklet/Worker acceptance. | [Chromium](qualification/browser/product-chromium.json), [Firefox](qualification/browser/product-firefox.json) |
 | Composition regressions | 20 focused tests passed during development, including two-minute clock drift, cross-block expansions, complete 256-step motifs, seed behavior and musical bounds. | [composition tests](../tests/composition.test.mjs) |
 | Schema/runtime review | Seven focused tests passed after fixes for metadata/identifier shapes, causal feedback, signed units and failure isolation. | [schema review tests](../tests/schema-review.test.mjs) |
-| Serial performance suite | 20 factories plus five synthetic capacity cases; executable source stable; all runtime-fault-free. | [benchmark.json](qualification/benchmark.json) |
+| Serial performance suite | Complete final CI run: 20 factories plus five capacity cases, source stable and runtime-fault-free. Earlier callback overruns remain separately recorded. | [benchmark.json](qualification/benchmark.json), [performance comparison](PERFORMANCE.md) |
 
 The final factory defaults reported zero nonfinite samples, clipping, master limiting and
 internal amplitude bounding. Maximum absolute channel DC was approximately 0.0000149. RMS and
@@ -296,32 +306,58 @@ The complete automated suite additionally covers oscillator pitch/RMS, antialias
 a finite Fourier reference, voice offsets and releases, selected physical-model tuning, filter
 extremes, delay impulse timing, stereo effects, compression, patch round trips, WAV quantization,
 analysis fixtures, seed independence and host state-machine races. Actual processor-class tests
-cover fades, stop silence, obsolete messages and fatal fault containment. Final combined test
-count and clean-checkout result belong in the acceptance record below.
+cover fades, stop silence, obsolete messages, startup deadlines and fatal fault containment.
+The complete CI record confirms 87/87 tests and a clean build of 46 static files from the accepted
+source. The release record below identifies the accepted revisions and reproducible evidence.
 
-Factory and benchmark reports identify executable source fingerprint
-`4a3170faea65910af1bcd4f4be5ea0511db68cf6850495427ecb2e3ce292e3ca` and list individual file hashes.
-The earlier long-form report is a dated retained run without that full fingerprint; it should
-not be silently attributed to later source changes. The macro audit preserves its original
-document hashes. Layout/description-only changes for Glasshouse and Weather Station have explicit
-provenance and all 17 old/current cases were checked for exact WAV equality per affected patch.
-This keeps document identity distinct from audio equivalence.
+The intact final CI factory, long-form and benchmark records identify engine fingerprint
+`7ced6c90f653a8db3ec45013bd73c20d2a68a1d6d41387d11ab27043e9d49dbe`. The CI record binds that
+fingerprint to clean source `88b0c78926b442d82e02f99f68ada56196665561`; application code is unchanged
+from `dbd6336012667921a189d7782eb37e28d80641f9`. Individual hashes are retained, and the final macro
+audit records the current factory document identities. The 340-case audit and three complete
+90-second repeat renders passed again on this accepted source.
 
-### Supported by implementation, pending broader acceptance
+Earlier evidence remains separately identified. The original local benchmark survives in full;
+two later local benchmark files were lost when the execution environment failed. Captured scalar
+results are labeled partial transcript summaries, with no reconstructed raw report arrays.
+During layout cleanup, Glasshouse and Weather Station each passed all 17 old/current WAV
+comparisons. Rust Circuit and Clockwork Orchard then received coordinate-only changes; a deep
+comparison of all 20 patches after removing node x/y confirmed all musical fields and ordering
+were unchanged. The final CI audit subsequently evaluated the current documents directly.
 
-The shared runtime, typed compiler, bounded voice/event structures, AudioWorklet host and Worker
-renderer provide strong implementation evidence for the product paths described here. Unit
-tests with a mocked browser shell prove specified host transitions. They do not establish real
-browser scheduling, CSS layout, focus behavior, download behavior or physical audio output.
+Two final-source local long-form attempts ended before a complete report. The first ended
+without an exit code after two passing case messages. A retry received SIGKILL/-9 after
+3,100 ms, with maximum RSS of 103,180 KiB and no stderr. These observations establish termination,
+not its cause; an out-of-memory explanation was not proven. The complete CI rerun passed all
+three 90-second cases and retained their full JSON. Its success is separate from, and does not
+erase, the failed local execution attempts.
 
-The repository includes separate Chromium/Firefox browser harnesses and CI configuration. At
-the time this draft was assembled, actual-browser CI acceptance was pending. The local cloud
-environment had lost its cached browser executables and replacement downloads were blocked.
-The first remote browser job stopped during dependency setup because the moving Ubuntu runner
-image was incompatible with the pinned Playwright version; it did not reach application checks.
-The principal is pinning the supported runner image and will record the rerun separately.
-An installed test harness is not a passing test result. The principal must record the actual
-browser versions and outcomes before upgrading those claims.
+### Browser acceptance and its limits
+
+Chromium **141.0.7390.37** and Firefox **142.0.1** passed the actual audio-host and product harnesses.
+For Glasshouse, Rust Circuit and Clockwork Orchard, each AudioWorklet rendered 96,000 frames at
+48 kHz. Excluding the deliberate first 720 fade frames, its output matched the browser's reference
+GraphEngine with maximum absolute error **0** in the tested takes. Host cancellation, live finite
+meters, stale telemetry suppression, latest-intent ordering and Worker WAV generation also passed.
+See [Chromium audio evidence](qualification/browser/audio-chromium.json) and
+[Firefox audio evidence](qualification/browser/audio-firefox.json).
+
+Both browsers passed all 13 product checks: welcome/library loading, 1440-pixel layout, transport,
+live macros/undo, keyboard Space behavior, all factory graphs, typed cable construction and
+history, JSON round trips, malformed import preservation, sequence editing, downloadable WAVs
+and autosave restoration. Chromium's live context used 44.1 kHz and Firefox's 48 kHz in these
+product runs. These are actual observed browser paths, not conclusions drawn from mock tests.
+
+The initial accepted core run was
+[46553067522](https://github.com/techrote/thepatchbay/actions/runs/46553067522); extended run
+[46554335885](https://github.com/techrote/thepatchbay/actions/runs/46554335885) repeated browser
+acceptance and added the complete long-form, macro and benchmark suites. An earlier browser
+attempt had stopped during dependency setup because the moving Ubuntu runner image conflicted
+with the pinned Playwright version. Pinning a compatible runner resolved that setup issue.
+
+Automation relaxes autoplay restrictions and uses virtual audio output. It does not involve the
+owner's audio interface or establish subjective sound quality, all possible editing sequences,
+assistive-technology behavior or hours of live playback without a dropout.
 
 ### Unverified by this mission
 
@@ -332,36 +368,59 @@ No physical or acoustic acceptance is inferred from the numerical reports.
 
 ## Performance evidence
 
-The serial suite ran on Node v24.22.3, Linux x64, an AMD EPYC 9V74 host with nine logical CPUs
-visible to Node. DSP used a serial loop. Every case warmed for one second, reset, then measured
-three seconds for factories or five seconds for capacity graphs at 48 kHz and 128 frames.
-Other agents paused CPU-heavy qualification during collection, but the host was not reserved
-or isolated from all external activity.
+The complete accepted CI benchmark ran on **Node v22.23.5**, Linux x64, an **AMD EPYC 9V45
+96-Core Processor**, with **four logical CPUs** visible to Node. DSP ran serially. Every case
+warmed for one second, reset, then measured three seconds for factories or five seconds for
+capacity graphs at 48 kHz and 128 frames. The source remained unchanged throughout measurement.
 
-Factories processed **15.77–47.15 times real time**. The worst factory 99th-percentile callback
-was **0.495 ms** against a **2.667 ms** nominal block budget. All factory p99 values were below
-19% of that budget. The largest single factory callback nevertheless reached **10.788 ms**.
-The run did not establish whether that outlier came from runtime, scheduling or DSP work.
+Factories processed **25.10–85.71 times real time**. The worst factory p99 was **0.480 ms** and
+the largest factory block **0.940 ms**, both below the **2.667 ms** nominal block budget in
+this run. All 25 factory/capacity cases were numerically sound and source-stable. The final
+CI capacity results are:
 
 | Synthetic polyphonic lanes | Nodes | Average block | p99 block | Maximum block | Throughput |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 6 | 0.050 ms | 0.117 ms | 1.158 ms | 53.02× |
-| 4 | 12 | 0.162 ms | 0.292 ms | 0.721 ms | 16.48× |
-| 8 | 20 | 0.317 ms | 0.523 ms | 0.813 ms | 8.40× |
-| 16 | 36 | 0.632 ms | 1.015 ms | 3.514 ms | 4.22× |
-| 32 | 68 | 1.506 ms | 3.245 ms | 100.666 ms | 1.77× |
+| 1 | 6 | 0.033 ms | 0.074 ms | 0.147 ms | 81.25× |
+| 4 | 12 | 0.110 ms | 0.171 ms | 0.248 ms | 24.31× |
+| 8 | 20 | 0.212 ms | 0.286 ms | 0.488 ms | 12.60× |
+| 16 | 36 | 0.433 ms | 0.792 ms | 1.420 ms | 6.16× |
+| 32 | 68 | 0.835 ms | 1.094 ms | 2.124 ms | 3.19× |
 
-Each capacity lane adds an eight-voice saw instrument and a filter to a shared clock, sequencer
-and chord chain. This workload deliberately overlaps voices and releases. It is a reproducible
-stress case, not a universal module-count limit. Eight lanes had substantial measured margin;
-sixteen lanes retained percentile margin while exceeding a deadline in one observed block;
-thirty-two lanes exceeded the budget at p99 and should remain a stress case.
+Each lane adds an eight-voice saw instrument and filter to a shared clock, sequencer and chord
+chain. Gates and releases overlap to exercise bounded voices and stealing. Thirty-two lanes
+used 0.835 ms average, 1.094 ms p99 and 2.124 ms maximum in CI. This is a defined workload and
+a short observed capacity envelope, not a universal module-count or owner-device guarantee.
 
-Timing includes graph routing, parameter preparation, DSP, events and safety processing. It
-excludes compilation, WAV encoding, analysis, UI, browser host scheduling and physical I/O.
-Average throughput is therefore useful capacity evidence but insufficient for dropout-free
-playback. [Performance laboratory](PERFORMANCE.md) records the complete protocol, per-factory
-table, source provenance and interpretation.
+Earlier local measurements varied materially and remain visible:
+
+| Measurement and preservation | Environment | Factory throughput | Worst factory p99 | Worst factory block |
+| --- | --- | ---: | ---: | ---: |
+| [Initial local, full JSON](qualification/benchmark-initial.json) | 9V74 / Node 24 | 15.77–47.15× | 0.495 ms | 10.788 ms |
+| [Repeat local, partial summary](qualification/benchmark-repeat-summary.json) | 9V74 / Node 24 | 5.39–45.61× | 4.534 ms | 35.607 ms |
+| [Final local, partial summary](qualification/benchmark-local-final-summary.json) | 9V74 / Node 24 | 8.94–50.42× | 4.612 ms | 71.601 ms |
+| [Extended CI, full JSON](qualification/benchmark.json) | 9V45 / Node 22 | 25.10–85.71× | 0.480 ms | 0.940 ms |
+
+The original local report survives in full. The later two local runs survive as clearly labeled
+partial transcript summaries because their original JSON files were lost with the execution
+environment. Captured timings are retained without reconstructing unavailable raw arrays.
+
+The local repeat crossed p99 budget for Glasshouse and Tidal Garden; the final local run crossed
+it for Ratchet Atlas, whose 0.084 ms median coexisted with 4.612 ms p99 and 71.601 ms maximum.
+Local eight/sixteen-lane p99 values reached 8.728/11.463 ms in the repeat. Thirty-two lanes
+exceeded p99 budget in all three local runs, despite remaining below budget in the accepted CI
+run. Four lanes were the largest count with p99 below budget in all four observations.
+
+These runs differ in host CPU, Node version and source snapshot, as well as uncontrolled runtime
+conditions. The data does not isolate a cause. No particular code change, garbage collection,
+JIT behavior or host contention is credited or blamed without evidence. The favorable CI run
+does not invalidate the earlier deadline overruns; numerical success is also distinct from
+meeting every audio deadline.
+
+Timing includes routing, parameter preparation, DSP, events and safety processing. It excludes
+compilation, WAV encoding, analysis, UI, browser scheduling and physical I/O.
+[Performance laboratory](PERFORMANCE.md) retains the full protocol, complete CI factory table,
+all four capacity comparisons, source identities and preservation limits. These measurements
+support technical evaluation while leaving physical playback acceptance to the owner's system.
 
 ## Known limitations
 
@@ -387,50 +446,98 @@ The following are explicit first-release boundaries:
   subpatches, collaborative editing and native desktop packaging are outside this release.
 - Transport position is an estimate; sequence highlights are suppressed for unsupported timing
   cases, including swing and live tempo changes. They are not event-level telemetry.
-- Native keyboard focus, responsive layout and actual browser file-download behavior require the
-  final browser acceptance run. Source review and model tests cannot establish their usability.
+- A brief ready toast can temporarily cover part of the performance dock after loading a patch.
+  It clears automatically.
+- Browser focus, layout and file workflows have scripted acceptance coverage. That coverage
+  does not establish all keyboard sequences, assistive technology or owner usability.
 
 There are no empty feature surfaces advertising the omitted systems. The initial product should
 be evaluated as the completed graph instrument and deterministic composition workflow.
 
 ## Release acceptance record
 
-The principal owns this final record because source integration and publishing can continue
-after this draft. **Pending entries below are not successful test claims.**
+The accepted application revision is
+[`dbd6336012667921a189d7782eb37e28d80641f9`](https://github.com/techrote/thepatchbay/commit/dbd6336012667921a189d7782eb37e28d80641f9).
+Its core qualification passed in
+[run 46553067522](https://github.com/techrote/thepatchbay/actions/runs/46553067522).
+Extended qualification passed in all three jobs of
+[run 46554335885](https://github.com/techrote/thepatchbay/actions/runs/46554335885), from clean
+revision [`88b0c78926b442d82e02f99f68ada56196665561`](https://github.com/techrote/thepatchbay/commit/88b0c78926b442d82e02f99f68ada56196665561).
+That revision adds the extended workflow; its application source is unchanged from the accepted
+application. The final documentation delivery changes only `README.md` and `docs/`.
 
-| Final gate | Status in this draft |
+| Release gate | Recorded result |
 | --- | --- |
-| Final repository revision and published checkpoint | Pending principal record. |
-| Clean checkout and `npm ci` | Pending final clean-checkout record. |
-| `npm test` complete suite | Targeted suites passed during development; final combined result pending. |
-| `npm run build` | Pending final build after UI integration. |
-| `node tools/patchbay.mjs validate --all` | All 20 accepted by retained qualification; final command record pending. |
-| `npm run qualify` | Retained all-factory report passes; final revision attribution pending. |
-| Chromium and Firefox numerical/audio acceptance | Pending actual CI reports and browser versions. |
-| Editor interaction, import/export and layout smoke tests | Pending actual CI/browser report and reviewed screenshots. |
-| Deterministic long-form repeats | Three retained 90-second passes; final-source attribution pending. |
-| Serial performance suite | Retained 25-case source-stable run passes numerical/runtime checks. |
-| Repository cleanliness and documentation audit | Pending principal final inspection. |
+| Fresh checkout and dependency installation | `npm ci --ignore-scripts` succeeded; the CI record reports a clean worktree. |
+| Complete automated suite | 87 tests passed, zero failed. |
+| Application build | 46 static files; build manifest records the clean qualification revision. |
+| Factory graph validation and default renders | All 20 factories valid; each rendered for 8 seconds at 48 kHz and reproduced exactly in a complete repeat. All technical checks passed. |
+| Macro endpoint qualification | All 340 cases passed: 16 endpoint combinations and one default configuration for each of 20 patches, 4 seconds each at 48 kHz. |
+| Long-form seeded reproduction | Tidal Garden, Night Transit and Still Current each passed a full 90-second render and exact complete repeat. |
+| Serial performance qualification | All 25 cases completed with stable source and no runtime faults: 20 factory patches plus 1/4/8/16/32-lane capacity graphs. Earlier timing variability remains recorded in the performance section. |
+| Chromium audio and product checks | Chromium 141.0.7390.37 passed actual AudioWorklet comparisons, host lifecycle checks, worker export, and all 13 product checks. |
+| Firefox audio and product checks | Firefox 142.0.1 passed the same audio, lifecycle, worker and 13 product checks. |
+| AudioWorklet-to-shared-engine comparison | Glasshouse, Rust Circuit and Clockwork Orchard each matched that browser's main-thread GraphEngine exactly after the documented startup fade: 95,280 compared frames per 96,000-frame render, maximum absolute difference zero. |
+| Visual inspection | Glasshouse, Rust Circuit, Clockwork Orchard and render-dialog captures were reviewed. Compact factory layouts are legible in the tested desktop viewport; the brief ready-toast overlap is recorded as a minor limitation. |
+| Evidence retention and evaluator | Machine-readable results are retained in the repository, with the built application and three 20-second reference WAVs in the evaluator artifact below. |
 
-The documented reproduction commands are:
+The machine-readable [CI record](qualification/ci-record.json) binds the clean checkout, tests,
+build and engine fingerprint. [Factory qualification](qualification/factory.json),
+[long-form qualification](qualification/longform.json), [macro audit](factory-macro-audit.json)
+and [benchmark](qualification/benchmark.json) retain full case data. Browser results retain the
+numerical checks and individual product checks for
+[Chromium audio](qualification/browser/audio-chromium.json),
+[Firefox audio](qualification/browser/audio-firefox.json),
+[Chromium product behavior](qualification/browser/product-chromium.json) and
+[Firefox product behavior](qualification/browser/product-firefox.json).
+
+The instrument job executed these commands from the fresh checkout; the test log and CI record
+were also retained:
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm test
 npm run build
-node tools/patchbay.mjs validate --all
-npm run qualify
-npm run audit:macros
-node tools/benchmark-suite.mjs --out renders/benchmark-suite.json
-node tools/patchbay.mjs render glasshouse --duration 30 --rate 48000 --out renders/glasshouse.wav
-node tools/patchbay.mjs analyze renders/glasshouse.wav
+node tools/qualify.mjs --duration 8 --out renders/qualification.json
+node tools/longform.mjs --out renders/longform.json
+node tools/audit-macros.mjs --out renders/macro-audit.json
+node tools/benchmark-suite.mjs --out renders/benchmark.json
+node tools/patchbay.mjs render glasshouse --duration 20 --out renders/glasshouse.wav
+node tools/patchbay.mjs render rust-circuit --duration 20 --out renders/rust-circuit.wav
+node tools/patchbay.mjs render clockwork-orchard --duration 20 --out renders/clockwork-orchard.wav
+node tools/ci-record.mjs
 ```
 
-Browser qualification is optional tooling rather than an application dependency. Installation,
-commands, host assumptions and output interpretation are in [Browser audio host](AUDIO-HOST.md).
-CI artifacts should retain the static evaluator application, factory JSON, reference audio and
-machine-readable browser/engine reports. Their actual availability and revision must be checked
-when the final release record is completed.
+Each browser job installed the documented optional Playwright tooling, started the local server,
+then executed the corresponding audio and product scripts. For Chromium, the commands are:
+
+```sh
+node tools/verify-audio-browser.mjs --browser chromium --out renders/audio-chromium.json
+node tools/browser-smoke.mjs --browser chromium --out renders/product-chromium.json
+node tools/ci-record.mjs --browser chromium
+```
+
+Use `firefox` and the matching output filenames for the Firefox job. Installation, server setup,
+host assumptions and result interpretation are documented in [Browser audio host](AUDIO-HOST.md).
+These checks exercise virtual browser output with the CI autoplay policy; they do not establish
+speaker output, physical latency, audio-interface behavior or subjective musical quality.
+
+The [evaluator artifact, ID 15442752757](https://github.com/techrote/thepatchbay/actions/runs/46554335885/artifacts/15442752757),
+contains `dist/` for the complete static application and `renders/` with the qualification data
+and three 20-second WAVs: Glasshouse, Rust Circuit and Clockwork Orchard.
+Its recorded expiry is **31 December 2026**. Preserve a downloaded copy if evaluation will occur
+after that date. The repository keeps the source, reconstruction commands and qualification
+records independently of artifact retention.
+
+The exact documentation revision is recorded by [this report's Git history](https://github.com/techrote/thepatchbay/commits/main/docs/GENESIS-001-REPORT.md).
+From a checkout, retrieve the commit that last changed this report with:
+
+```sh
+git log -1 --format=%H -- docs/GENESIS-001-REPORT.md
+```
+
+That documentation identifier is separate from the immutable application and qualification
+revisions above; it does not claim an additional executable change or unrecorded test run.
 
 ## Owner evaluation
 
@@ -464,7 +571,7 @@ the cloud results rather than inferred from them. The complete procedure is
 
 The highest-value next work starts with evidence from using the instrument:
 
-1. Complete browser acceptance and owner listening across the five recommended patches. Identify
+1. Complete owner listening and broaden browser usability evaluation across the five recommended patches. Identify
    audible defects, confusing controls, balance differences and editing friction before expanding
    the module catalogue.
 2. Refine the concrete DSP discontinuities: smooth voice stealing, safer abrupt room-size changes,

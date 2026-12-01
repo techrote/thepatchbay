@@ -1,0 +1,58 @@
+{
+  "patch": "rust-circuit",
+  "seed": 303,
+  "engine": "0.1.0",
+  "sha256": "a28556be9bdde5d1ca9f78411887f4bc486f5b6b24986b20f5b39439effafda0",
+  "analysis": {
+    "frames": 960000,
+    "sampleRate": 48000,
+    "duration": 20,
+    "peak": 0.2301306128501892,
+    "peakDb": -12.760512119665108,
+    "rms": 0.051432714947781365,
+    "rmsDb": -25.775211004645794,
+    "crestFactor": 4.474401421037881,
+    "dc": {
+      "left": -0.00000487268139968087,
+      "right": -0.00000487268139968087
+    },
+    "zeroCrossingsPerSecond": 197.15,
+    "silenceRatio": 0.00047916666666666664,
+    "clippingRatio": 0,
+    "nonFinite": 0,
+    "maxSampleStep": 0.05856731813400984,
+    "transientsPerSecond": 9.5,
+    "stereoCorrelation": 1,
+    "spectralCentroid": 169.5560937604525,
+    "spectralSpread": 236.83820394357343,
+    "bandEnergy": {
+      "sub": 0.11988506725525444,
+      "bass": 0.7273606591857851,
+      "lowMid": 0.0903248234766167,
+      "mid": 0.060538087026954915,
+      "presence": 0.001889382629695437,
+      "air": 0.000001980425692219953
+    },
+    "method": {
+      "spectralWindows": 12,
+      "fftSize": 2048,
+      "window": "Hann",
+      "spectralWeight": "power",
+      "silenceThreshold": 0.00001,
+      "clipThreshold": 0.97999
+    }
+  },
+  "stats": {
+    "blocks": 7500,
+    "frames": 960000,
+    "events": 301,
+    "droppedEvents": 0,
+    "nonFinite": 0,
+    "limitedSamples": 0,
+    "boundedSamples": 0,
+    "nodeErrors": 0,
+    "lastError": null,
+    "peak": 0.16271626949310303,
+    "rms": 0.1073804503636014
+  }
+}

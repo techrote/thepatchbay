@@ -1,0 +1,66 @@
+{
+  "generated": "2026-12-01T01:35:40.912Z",
+  "sourceRevision": "88b0c78926b442d82e02f99f68ada56196665561",
+  "worktreeClean": true,
+  "runtime": "v22.23.5",
+  "source": {
+    "sha256": "7ced6c90f653a8db3ec45013bd73c20d2a68a1d6d41387d11ab27043e9d49dbe",
+    "files": [
+      {
+        "path": "src/audio/dsp.js",
+        "sha256": "f4f2eb5d5dc43af5f793e21c8fb7eec0e56d5a2250d0f8d8dfe51b6cf831e1b9"
+      },
+      {
+        "path": "src/composition/harmony.js",
+        "sha256": "80f7a8e6265defc383d417b1dfdc535a3b6f94b7e574ca8e14c1f3ec1058fcb7"
+      },
+      {
+        "path": "src/composition/nodes.js",
+        "sha256": "9044d1ae1f7def7b991b6cc696c5aa610d598f2667c6ce4ae08954f90a207238"
+      },
+      {
+        "path": "src/engine/analysis.js",
+        "sha256": "49a7ab36080aad9e68471e0aae82d8b5d18864fa7da4004e5b56e9a2a8835d49"
+      },
+      {
+        "path": "src/engine/math.js",
+        "sha256": "1acd55833a84795ede8f8ccf2c5fdbf7ff9a7b92d74358d2e3f74a1ce1bcaeeb"
+      },
+      {
+        "path": "src/engine/patch.js",
+        "sha256": "236e7fb1188d5dff05affe6c3923c26442be8f80b630895543c354836a127bc4"
+      },
+      {
+        "path": "src/engine/registry.js",
+        "sha256": "f7bcb0f8a8151478b51d4a9e5ef48b150810a8894fedcaa476bd32db3f94a921"
+      },
+      {
+        "path": "src/engine/render.js",
+        "sha256": "ab162e40c92e3d5936725ed0ff2206d414f8be9d3a229dc58692067a452c14c6"
+      },
+      {
+        "path": "src/engine/runtime.js",
+        "sha256": "12e78f6d996ea0f4c98089d2179e9ca9389222a1fcd408dcaaca27ef1c753634"
+      },
+      {
+        "path": "src/engine/wav.js",
+        "sha256": "69918dedd4d266ffaef4ffd95804d1da04cb10deaac6e707632bcef5b6e59c2d"
+      },
+      {
+        "path": "src/factory/builders.js",
+        "sha256": "384713bbef7a2d7a8a6f17d3b266b146176105a134b63a58ff73097fe64a954a"
+      },
+      {
+        "path": "src/factory/index.js",
+        "sha256": "15f6a2a7a836c725a9dddf53b112d4a76f0bf33f572b13bb8ecac273afccce3b"
+      },
+      {
+        "path": "src/factory/population.js",
+        "sha256": "7b0f21b8631412199361c7ae3e8073d6e7873f7b28119b8ed86e5c1658eef210"
+      }
+    ]
+  },
+  "workflowRun": "46554335885",
+  "job": "browser",
+  "browser": "chromium"
+}

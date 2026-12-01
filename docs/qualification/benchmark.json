@@ -1,17 +1,17 @@
 {
   "mission": "PATCHBAY-GENESIS-001",
-  "generated": "2026-12-01T01:01:59.592Z",
+  "generated": "2026-12-01T01:35:31.579Z",
   "environment": {
-    "node": "v24.22.3",
+    "node": "v22.23.5",
     "platform": "linux",
     "arch": "x64",
-    "cpu": "AMD EPYC 9V74 80-Core Processor",
-    "logicalCpus": 9,
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logicalCpus": 4,
     "engine": "0.1.0",
     "note": "Hosted CPU measurements; not owner hardware or audio-device latency."
   },
   "source": {
-    "sha256": "4a3170faea65910af1bcd4f4be5ea0511db68cf6850495427ecb2e3ce292e3ca",
+    "sha256": "7ced6c90f653a8db3ec45013bd73c20d2a68a1d6d41387d11ab27043e9d49dbe",
     "files": [
       {
         "path": "src/audio/dsp.js",
@@ -23,7 +23,7 @@
       },
       {
         "path": "src/composition/nodes.js",
-        "sha256": "c5baf3591bdbd244f0ab69c0af1897d65151daf963bff61dbae283ca0df61edd"
+        "sha256": "9044d1ae1f7def7b991b6cc696c5aa610d598f2667c6ce4ae08954f90a207238"
       },
       {
         "path": "src/engine/analysis.js",
@@ -59,7 +59,7 @@
       },
       {
         "path": "src/factory/index.js",
-        "sha256": "c4ae92dd23c881206fd25c793a5f3858db361b99b8164e08be4433dc03dcfde2"
+        "sha256": "15f6a2a7a836c725a9dddf53b112d4a76f0bf33f572b13bb8ecac273afccce3b"
       },
       {
         "path": "src/factory/population.js",
@@ -92,19 +92,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 101.94715100000002,
-      "speedVsRealtime": 29.42701164841771,
+      "elapsedMs": 75.582702,
+      "speedVsRealtime": 39.69162150355514,
       "blockMs": {
-        "p50": 0.07254699999998593,
-        "p95": 0.15125299999999697,
-        "p99": 0.2608250000000112,
-        "max": 0.38611899999997945
+        "p50": 0.05172799999999711,
+        "p95": 0.144818000000015,
+        "p99": 0.4804950000000048,
+        "max": 0.9397179999999992
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.0978093750000042,
-      "cpuMs": 182.896,
+      "p99BudgetRatio": 0.1801856250000018,
+      "cpuMs": 128.176,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 197032,
+      "heapDeltaBytes": 754256,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -118,8 +118,8 @@
         "peak": 0.0028124714735895395,
         "rms": 0.0012365475312712034
       },
-      "averageBlockMs": 0.09061968977777779,
-      "averageBudgetRatio": 0.03398238366666667,
+      "averageBlockMs": 0.067184624,
+      "averageBudgetRatio": 0.025194234,
       "runtimeFaultFree": true
     },
     {
@@ -130,19 +130,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 68.00036500000004,
-      "speedVsRealtime": 44.11741025213612,
+      "elapsedMs": 50.478545999999994,
+      "speedVsRealtime": 59.43118884604957,
       "blockMs": {
-        "p50": 0.050644999999974516,
-        "p95": 0.10897099999999682,
-        "p99": 0.18833700000004683,
-        "max": 0.539289999999994
+        "p50": 0.036495000000002165,
+        "p95": 0.1032160000000033,
+        "p99": 0.1257699999999886,
+        "max": 0.3991019999999992
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.07062637500001756,
-      "cpuMs": 106.96,
+      "p99BudgetRatio": 0.04716374999999573,
+      "cpuMs": 66.922,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 1833720,
+      "heapDeltaBytes": 849040,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -156,8 +156,8 @@
         "peak": 0.038402266800403595,
         "rms": 0.026736982988412678
       },
-      "averageBlockMs": 0.06044476888888893,
-      "averageBudgetRatio": 0.022666788333333347,
+      "averageBlockMs": 0.04486981866666666,
+      "averageBudgetRatio": 0.016826182,
       "runtimeFaultFree": true
     },
     {
@@ -168,19 +168,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 94.83424999999994,
-      "speedVsRealtime": 31.634140619027427,
+      "elapsedMs": 62.22383500000001,
+      "speedVsRealtime": 48.213036049610245,
       "blockMs": {
-        "p50": 0.07748399999996991,
-        "p95": 0.12061799999997902,
-        "p99": 0.1569109999999796,
-        "max": 0.43550199999992856
+        "p50": 0.05399199999999382,
+        "p95": 0.060871000000020103,
+        "p99": 0.08112199999999348,
+        "max": 0.18519900000001144
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.05884162499999235,
-      "cpuMs": 99.314,
+      "p99BudgetRatio": 0.030420749999997554,
+      "cpuMs": 63.312,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 3580824,
+      "heapDeltaBytes": 1370088,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -194,8 +194,8 @@
         "peak": 0.06691407412290573,
         "rms": 0.04562378706452989
       },
-      "averageBlockMs": 0.08429711111111106,
-      "averageBudgetRatio": 0.03161141666666665,
+      "averageBlockMs": 0.05531007555555556,
+      "averageBudgetRatio": 0.020741278333333335,
       "runtimeFaultFree": true
     },
     {
@@ -206,19 +206,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 93.81991500000004,
-      "speedVsRealtime": 31.97615346379283,
+      "elapsedMs": 67.16386500000004,
+      "speedVsRealtime": 44.66687555875467,
       "blockMs": {
-        "p50": 0.07039399999996476,
-        "p95": 0.1677869999999757,
-        "p99": 0.2748749999999518,
-        "max": 0.6632670000000189
+        "p50": 0.050175999999964915,
+        "p95": 0.09312099999999646,
+        "p99": 0.3390709999999899,
+        "max": 0.4765679999999861
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.10307812499998192,
-      "cpuMs": 122.779,
+      "p99BudgetRatio": 0.12715162499999622,
+      "cpuMs": 86.08,
       "warmupSeconds": 1,
-      "heapDeltaBytes": -50680,
+      "heapDeltaBytes": 473704,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -232,8 +232,8 @@
         "peak": 0.00031253084307536483,
         "rms": 0.0001350841549383576
       },
-      "averageBlockMs": 0.08339548000000004,
-      "averageBudgetRatio": 0.031273305000000015,
+      "averageBlockMs": 0.05970121333333337,
+      "averageBudgetRatio": 0.022387955000000015,
       "runtimeFaultFree": true
     },
     {
@@ -244,19 +244,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 97.2582910000001,
-      "speedVsRealtime": 30.84569931421062,
+      "elapsedMs": 64.77207800000002,
+      "speedVsRealtime": 46.31625374131117,
       "blockMs": {
-        "p50": 0.07984800000008363,
-        "p95": 0.11281599999995251,
-        "p99": 0.17662000000007083,
-        "max": 1.1063309999999547
+        "p50": 0.05657599999995,
+        "p95": 0.06324600000004921,
+        "p99": 0.09235899999998765,
+        "max": 0.14002100000004702
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.06623250000002656,
-      "cpuMs": 101.309,
+      "p99BudgetRatio": 0.03463462499999537,
+      "cpuMs": 64.805,
       "warmupSeconds": 1,
-      "heapDeltaBytes": -2788784,
+      "heapDeltaBytes": -349464,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -268,10 +268,10 @@
         "nodeErrors": 0,
         "lastError": null,
         "peak": 0.0637308806180954,
-        "rms": 0.030115995698318705
+        "rms": 0.030115995698324283
       },
-      "averageBlockMs": 0.08645181422222231,
-      "averageBudgetRatio": 0.03241943033333337,
+      "averageBlockMs": 0.057575180444444464,
+      "averageBudgetRatio": 0.021590692666666675,
       "runtimeFaultFree": true
     },
     {
@@ -282,19 +282,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 74.78388499999994,
-      "speedVsRealtime": 40.11559442251499,
+      "elapsedMs": 49.335717000000045,
+      "speedVsRealtime": 60.807872722311856,
       "blockMs": {
-        "p50": 0.06144100000005892,
-        "p95": 0.09803499999998166,
-        "p99": 0.12790800000004765,
-        "max": 0.36462699999992765
+        "p50": 0.04269499999998061,
+        "p95": 0.04949499999997897,
+        "p99": 0.07637599999998201,
+        "max": 0.17578500000001895
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.04796550000001787,
-      "cpuMs": 81.352,
+      "p99BudgetRatio": 0.028640999999993255,
+      "cpuMs": 53.673,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 1264808,
+      "heapDeltaBytes": 504752,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -308,8 +308,8 @@
         "peak": 0.004712608177214861,
         "rms": 0.0023001813137772014
       },
-      "averageBlockMs": 0.0664745644444444,
-      "averageBudgetRatio": 0.024927961666666647,
+      "averageBlockMs": 0.04385397066666671,
+      "averageBudgetRatio": 0.016445239000000014,
       "runtimeFaultFree": true
     },
     {
@@ -320,19 +320,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 132.58120199999996,
-      "speedVsRealtime": 22.62764219018018,
+      "elapsedMs": 90.131395,
+      "speedVsRealtime": 33.28473946286974,
       "blockMs": {
-        "p50": 0.12238099999990482,
-        "p95": 0.20077600000013263,
-        "p99": 0.2358080000001337,
-        "max": 0.5415279999999711
+        "p50": 0.08554900000001453,
+        "p95": 0.1364259999999149,
+        "p99": 0.1534319999999525,
+        "max": 0.24825400000008813
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.08842800000005013,
-      "cpuMs": 132.533,
+      "p99BudgetRatio": 0.057536999999982186,
+      "cpuMs": 90.2,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 1563640,
+      "heapDeltaBytes": -1093048,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -346,8 +346,8 @@
         "peak": 0.03443971648812294,
         "rms": 0.01566654035426358
       },
-      "averageBlockMs": 0.1178499573333333,
-      "averageBudgetRatio": 0.044193733999999985,
+      "averageBlockMs": 0.08011679555555555,
+      "averageBudgetRatio": 0.030043798333333333,
       "runtimeFaultFree": true
     },
     {
@@ -358,19 +358,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 190.230679,
-      "speedVsRealtime": 15.770326930284467,
+      "elapsedMs": 119.54225099999996,
+      "speedVsRealtime": 25.095729542519663,
       "blockMs": {
-        "p50": 0.14716700000008132,
-        "p95": 0.2588510000000497,
-        "p99": 0.3077139999998053,
-        "max": 0.5112930000000233
+        "p50": 0.1002809999999954,
+        "p95": 0.13082799999995132,
+        "p99": 0.2714089999999487,
+        "max": 0.7272669999999835
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.11539274999992699,
-      "cpuMs": 211.553,
+      "p99BudgetRatio": 0.10177837499998077,
+      "cpuMs": 128.093,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 1509408,
+      "heapDeltaBytes": -2450296,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -384,8 +384,8 @@
         "peak": 0.045429427176713943,
         "rms": 0.02519617877848404
       },
-      "averageBlockMs": 0.1690939368888889,
-      "averageBudgetRatio": 0.06341022633333333,
+      "averageBlockMs": 0.10625977866666664,
+      "averageBudgetRatio": 0.03984741699999999,
       "runtimeFaultFree": true
     },
     {
@@ -396,19 +396,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 114.10925199999997,
-      "speedVsRealtime": 26.290593859996566,
+      "elapsedMs": 78.59531600000003,
+      "speedVsRealtime": 38.17021360407787,
       "blockMs": {
-        "p50": 0.0941579999998794,
-        "p95": 0.1567410000000109,
-        "p99": 0.20122700000001714,
-        "max": 0.38075099999991835
+        "p50": 0.06614999999999327,
+        "p95": 0.10708099999999376,
+        "p99": 0.1215029999999615,
+        "max": 0.25210100000003877
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.07546012500000643,
-      "cpuMs": 119.704,
+      "p99BudgetRatio": 0.045563624999985564,
+      "cpuMs": 81.412,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 2335984,
+      "heapDeltaBytes": -379696,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -422,8 +422,8 @@
         "peak": 0.11982760578393936,
         "rms": 0.06839304265776325
       },
-      "averageBlockMs": 0.10143044622222219,
-      "averageBudgetRatio": 0.03803641733333332,
+      "averageBlockMs": 0.06986250311111113,
+      "averageBudgetRatio": 0.026198438666666674,
       "runtimeFaultFree": true
     },
     {
@@ -434,19 +434,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 82.20654799999988,
-      "speedVsRealtime": 36.49344332035453,
+      "elapsedMs": 51.93286400000011,
+      "speedVsRealtime": 57.76688918985854,
       "blockMs": {
-        "p50": 0.06557599999996455,
-        "p95": 0.11760400000002846,
-        "p99": 0.1714119999999184,
-        "max": 0.3891040000000885
+        "p50": 0.04255400000010923,
+        "p95": 0.07605399999988549,
+        "p99": 0.08324599999991733,
+        "max": 0.2062909999999647
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.0642794999999694,
-      "cpuMs": 82.349,
+      "p99BudgetRatio": 0.031217249999969,
+      "cpuMs": 60.434,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 3330768,
+      "heapDeltaBytes": -506744,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -460,8 +460,8 @@
         "peak": 0.060614388436079025,
         "rms": 0.03317216966742246
       },
-      "averageBlockMs": 0.07307248711111101,
-      "averageBudgetRatio": 0.02740218266666663,
+      "averageBlockMs": 0.046162545777777876,
+      "averageBudgetRatio": 0.017310954666666704,
       "runtimeFaultFree": true
     },
     {
@@ -472,19 +472,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 110.21016099999997,
-      "speedVsRealtime": 27.220720601252008,
+      "elapsedMs": 61.562096999999994,
+      "speedVsRealtime": 48.731283471386625,
       "blockMs": {
-        "p50": 0.07327800000007301,
-        "p95": 0.17723100000011982,
-        "p99": 0.21969400000011774,
-        "max": 0.48612600000001294
+        "p50": 0.0472620000000461,
+        "p95": 0.0754829999998492,
+        "p99": 0.08290499999998246,
+        "max": 0.2060510000001159
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.08238525000004415,
-      "cpuMs": 110.582,
+      "p99BudgetRatio": 0.031089374999993424,
+      "cpuMs": 62.108,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 210264,
+      "heapDeltaBytes": 309656,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -498,8 +498,8 @@
         "peak": 0.0006942449253983796,
         "rms": 0.0003210926931687557
       },
-      "averageBlockMs": 0.09796458755555552,
-      "averageBudgetRatio": 0.03673672033333333,
+      "averageBlockMs": 0.054721863999999995,
+      "averageBudgetRatio": 0.020520698999999996,
       "runtimeFaultFree": true
     },
     {
@@ -510,19 +510,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 63.63201300000014,
-      "speedVsRealtime": 47.14608038566992,
+      "elapsedMs": 35.000207000000046,
+      "speedVsRealtime": 85.71377877850826,
       "blockMs": {
-        "p50": 0.04776999999990039,
-        "p95": 0.08569699999998193,
-        "p99": 0.11252599999988888,
-        "max": 0.5461949999998978
+        "p50": 0.03129699999999502,
+        "p95": 0.034152000000176486,
+        "p99": 0.042234000000007654,
+        "max": 0.1477230000000418
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.04219724999995833,
-      "cpuMs": 74.488,
+      "p99BudgetRatio": 0.01583775000000287,
+      "cpuMs": 35.079,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 1700024,
+      "heapDeltaBytes": 1471752,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -536,8 +536,8 @@
         "peak": 0.060731761157512665,
         "rms": 0.023456729226720673
       },
-      "averageBlockMs": 0.05656178933333346,
-      "averageBudgetRatio": 0.02121067100000005,
+      "averageBlockMs": 0.031111295111111152,
+      "averageBudgetRatio": 0.011666735666666681,
       "runtimeFaultFree": true
     },
     {
@@ -548,19 +548,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 90.19200000000001,
-      "speedVsRealtime": 33.262373602980304,
+      "elapsedMs": 59.75755500000014,
+      "speedVsRealtime": 50.202857195211436,
       "blockMs": {
-        "p50": 0.06958199999985482,
-        "p95": 0.13453800000002047,
-        "p99": 0.18161799999984396,
-        "max": 0.30738300000007257
+        "p50": 0.051087000000052285,
+        "p95": 0.06039099999998143,
+        "p99": 0.0986089999998967,
+        "max": 0.19531499999993684
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.06810674999994148,
-      "cpuMs": 98.617,
+      "p99BudgetRatio": 0.03697837499996126,
+      "cpuMs": 65.944,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 2805664,
+      "heapDeltaBytes": 575864,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -574,8 +574,8 @@
         "peak": 0.028338110074400902,
         "rms": 0.016457780051032
       },
-      "averageBlockMs": 0.08017066666666667,
-      "averageBudgetRatio": 0.030064000000000004,
+      "averageBlockMs": 0.05311782666666679,
+      "averageBudgetRatio": 0.019919185000000048,
       "runtimeFaultFree": true
     },
     {
@@ -586,19 +586,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 89.52798099999973,
-      "speedVsRealtime": 33.509076899656755,
+      "elapsedMs": 54.209196999999904,
+      "speedVsRealtime": 55.341162865777285,
       "blockMs": {
-        "p50": 0.0701430000003711,
-        "p95": 0.13594999999986612,
-        "p99": 0.2142060000001038,
-        "max": 1.7115519999999833
+        "p50": 0.04653000000007523,
+        "p95": 0.06092100000000755,
+        "p99": 0.1284539999999197,
+        "max": 0.3224760000000515
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.08032725000003893,
-      "cpuMs": 115.154,
+      "p99BudgetRatio": 0.04817024999996988,
+      "cpuMs": 71.632,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 154912,
+      "heapDeltaBytes": 2053208,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -612,8 +612,8 @@
         "peak": 0.00027339125517755747,
         "rms": 0.00014147034758092106
       },
-      "averageBlockMs": 0.07958042755555532,
-      "averageBudgetRatio": 0.029842660333333243,
+      "averageBlockMs": 0.0481859528888888,
+      "averageBudgetRatio": 0.0180697323333333,
       "runtimeFaultFree": true
     },
     {
@@ -624,19 +624,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 73.65992899999992,
-      "speedVsRealtime": 40.72770691918537,
+      "elapsedMs": 46.330555000000004,
+      "speedVsRealtime": 64.75208423469134,
       "blockMs": {
-        "p50": 0.05471099999977014,
-        "p95": 0.10956100000021252,
-        "p99": 0.13391700000011042,
-        "max": 0.36397600000009334
+        "p50": 0.03554400000007263,
+        "p95": 0.08974499999999352,
+        "p99": 0.1790099999998347,
+        "max": 0.2671229999998559
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.05021887500004141,
-      "cpuMs": 76.1,
+      "p99BudgetRatio": 0.06712874999993801,
+      "cpuMs": 49.156,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 561920,
+      "heapDeltaBytes": 568992,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -650,8 +650,8 @@
         "peak": 0.0059786573983728886,
         "rms": 0.0035934937847613376
       },
-      "averageBlockMs": 0.06547549244444437,
-      "averageBudgetRatio": 0.02455330966666664,
+      "averageBlockMs": 0.04118271555555556,
+      "averageBudgetRatio": 0.015443518333333335,
       "runtimeFaultFree": true
     },
     {
@@ -662,19 +662,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 98.01207299999987,
-      "speedVsRealtime": 30.608474121346294,
+      "elapsedMs": 61.39581599999997,
+      "speedVsRealtime": 48.86326455861425,
       "blockMs": {
-        "p50": 0.07870500000035463,
-        "p95": 0.14251000000012937,
-        "p99": 0.17614000000003216,
-        "max": 0.40764100000023973
+        "p50": 0.054581999999982145,
+        "p95": 0.06322499999987485,
+        "p99": 0.08315499999980602,
+        "max": 0.1299659999999676
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.06605250000001206,
-      "cpuMs": 98.024,
+      "p99BudgetRatio": 0.03118312499992726,
+      "cpuMs": 63.352,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 1299112,
+      "heapDeltaBytes": 1881328,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -688,8 +688,8 @@
         "peak": 0.0690363347530365,
         "rms": 0.054458374235276934
       },
-      "averageBlockMs": 0.08712184266666656,
-      "averageBudgetRatio": 0.03267069099999996,
+      "averageBlockMs": 0.05457405866666664,
+      "averageBudgetRatio": 0.02046527199999999,
       "runtimeFaultFree": true
     },
     {
@@ -700,19 +700,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 141.310344,
-      "speedVsRealtime": 21.229868352737153,
+      "elapsedMs": 56.15756599999986,
+      "speedVsRealtime": 53.42111871444014,
       "blockMs": {
-        "p50": 0.07210600000007616,
-        "p95": 0.26569199999994453,
-        "p99": 0.49509900000020934,
-        "max": 10.78823599999987
+        "p50": 0.05054599999994025,
+        "p95": 0.05514299999981631,
+        "p99": 0.06859399999984817,
+        "max": 0.16482899999982692
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.1856621250000785,
-      "cpuMs": 160.6,
+      "p99BudgetRatio": 0.025722749999943062,
+      "cpuMs": 56.241,
       "warmupSeconds": 1,
-      "heapDeltaBytes": -589480,
+      "heapDeltaBytes": 3177824,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -726,8 +726,8 @@
         "peak": 0.013573345728218555,
         "rms": 0.007766555010420102
       },
-      "averageBlockMs": 0.12560919466666665,
-      "averageBudgetRatio": 0.04710344799999999,
+      "averageBlockMs": 0.04991783644444432,
+      "averageBudgetRatio": 0.01871918866666662,
       "runtimeFaultFree": true
     },
     {
@@ -738,19 +738,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 184.98748299999988,
-      "speedVsRealtime": 16.21731347087955,
+      "elapsedMs": 100.13907799999993,
+      "speedVsRealtime": 29.95833454747808,
       "blockMs": {
-        "p50": 0.15691199999992023,
-        "p95": 0.21609900000021298,
-        "p99": 0.25367400000004636,
-        "max": 4.244164000000183
+        "p50": 0.08869299999992108,
+        "p95": 0.11184899999989284,
+        "p99": 0.12163400000008551,
+        "max": 0.28925600000002305
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.09512775000001739,
-      "cpuMs": 191.033,
+      "p99BudgetRatio": 0.045612750000032065,
+      "cpuMs": 113.242,
       "warmupSeconds": 1,
-      "heapDeltaBytes": -2556008,
+      "heapDeltaBytes": 1642336,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -764,8 +764,8 @@
         "peak": 0.12833000719547272,
         "rms": 0.06918261878265262
       },
-      "averageBlockMs": 0.16443331822222212,
-      "averageBudgetRatio": 0.0616624943333333,
+      "averageBlockMs": 0.08901251377777772,
+      "averageBudgetRatio": 0.03337969266666664,
       "runtimeFaultFree": true
     },
     {
@@ -776,19 +776,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 132.00970899999993,
-      "speedVsRealtime": 22.725601190439725,
+      "elapsedMs": 79.2558120000001,
+      "speedVsRealtime": 37.852113609030916,
       "blockMs": {
-        "p50": 0.10199999999986176,
-        "p95": 0.19327500000008513,
-        "p99": 0.24114499999996042,
-        "max": 0.6361679999999978
+        "p50": 0.06889400000000023,
+        "p95": 0.08191400000009708,
+        "p99": 0.1136820000001535,
+        "max": 0.20562999999992826
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.09042937499998516,
-      "cpuMs": 132.154,
+      "p99BudgetRatio": 0.04263075000005756,
+      "cpuMs": 80.791,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 3196800,
+      "heapDeltaBytes": -29424,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -802,8 +802,8 @@
         "peak": 0.06248205155134201,
         "rms": 0.040020919482745484
       },
-      "averageBlockMs": 0.1173419635555555,
-      "averageBudgetRatio": 0.044003236333333307,
+      "averageBlockMs": 0.07044961066666676,
+      "averageBudgetRatio": 0.026418604000000036,
       "runtimeFaultFree": true
     },
     {
@@ -814,19 +814,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 3,
-      "elapsedMs": 133.45861400000013,
-      "speedVsRealtime": 22.47887873314792,
+      "elapsedMs": 97.91364200000021,
+      "speedVsRealtime": 30.63924432511655,
       "blockMs": {
-        "p50": 0.11374799999975949,
-        "p95": 0.13400700000011057,
-        "p99": 0.20915800000011586,
-        "max": 0.5370709999997416
+        "p50": 0.08476799999994,
+        "p95": 0.09235899999998765,
+        "p99": 0.13856900000018868,
+        "max": 0.1809019999998327
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.07843425000004345,
-      "cpuMs": 135.77,
+      "p99BudgetRatio": 0.051963375000070755,
+      "cpuMs": 99.419,
       "warmupSeconds": 1,
-      "heapDeltaBytes": -984336,
+      "heapDeltaBytes": -562704,
       "stats": {
         "blocks": 1125,
         "frames": 144000,
@@ -840,8 +840,8 @@
         "peak": 0.08460153639316559,
         "rms": 0.03517938442025014
       },
-      "averageBlockMs": 0.11862987911111122,
-      "averageBudgetRatio": 0.04448620466666671,
+      "averageBlockMs": 0.08703434844444463,
+      "averageBudgetRatio": 0.03263788066666674,
       "runtimeFaultFree": true
     }
   ],
@@ -854,19 +854,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 5,
-      "elapsedMs": 94.29897200000005,
-      "speedVsRealtime": 53.02284737526086,
+      "elapsedMs": 61.540944999999965,
+      "speedVsRealtime": 81.24672118700815,
       "blockMs": {
-        "p50": 0.045846999999866966,
-        "p95": 0.06539599999996426,
-        "p99": 0.11736299999984112,
-        "max": 1.1578059999997095
+        "p50": 0.030346000000008644,
+        "p95": 0.043835999999828346,
+        "p99": 0.07414199999993798,
+        "max": 0.1465610000000197
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.04401112499994042,
-      "cpuMs": 107.461,
+      "p99BudgetRatio": 0.027803249999976742,
+      "cpuMs": 62.223,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 1508848,
+      "heapDeltaBytes": -2146720,
       "stats": {
         "blocks": 1875,
         "frames": 240000,
@@ -880,8 +880,8 @@
         "peak": 0.01345694251358509,
         "rms": 0.005755341896008302
       },
-      "averageBlockMs": 0.05029278506666669,
-      "averageBudgetRatio": 0.01885979440000001,
+      "averageBlockMs": 0.03282183733333331,
+      "averageBudgetRatio": 0.012308188999999994,
       "runtimeFaultFree": true,
       "lanes": 1
     },
@@ -893,19 +893,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 5,
-      "elapsedMs": 303.36915,
-      "speedVsRealtime": 16.48157039039731,
+      "elapsedMs": 205.65389300000015,
+      "speedVsRealtime": 24.312693171337127,
       "blockMs": {
-        "p50": 0.1523549999997158,
-        "p95": 0.20520299999998315,
-        "p99": 0.29181999999991604,
-        "max": 0.7213230000002113
+        "p50": 0.10382699999991019,
+        "p95": 0.1459999999997308,
+        "p99": 0.1707169999999678,
+        "max": 0.24794400000018868
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.10943249999996851,
-      "cpuMs": 305.427,
+      "p99BudgetRatio": 0.06401887499998793,
+      "cpuMs": 217.605,
       "warmupSeconds": 1,
-      "heapDeltaBytes": -3358976,
+      "heapDeltaBytes": -376064,
       "stats": {
         "blocks": 1875,
         "frames": 240000,
@@ -919,8 +919,8 @@
         "peak": 0.008866813965141773,
         "rms": 0.0031285887629162873
       },
-      "averageBlockMs": 0.16179688,
-      "averageBudgetRatio": 0.06067383,
+      "averageBlockMs": 0.10968207626666675,
+      "averageBudgetRatio": 0.04113077860000003,
       "runtimeFaultFree": true,
       "lanes": 4
     },
@@ -932,19 +932,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 5,
-      "elapsedMs": 594.9841200000005,
-      "speedVsRealtime": 8.40358562847021,
+      "elapsedMs": 396.7112320000001,
+      "speedVsRealtime": 12.60362600472073,
       "blockMs": {
-        "p50": 0.30540000000019063,
-        "p95": 0.4066389999998137,
-        "p99": 0.5227399999994304,
-        "max": 0.813057999999728
+        "p50": 0.20215400000006412,
+        "p95": 0.2564970000003086,
+        "p99": 0.28591099999994185,
+        "max": 0.48786599999993996
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.19602749999978641,
-      "cpuMs": 599.633,
+      "p99BudgetRatio": 0.1072166249999782,
+      "cpuMs": 405.004,
       "warmupSeconds": 1,
-      "heapDeltaBytes": 52392,
+      "heapDeltaBytes": -2271480,
       "stats": {
         "blocks": 1875,
         "frames": 240000,
@@ -958,8 +958,8 @@
         "peak": 0.008067471906542778,
         "rms": 0.0026043878349598067
       },
-      "averageBlockMs": 0.31732486400000026,
-      "averageBudgetRatio": 0.11899682400000011,
+      "averageBlockMs": 0.21157932373333338,
+      "averageBudgetRatio": 0.07934224640000002,
       "runtimeFaultFree": true,
       "lanes": 8
     },
@@ -971,19 +971,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 5,
-      "elapsedMs": 1185.6231339999995,
-      "speedVsRealtime": 4.217191666234814,
+      "elapsedMs": 811.5517770000001,
+      "speedVsRealtime": 6.1610363524593685,
       "blockMs": {
-        "p50": 0.6037990000004356,
-        "p95": 0.8095229999998992,
-        "p99": 1.0149549999996452,
-        "max": 3.5136469999997644
+        "p50": 0.4069339999996373,
+        "p95": 0.5728440000002593,
+        "p99": 0.792185000000245,
+        "max": 1.4197810000000572
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 0.38060812499986696,
-      "cpuMs": 1192.848,
+      "p99BudgetRatio": 0.2970693750000919,
+      "cpuMs": 819.272,
       "warmupSeconds": 1,
-      "heapDeltaBytes": -1740856,
+      "heapDeltaBytes": -5910184,
       "stats": {
         "blocks": 1875,
         "frames": 240000,
@@ -997,8 +997,8 @@
         "peak": 0.007735411636531353,
         "rms": 0.002523231980861793
       },
-      "averageBlockMs": 0.632332338133333,
-      "averageBudgetRatio": 0.2371246267999999,
+      "averageBlockMs": 0.43282761440000006,
+      "averageBudgetRatio": 0.16231035540000002,
       "runtimeFaultFree": true,
       "lanes": 16
     },
@@ -1010,19 +1010,19 @@
       "sampleRate": 48000,
       "blockSize": 128,
       "secondsRendered": 5,
-      "elapsedMs": 2823.740707,
-      "speedVsRealtime": 1.7707008251873462,
+      "elapsedMs": 1565.8131490000005,
+      "speedVsRealtime": 3.193229028120774,
       "blockMs": {
-        "p50": 1.259024999999383,
-        "p95": 2.1322019999988697,
-        "p99": 3.2454630000002,
-        "max": 100.66600600000038
+        "p50": 0.8110130000004574,
+        "p95": 0.97519100000045,
+        "p99": 1.0940400000008594,
+        "max": 2.123823999999331
       },
       "budgetMs": 2.6666666666666665,
-      "p99BudgetRatio": 1.217048625000075,
-      "cpuMs": 2840.595,
+      "p99BudgetRatio": 0.4102650000003223,
+      "cpuMs": 1581.053,
       "warmupSeconds": 1,
-      "heapDeltaBytes": -3520208,
+      "heapDeltaBytes": 6431088,
       "stats": {
         "blocks": 1875,
         "frames": 240000,
@@ -1036,24 +1036,24 @@
         "peak": 0.0075355758890509605,
         "rms": 0.00240017659309147
       },
-      "averageBlockMs": 1.5059950437333334,
-      "averageBudgetRatio": 0.5647481414,
+      "averageBlockMs": 0.8351003461333336,
+      "averageBudgetRatio": 0.3131626298000001,
       "runtimeFaultFree": true,
       "lanes": 32
     }
   ],
   "sourceStable": true,
-  "completed": "2026-12-01T01:02:08.902Z",
+  "completed": "2026-12-01T01:35:37.229Z",
   "summary": {
     "cases": 25,
     "sourceStable": true,
     "runtimeFaultFree": true,
-    "factorySlowestRealtimeFactor": 15.770326930284467,
-    "factoryFastestRealtimeFactor": 47.14608038566992,
-    "factoryWorstP99Ms": 0.49509900000020934,
-    "factoryWorstSingleBlockMs": 10.78823599999987,
+    "factorySlowestRealtimeFactor": 25.095729542519663,
+    "factoryFastestRealtimeFactor": 85.71377877850826,
+    "factoryWorstP99Ms": 0.4804950000000048,
+    "factoryWorstSingleBlockMs": 0.9397179999999992,
     "capacityLargestTestedLanes": 32,
-    "capacityLargestObservedP99WithinBudgetLanes": 16,
+    "capacityLargestObservedP99WithinBudgetLanes": 32,
     "note": "Observed timing summaries are descriptive. A below-budget percentile is not a glitch-free or physical-performance acceptance claim."
   }
 }

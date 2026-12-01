@@ -1,0 +1,212 @@
+{
+  "format": "patchbay-qualification",
+  "version": 1,
+  "generated": "2026-12-01T01:53:10.549Z",
+  "engine": "0.1.0",
+  "qualifiedRevision": "88b0c78926b442d82e02f99f68ada56196665561",
+  "applicationSourceRevision": "dbd6336012667921a189d7782eb37e28d80641f9",
+  "applicationSourceUnchanged": true,
+  "workflowRun": 46554335885,
+  "workflowUrl": "https://github.com/techrote/thepatchbay/actions/runs/46554335885",
+  "jobs": [
+    {
+      "name": "instrument",
+      "id": 142325473721,
+      "conclusion": "success"
+    },
+    {
+      "name": "browser (chromium)",
+      "id": 142325473694,
+      "conclusion": "success"
+    },
+    {
+      "name": "browser (firefox)",
+      "id": 142325473402,
+      "conclusion": "success"
+    }
+  ],
+  "source": {
+    "sha256": "7ced6c90f653a8db3ec45013bd73c20d2a68a1d6d41387d11ab27043e9d49dbe",
+    "files": [
+      {
+        "path": "src/audio/dsp.js",
+        "sha256": "f4f2eb5d5dc43af5f793e21c8fb7eec0e56d5a2250d0f8d8dfe51b6cf831e1b9"
+      },
+      {
+        "path": "src/composition/harmony.js",
+        "sha256": "80f7a8e6265defc383d417b1dfdc535a3b6f94b7e574ca8e14c1f3ec1058fcb7"
+      },
+      {
+        "path": "src/composition/nodes.js",
+        "sha256": "9044d1ae1f7def7b991b6cc696c5aa610d598f2667c6ce4ae08954f90a207238"
+      },
+      {
+        "path": "src/engine/analysis.js",
+        "sha256": "49a7ab36080aad9e68471e0aae82d8b5d18864fa7da4004e5b56e9a2a8835d49"
+      },
+      {
+        "path": "src/engine/math.js",
+        "sha256": "1acd55833a84795ede8f8ccf2c5fdbf7ff9a7b92d74358d2e3f74a1ce1bcaeeb"
+      },
+      {
+        "path": "src/engine/patch.js",
+        "sha256": "236e7fb1188d5dff05affe6c3923c26442be8f80b630895543c354836a127bc4"
+      },
+      {
+        "path": "src/engine/registry.js",
+        "sha256": "f7bcb0f8a8151478b51d4a9e5ef48b150810a8894fedcaa476bd32db3f94a921"
+      },
+      {
+        "path": "src/engine/render.js",
+        "sha256": "ab162e40c92e3d5936725ed0ff2206d414f8be9d3a229dc58692067a452c14c6"
+      },
+      {
+        "path": "src/engine/runtime.js",
+        "sha256": "12e78f6d996ea0f4c98089d2179e9ca9389222a1fcd408dcaaca27ef1c753634"
+      },
+      {
+        "path": "src/engine/wav.js",
+        "sha256": "69918dedd4d266ffaef4ffd95804d1da04cb10deaac6e707632bcef5b6e59c2d"
+      },
+      {
+        "path": "src/factory/builders.js",
+        "sha256": "384713bbef7a2d7a8a6f17d3b266b146176105a134b63a58ff73097fe64a954a"
+      },
+      {
+        "path": "src/factory/index.js",
+        "sha256": "15f6a2a7a836c725a9dddf53b112d4a76f0bf33f572b13bb8ecac273afccce3b"
+      },
+      {
+        "path": "src/factory/population.js",
+        "sha256": "7b0f21b8631412199361c7ae3e8073d6e7873f7b28119b8ed86e5c1658eef210"
+      }
+    ]
+  },
+  "cleanCheckout": true,
+  "tests": {
+    "count": 87,
+    "pass": 87,
+    "fail": 0
+  },
+  "build": {
+    "files": 46,
+    "sourceRevision": "88b0c78926b442d82e02f99f68ada56196665561",
+    "worktreeDirty": false
+  },
+  "factory": {
+    "patches": 20,
+    "duration": 8,
+    "sampleRate": 48000,
+    "completeRepeat": true,
+    "pass": true
+  },
+  "macros": {
+    "patches": 20,
+    "cases": 340,
+    "failures": 0,
+    "limitedCases": 0,
+    "silentCases": 0,
+    "highStepCases": 1
+  },
+  "longform": {
+    "patches": 3,
+    "duration": 90,
+    "completeRepeat": true,
+    "pass": true
+  },
+  "benchmark": {
+    "cases": 25,
+    "sourceStable": true,
+    "runtimeFaultFree": true,
+    "factorySlowestRealtimeFactor": 25.095729542519663,
+    "factoryFastestRealtimeFactor": 85.71377877850826,
+    "factoryWorstP99Ms": 0.4804950000000048,
+    "factoryWorstSingleBlockMs": 0.9397179999999992,
+    "capacityLargestTestedLanes": 32,
+    "capacityLargestObservedP99WithinBudgetLanes": 32,
+    "note": "Observed timing summaries are descriptive. A below-budget percentile is not a glitch-free or physical-performance acceptance claim."
+  },
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logicalCpus": 4,
+    "engine": "0.1.0",
+    "note": "Hosted CPU measurements; not owner hardware or audio-device latency."
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "141.0.7390.37",
+      "audioPass": true,
+      "productPass": true,
+      "productChecks": 13,
+      "workletPatches": 3,
+      "maxWorkletError": 0,
+      "physicalOutput": false
+    },
+    {
+      "name": "firefox",
+      "version": "142.0.1",
+      "audioPass": true,
+      "productPass": true,
+      "productChecks": 13,
+      "workletPatches": 3,
+      "maxWorkletError": 0,
+      "physicalOutput": false
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15442752757,
+      "name": "patchbay-genesis-evaluator",
+      "bytes": 8564638,
+      "digest": "sha256:393a1387bdf87e9de4d3a5cc566c5f7d3b20dcc34790e2cff85c7accae74a47b",
+      "url": "https://github.com/techrote/thepatchbay/actions/runs/46554335885/artifacts/15442752757",
+      "expiresAt": "2026-12-31T01:35:40Z"
+    },
+    {
+      "id": 15442147577,
+      "name": "patchbay-browser-firefox",
+      "bytes": 2190765,
+      "digest": "sha256:e387fb55c5a8fe385b5a745ee7d45a2426ab3f328e587c2aada27fe9a2719c14",
+      "url": "https://github.com/techrote/thepatchbay/actions/runs/46554335885/artifacts/15442147577",
+      "expiresAt": "2026-12-31T01:35:10Z"
+    },
+    {
+      "id": 15441649783,
+      "name": "patchbay-browser-chromium",
+      "bytes": 2007857,
+      "digest": "sha256:994451c85f7ee928c939553e73710f66bff369cc8ce1e968e432b58c3dcb4d49",
+      "url": "https://github.com/techrote/thepatchbay/actions/runs/46554335885/artifacts/15441649783",
+      "expiresAt": "2026-12-31T01:35:42Z"
+    }
+  ],
+  "localQualificationInterruptions": [
+    {
+      "stage": "Long-form on final source",
+      "completedPatchesBeforeTermination": 2,
+      "exitCode": null,
+      "diagnostic": null
+    },
+    {
+      "stage": "Standalone long-form retry",
+      "signal": "SIGKILL",
+      "returnCode": -9,
+      "elapsedMs": 3100,
+      "maxRssKiB": 103180,
+      "stderr": "",
+      "cause": "Undetermined; no OOM attribution. Extended CI completed the same suite."
+    }
+  ],
+  "unverified": [
+    "Subjective sound and musical quality",
+    "Physical output and device latency",
+    "Hardware MIDI and audio interfaces",
+    "Safari and Edge acceptance",
+    "Mobile and assistive-technology usability",
+    "Glitch-free operation on owner hardware"
+  ],
+  "pass": true
+}

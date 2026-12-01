@@ -1,0 +1,310 @@
+{
+  "generated": "2026-12-01T01:35:38.711Z",
+  "sourceRevision": "88b0c78926b442d82e02f99f68ada56196665561",
+  "worktreeClean": true,
+  "runtime": "v22.23.5",
+  "source": {
+    "sha256": "7ced6c90f653a8db3ec45013bd73c20d2a68a1d6d41387d11ab27043e9d49dbe",
+    "files": [
+      {
+        "path": "src/audio/dsp.js",
+        "sha256": "f4f2eb5d5dc43af5f793e21c8fb7eec0e56d5a2250d0f8d8dfe51b6cf831e1b9"
+      },
+      {
+        "path": "src/composition/harmony.js",
+        "sha256": "80f7a8e6265defc383d417b1dfdc535a3b6f94b7e574ca8e14c1f3ec1058fcb7"
+      },
+      {
+        "path": "src/composition/nodes.js",
+        "sha256": "9044d1ae1f7def7b991b6cc696c5aa610d598f2667c6ce4ae08954f90a207238"
+      },
+      {
+        "path": "src/engine/analysis.js",
+        "sha256": "49a7ab36080aad9e68471e0aae82d8b5d18864fa7da4004e5b56e9a2a8835d49"
+      },
+      {
+        "path": "src/engine/math.js",
+        "sha256": "1acd55833a84795ede8f8ccf2c5fdbf7ff9a7b92d74358d2e3f74a1ce1bcaeeb"
+      },
+      {
+        "path": "src/engine/patch.js",
+        "sha256": "236e7fb1188d5dff05affe6c3923c26442be8f80b630895543c354836a127bc4"
+      },
+      {
+        "path": "src/engine/registry.js",
+        "sha256": "f7bcb0f8a8151478b51d4a9e5ef48b150810a8894fedcaa476bd32db3f94a921"
+      },
+      {
+        "path": "src/engine/render.js",
+        "sha256": "ab162e40c92e3d5936725ed0ff2206d414f8be9d3a229dc58692067a452c14c6"
+      },
+      {
+        "path": "src/engine/runtime.js",
+        "sha256": "12e78f6d996ea0f4c98089d2179e9ca9389222a1fcd408dcaaca27ef1c753634"
+      },
+      {
+        "path": "src/engine/wav.js",
+        "sha256": "69918dedd4d266ffaef4ffd95804d1da04cb10deaac6e707632bcef5b6e59c2d"
+      },
+      {
+        "path": "src/factory/builders.js",
+        "sha256": "384713bbef7a2d7a8a6f17d3b266b146176105a134b63a58ff73097fe64a954a"
+      },
+      {
+        "path": "src/factory/index.js",
+        "sha256": "15f6a2a7a836c725a9dddf53b112d4a76f0bf33f572b13bb8ecac273afccce3b"
+      },
+      {
+        "path": "src/factory/population.js",
+        "sha256": "7b0f21b8631412199361c7ae3e8073d6e7873f7b28119b8ed86e5c1658eef210"
+      }
+    ]
+  },
+  "workflowRun": "46554335885",
+  "job": "instrument",
+  "browser": null,
+  "tests": {
+    "count": 87,
+    "pass": 87,
+    "fail": 0
+  },
+  "build": {
+    "format": "patchbay-build",
+    "version": 1,
+    "engine": "0.1.0",
+    "sourceRevision": "88b0c78926b442d82e02f99f68ada56196665561",
+    "worktreeDirty": false,
+    "files": [
+      {
+        "path": "START-HERE.md",
+        "bytes": 529,
+        "sha256": "f7741a608c783a2410472cd615521dc426d6b5f8b0b508257702ec4dc01f81af"
+      },
+      {
+        "path": "index.html",
+        "bytes": 1131,
+        "sha256": "73f2e860d64cdce7ed786a11d2979853df2c5b9f299c35ede1737daab4ba1af6"
+      },
+      {
+        "path": "patches/basalt-engine.patch.json",
+        "bytes": 6281,
+        "sha256": "89663cf28591f215f6b5accbcf2de0348a02aa4cbd27f2e8e02c55198c286561"
+      },
+      {
+        "path": "patches/chromatic-moss.patch.json",
+        "bytes": 5589,
+        "sha256": "82c7c0758be85b5d903124b8385ebe32c2796929ab03d74cd1ba3520f15668fc"
+      },
+      {
+        "path": "patches/clockwork-orchard.patch.json",
+        "bytes": 5925,
+        "sha256": "97be1ac09ba8c49de62ea47ae7e1590402fd7231cfae92949ce014b137477c89"
+      },
+      {
+        "path": "patches/driftwood.patch.json",
+        "bytes": 5563,
+        "sha256": "5286d8d3d6f3b86962561057ffc61eebdacb89b9505e02f430a12ecff7d9cdbf"
+      },
+      {
+        "path": "patches/dub-cartography.patch.json",
+        "bytes": 6873,
+        "sha256": "560ce01f96e862ebbac8675df7eed55e77d8fdf3136144e379ec2a99021e1a71"
+      },
+      {
+        "path": "patches/folded-copper.patch.json",
+        "bytes": 5691,
+        "sha256": "67f701c700dd5885e0db07543c3840613848e94043ea03032c795f225f622167"
+      },
+      {
+        "path": "patches/glasshouse.patch.json",
+        "bytes": 5645,
+        "sha256": "52a2824168af8e0b0c7b82800e5aa36178445cd9dc50db6c3af945c36b3b35e8"
+      },
+      {
+        "path": "patches/magnetic-fields.patch.json",
+        "bytes": 6952,
+        "sha256": "1e1c7fec14c4d3e3ce9555e0f3566892f32d7f8c12c50070ffec2001034b60f7"
+      },
+      {
+        "path": "patches/memory-loom.patch.json",
+        "bytes": 5668,
+        "sha256": "a1cca0b7904f31dfd775228f461f9773d9314b71e7df94ad3cf45451f1bf94c0"
+      },
+      {
+        "path": "patches/meridian-bells.patch.json",
+        "bytes": 5267,
+        "sha256": "875632b97cd6c6509cf0786ff15ed06ded56dae5d21a13748ebb88b683f87523"
+      },
+      {
+        "path": "patches/night-transit.patch.json",
+        "bytes": 9025,
+        "sha256": "2f6f821c3144218c6ed4ec386b0abd132f1483c294c1d3bf16ccec86b54e6b6b"
+      },
+      {
+        "path": "patches/oxygen-ledger.patch.json",
+        "bytes": 6512,
+        "sha256": "79998e147e7984c94f5c00ed4cbd06c4c2ebbf371adee50a6b13ca6ed03e8a5f"
+      },
+      {
+        "path": "patches/paper-moons.patch.json",
+        "bytes": 4839,
+        "sha256": "f0c5f21b6599a7f9ae19e82e523d044e19d07eecc3583c91954d536165f9bf96"
+      },
+      {
+        "path": "patches/ratchet-atlas.patch.json",
+        "bytes": 5694,
+        "sha256": "da3c9567e555fcdb28f586837c9c19024141a253d9552207b912325b4c55f65f"
+      },
+      {
+        "path": "patches/rust-circuit.patch.json",
+        "bytes": 5765,
+        "sha256": "8c74f8cb53793da85794e6e797e18dfdac998705a4f69511a2b23d06a30fa20d"
+      },
+      {
+        "path": "patches/small-hours.patch.json",
+        "bytes": 6269,
+        "sha256": "fd8a49652ffdd36e22ef38494e044f15dc68ad315f61b72074e8527bcf10822c"
+      },
+      {
+        "path": "patches/still-current.patch.json",
+        "bytes": 6551,
+        "sha256": "10bf81635ee533c0fb3b7cadf1f8d6b227a12cf4bf33faea5c907005d3c92220"
+      },
+      {
+        "path": "patches/subterranean.patch.json",
+        "bytes": 6778,
+        "sha256": "c60d647bf033cb1bffd4897fc04c9fe1b3f01e567f35aa989c3202b182158bbd"
+      },
+      {
+        "path": "patches/tidal-garden.patch.json",
+        "bytes": 6494,
+        "sha256": "1621ffab6a17991b280b06722a850f29cc710383f0bab11bacd817a514e54429"
+      },
+      {
+        "path": "patches/weather-station.patch.json",
+        "bytes": 5348,
+        "sha256": "9e40eef3e29ffe173705421ca8df0c908255537e6259b3de8989e19c06083d72"
+      },
+      {
+        "path": "src/audio/dsp.js",
+        "bytes": 41770,
+        "sha256": "f4f2eb5d5dc43af5f793e21c8fb7eec0e56d5a2250d0f8d8dfe51b6cf831e1b9"
+      },
+      {
+        "path": "src/audio/host.js",
+        "bytes": 10930,
+        "sha256": "5ccd120645b9b57d28792890cc05c72e232c0b5c9a85ca77c574b8dfda2db32b"
+      },
+      {
+        "path": "src/audio/processor.js",
+        "bytes": 6493,
+        "sha256": "b8e1642cc6e45cfc8bc2f5023363461c3abc801e42995b477c3824a0bddb6fc0"
+      },
+      {
+        "path": "src/audio/render-worker.js",
+        "bytes": 337,
+        "sha256": "13ca3b0e18ef1e7a442e479ddaea90560e5173cb3edd5008895b5dfe1b2de359"
+      },
+      {
+        "path": "src/composition/harmony.js",
+        "bytes": 3552,
+        "sha256": "80f7a8e6265defc383d417b1dfdc535a3b6f94b7e574ca8e14c1f3ec1058fcb7"
+      },
+      {
+        "path": "src/composition/nodes.js",
+        "bytes": 22350,
+        "sha256": "9044d1ae1f7def7b991b6cc696c5aa610d598f2667c6ce4ae08954f90a207238"
+      },
+      {
+        "path": "src/engine/analysis.js",
+        "bytes": 3693,
+        "sha256": "49a7ab36080aad9e68471e0aae82d8b5d18864fa7da4004e5b56e9a2a8835d49"
+      },
+      {
+        "path": "src/engine/math.js",
+        "bytes": 1056,
+        "sha256": "1acd55833a84795ede8f8ccf2c5fdbf7ff9a7b92d74358d2e3f74a1ce1bcaeeb"
+      },
+      {
+        "path": "src/engine/patch.js",
+        "bytes": 12636,
+        "sha256": "236e7fb1188d5dff05affe6c3923c26442be8f80b630895543c354836a127bc4"
+      },
+      {
+        "path": "src/engine/registry.js",
+        "bytes": 1035,
+        "sha256": "f7bcb0f8a8151478b51d4a9e5ef48b150810a8894fedcaa476bd32db3f94a921"
+      },
+      {
+        "path": "src/engine/render.js",
+        "bytes": 1284,
+        "sha256": "ab162e40c92e3d5936725ed0ff2206d414f8be9d3a229dc58692067a452c14c6"
+      },
+      {
+        "path": "src/engine/runtime.js",
+        "bytes": 11693,
+        "sha256": "12e78f6d996ea0f4c98089d2179e9ca9389222a1fcd408dcaaca27ef1c753634"
+      },
+      {
+        "path": "src/engine/wav.js",
+        "bytes": 2771,
+        "sha256": "69918dedd4d266ffaef4ffd95804d1da04cb10deaac6e707632bcef5b6e59c2d"
+      },
+      {
+        "path": "src/factory/builders.js",
+        "bytes": 1181,
+        "sha256": "384713bbef7a2d7a8a6f17d3b266b146176105a134b63a58ff73097fe64a954a"
+      },
+      {
+        "path": "src/factory/index.js",
+        "bytes": 5543,
+        "sha256": "15f6a2a7a836c725a9dddf53b112d4a76f0bf33f572b13bb8ecac273afccce3b"
+      },
+      {
+        "path": "src/factory/population.js",
+        "bytes": 29581,
+        "sha256": "7b0f21b8631412199361c7ae3e8073d6e7873f7b28119b8ed86e5c1658eef210"
+      },
+      {
+        "path": "src/ui/app.js",
+        "bytes": 60716,
+        "sha256": "891ead6f7a7d28524ba7c77f7506ff288dd10ae1bc2f7f3c62877f4e0e80fff7"
+      },
+      {
+        "path": "src/ui/dom.js",
+        "bytes": 3880,
+        "sha256": "4b0426cddfb54acf74faf7d973c743a750e7bbafb60dd089fc138c9d688776de"
+      },
+      {
+        "path": "src/ui/graph.js",
+        "bytes": 19850,
+        "sha256": "3c7b9473a740d94dcefd347d9bb271c6b27089324184b63a759d30c36ed9d89a"
+      },
+      {
+        "path": "src/ui/model.js",
+        "bytes": 6517,
+        "sha256": "ae71460a0f470a335f2e8c3c00508353f8d9da126a0c04c8ab0fca1b24d6e0e4"
+      },
+      {
+        "path": "start-patchbay.cmd",
+        "bytes": 249,
+        "sha256": "74daea0d7328c102c54fa55589d90b4355de46167be332fb412ce9cfd09d5116"
+      },
+      {
+        "path": "start-patchbay.sh",
+        "bytes": 73,
+        "sha256": "bbdb4c8b687abb95fc792c7df7a0b2afb5554b9241caadd2a63f53acef396f0d"
+      },
+      {
+        "path": "style.css",
+        "bytes": 38771,
+        "sha256": "f37e4cb095ff2f3ac306e5440b6c3321a33d69ee7fb001733ffa8554f2bb6edc"
+      },
+      {
+        "path": "tools/serve.mjs",
+        "bytes": 2339,
+        "sha256": "203da89d2c696ca092e8780b84f6413cc03861088fe37e6bb159b88b0943aa4b"
+      }
+    ]
+  }
+}

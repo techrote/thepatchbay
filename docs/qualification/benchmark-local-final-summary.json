@@ -1,0 +1,45 @@
+{
+  "format": "patchbay-benchmark-partial-summary",
+  "version": 1,
+  "evidenceStatus": "partial transcript summary; original full report was not preserved before local environment failure",
+  "provenance": "Values below were captured from successful local tool output after the benchmark completed. This document is not a reconstructed raw benchmark report.",
+  "generated": "2026-12-01T01:25:06.664Z",
+  "completed": "2026-12-01T01:25:16.788Z",
+  "sourceRevision": "dbd6336012667921a189d7782eb37e28d80641f9",
+  "engineSourceSHA256": "7ced6c90f653a8db3ec45013bd73c20d2a68a1d6d41387d11ab27043e9d49dbe",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "engine": "0.1.0",
+    "note": "Hosted CPU measurements; not owner hardware or audio-device latency."
+  },
+  "configuration": {
+    "sampleRate": 48000,
+    "blockSize": 128,
+    "warmupSeconds": 1,
+    "factorySeconds": 3,
+    "capacitySeconds": 5,
+    "serial": true
+  },
+  "summary": {
+    "cases": 25,
+    "sourceStable": true,
+    "runtimeFaultFree": true,
+    "factorySlowestRealtimeFactor": 8.93753481840127,
+    "factoryFastestRealtimeFactor": 50.41981385744207,
+    "factoryWorstP99Ms": 4.612136000000191,
+    "factoryWorstSingleBlockMs": 71.60104799999999,
+    "capacityLargestObservedP99WithinBudgetLanes": 16
+  },
+  "capacityP99Ms": {
+    "1": 0.18453199999976277,
+    "4": 0.35199799999963943,
+    "8": 1.9468889999998282,
+    "16": 1.120441000000028,
+    "32": 3.7886429999998654
+  },
+  "limitations": "Detailed per-case runtime statistics, per-file source hashes, heap/CPU values and original report arrays are unavailable in this partial summary. Timing causes were not isolated. No physical-device, listening or latency acceptance is implied."
+}

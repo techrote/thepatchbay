@@ -1,17 +1,17 @@
 {
   "mission": "PATCHBAY-GENESIS-001",
-  "generated": "2026-12-01T01:06:34.052Z",
+  "generated": "2026-12-01T01:34:39.554Z",
   "environment": {
-    "node": "v24.22.3",
+    "node": "v22.23.5",
     "platform": "linux",
     "arch": "x64",
-    "cpu": "AMD EPYC 9V74 80-Core Processor",
-    "logicalCpus": 9,
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logicalCpus": 4,
     "engine": "0.1.0",
     "note": "Hosted CPU measurements; not owner hardware or audio-device latency."
   },
   "source": {
-    "sha256": "4a3170faea65910af1bcd4f4be5ea0511db68cf6850495427ecb2e3ce292e3ca",
+    "sha256": "7ced6c90f653a8db3ec45013bd73c20d2a68a1d6d41387d11ab27043e9d49dbe",
     "files": [
       {
         "path": "src/audio/dsp.js",
@@ -23,7 +23,7 @@
       },
       {
         "path": "src/composition/nodes.js",
-        "sha256": "c5baf3591bdbd244f0ab69c0af1897d65151daf963bff61dbae283ca0df61edd"
+        "sha256": "9044d1ae1f7def7b991b6cc696c5aa610d598f2667c6ce4ae08954f90a207238"
       },
       {
         "path": "src/engine/analysis.js",
@@ -59,7 +59,7 @@
       },
       {
         "path": "src/factory/index.js",
-        "sha256": "c4ae92dd23c881206fd25c793a5f3858db361b99b8164e08be4433dc03dcfde2"
+        "sha256": "15f6a2a7a836c725a9dddf53b112d4a76f0bf33f572b13bb8ecac273afccce3b"
       },
       {
         "path": "src/factory/population.js",
@@ -147,7 +147,7 @@
         "right": "39efe08d07fe3bf06e4793c68c860868181a904f152fbfe0b4bb898f20e2e02f",
         "wav": "6d0aa20d6c290a785aa08f1cf90545bcafd870487136bb2e2f66eced1eb9e111"
       },
-      "elapsedMs": 670.9284710000001
+      "elapsedMs": 432.24993900000004
     },
     {
       "id": "rust-circuit",
@@ -227,7 +227,7 @@
         "right": "8d18f41358fc16a1f92b1213429549202a7ce18c292813df23a4ad668432b44d",
         "wav": "33cf41bbe6d56db3a71ee6e8aed083daaf76798a3fdd6e4a4874fae410c40696"
       },
-      "elapsedMs": 370.2154180000001
+      "elapsedMs": 282.33943899999997
     },
     {
       "id": "clockwork-orchard",
@@ -307,7 +307,7 @@
         "right": "c290a2b5189221a5a09db5339da107f33bb7459559f8cbcb7570cca56899ffe1",
         "wav": "6af5b4c98c5a71912092caa4a89b26870e877693803c76eb3d822e6640994ddc"
       },
-      "elapsedMs": 834.291393
+      "elapsedMs": 373.5035540000001
     },
     {
       "id": "basalt-engine",
@@ -387,7 +387,7 @@
         "right": "e4d083594063b939dd4424fc880db7eeccdd6aa4b227944ecc1c9aaff03da15e",
         "wav": "dca3a1264cbcc62fb2ce011486b52d5c8aa4de8de2a9133520aec192a9da9bb8"
       },
-      "elapsedMs": 551.6928670000002
+      "elapsedMs": 353.9547269999998
     },
     {
       "id": "meridian-bells",
@@ -416,12 +416,12 @@
         "duration": 8,
         "peak": 0.16129164397716522,
         "peakDb": -15.847762629729656,
-        "rms": 0.03958513763872924,
-        "rmsDb": -28.04935681333005,
-        "crestFactor": 4.074550540891917,
+        "rms": 0.03958513763872324,
+        "rmsDb": -28.04935681333137,
+        "crestFactor": 4.074550540892535,
         "dc": {
-          "left": -9.636849963347017e-7,
-          "right": -7.702975187367696e-7
+          "left": -9.636849906553186e-7,
+          "right": -7.702975057078584e-7
         },
         "zeroCrossingsPerSecond": 4923.375,
         "silenceRatio": 0.0000026041666666666666,
@@ -429,16 +429,16 @@
         "nonFinite": 0,
         "maxSampleStep": 0.13081227242946625,
         "transientsPerSecond": 3.375,
-        "stereoCorrelation": 0.9677456819256061,
-        "spectralCentroid": 2813.733201951158,
-        "spectralSpread": 1853.985897336926,
+        "stereoCorrelation": 0.9677456819256257,
+        "spectralCentroid": 2813.733201951159,
+        "spectralSpread": 1853.9858973369269,
         "bandEnergy": {
-          "sub": 7.341207807125645e-8,
-          "bass": 0.000047887266889800805,
-          "lowMid": 0.08488660081036319,
-          "mid": 0.2794774457796375,
-          "presence": 0.5644064761744004,
-          "air": 0.07118151655663028
+          "sub": 7.341207807251108e-8,
+          "bass": 0.0000478872668898288,
+          "lowMid": 0.08488660081036281,
+          "mid": 0.27947744577963946,
+          "presence": 0.5644064761743991,
+          "air": 0.07118151655663026
         },
         "method": {
           "spectralWindows": 12,
@@ -463,11 +463,11 @@
         "rms": 0.02655708104852214
       },
       "sha256": {
-        "left": "ea3817f17eddb6b0879e8899706348fcb181494c85d03a316270e11b30e930ce",
-        "right": "61bc471d306a08fa0364676dfe34ee16ff989e0c2fd0b12ca8a3933d2a6cd117",
+        "left": "61f660a6e924e75879cab751f2f474b37e1546276c45096896f2f5e028c68c6c",
+        "right": "4d4790de9fd369771e002289baa6c9a47d4a67cc2775e1a30c6207f1491a68bc",
         "wav": "5fbdbebea7bab73b582a37fd285f3cc87104f652c0eec537709166041d9ad68e"
       },
-      "elapsedMs": 597.2245849999999
+      "elapsedMs": 409.10152100000005
     },
     {
       "id": "driftwood",
@@ -547,7 +547,7 @@
         "right": "d47715d6a8180aa2578a20f16850ce859583c7f2d87bee888a96d872da300f01",
         "wav": "0ed27a90fbb4bb7aa4cb7dce4f853b229046b99085599f9567ce229a09610992"
       },
-      "elapsedMs": 485.4293910000001
+      "elapsedMs": 301.7502460000003
     },
     {
       "id": "magnetic-fields",
@@ -627,7 +627,7 @@
         "right": "46699f18254889174aec2431fe6e650a50e074fa044c53c5cd1ab99eb8c83a45",
         "wav": "ebeeaa3ec6976a13ec201379681d39c5a0719dc3d1ecaad771c78b20d219b84d"
       },
-      "elapsedMs": 1031.8827520000004
+      "elapsedMs": 600.653793
     },
     {
       "id": "oxygen-ledger",
@@ -707,7 +707,7 @@
         "right": "f8ac0a70f5bea9b7b1d3f3e34f0d180a153831798504d5fc9683cd6d3d0298c5",
         "wav": "b7d8ccbd577f22018327cde110f7eb95447c783395406119d51b33dd9e986c02"
       },
-      "elapsedMs": 1004.5459020000008
+      "elapsedMs": 670.1718580000002
     },
     {
       "id": "memory-loom",
@@ -787,7 +787,7 @@
         "right": "5ab79f389fb0a1c82abe077f748a8fdc4e5e303e8499f8773e2cf2d47c3e6b43",
         "wav": "1e9cae5d27cc69d36740c8e66544f0c30b3762c5b062b328e204080163fcaed2"
       },
-      "elapsedMs": 620.229851
+      "elapsedMs": 428.9589799999999
     },
     {
       "id": "folded-copper",
@@ -867,7 +867,7 @@
         "right": "9e3429bb3ab59d7e7b867d449e49a8e9afbfcc255626b8467e3f0ad624264827",
         "wav": "83129ccc84b75b847cffc4e04ff8a783927b414a0328eeabd4846bdc06cea216"
       },
-      "elapsedMs": 649.188924
+      "elapsedMs": 279.6642879999995
     },
     {
       "id": "dub-cartography",
@@ -947,7 +947,7 @@
         "right": "c4dfee724c6d1f6e05fe55fee7fdcbd25d43b2c0361b3e4365f33e01f188b278",
         "wav": "9172d415184a1e0c210b17490c1b627a9707c62c340b7acd21565e3e9bdc18fb"
       },
-      "elapsedMs": 559.1846830000004
+      "elapsedMs": 357.60325400000056
     },
     {
       "id": "small-hours",
@@ -1027,7 +1027,7 @@
         "right": "c1d0e7818f15ef4713431da3a388a1eb1a9be7550e94b2ec90275af5746d41ee",
         "wav": "7d94e90fd2894da408a241f5506dcb9d9c315f4a6fd6c2e2fb393d7931b9d40d"
       },
-      "elapsedMs": 338.461507
+      "elapsedMs": 218.39139499999965
     },
     {
       "id": "weather-station",
@@ -1107,7 +1107,7 @@
         "right": "bdfc27c646e15d9e0efbc83c9415344a44ca7690b6de448191d177c5fb52675d",
         "wav": "f2f9339deaf4ba0e426e34824d8a17bfdf55aad35eb9abf8ee1e39c1c38b11bb"
       },
-      "elapsedMs": 487.01552399999946
+      "elapsedMs": 352.0653050000001
     },
     {
       "id": "tidal-garden",
@@ -1187,7 +1187,7 @@
         "right": "401dfa9ee80d278bcf4523b079d486dea3c207f3b99134f93b6b58222b0a4d87",
         "wav": "d5329982ebfbc5d1801abe0b6a9ec4662cbf073597fe0bb1e8ca665da114c2bd"
       },
-      "elapsedMs": 454.8915820000002
+      "elapsedMs": 306.65811099999974
     },
     {
       "id": "ratchet-atlas",
@@ -1267,7 +1267,7 @@
         "right": "ff75d0ef537532aa9679edc0645fbbf7c862702f11bb6f51ac2bc426414225c3",
         "wav": "f129e7632f63ffe08038ff752c12c0e08517bb6bd0f349a05571f5fd92f30296"
       },
-      "elapsedMs": 634.1491160000005
+      "elapsedMs": 244.01052999999956
     },
     {
       "id": "subterranean",
@@ -1347,7 +1347,7 @@
         "right": "c912d1b11337c91e0de8c529308d7e1a3808cdc32d0aaf01f348838b4e041f7e",
         "wav": "1537be3fe26cb4c7689b4e89116c8380de095bbedd77306f4840280a2b9690bc"
       },
-      "elapsedMs": 535.8976380000004
+      "elapsedMs": 351.5473629999997
     },
     {
       "id": "paper-moons",
@@ -1427,7 +1427,7 @@
         "right": "a204cc502d5712465ed7b2b813632875cd01652419a6b458aba1181de6aceb3d",
         "wav": "d6b84cd80bc42ddd276852ab04592d62c3fef438f62623087d53ec3e49972db2"
       },
-      "elapsedMs": 478.459581000001
+      "elapsedMs": 322.6622239999997
     },
     {
       "id": "chromatic-moss",
@@ -1456,12 +1456,12 @@
         "duration": 8,
         "peak": 0.20280668139457703,
         "peakDb": -13.8583548284902,
-        "rms": 0.03305687619697508,
-        "rmsDb": -29.614763774223377,
-        "crestFactor": 6.135083066715637,
+        "rms": 0.0330568761969752,
+        "rmsDb": -29.614763774223345,
+        "crestFactor": 6.135083066715615,
         "dc": {
-          "left": 0.0000014730718490247225,
-          "right": 0.0000016192054590018443
+          "left": 0.000001473071848115561,
+          "right": 0.000001619205460896292
         },
         "zeroCrossingsPerSecond": 949.5,
         "silenceRatio": 0.0004557291666666667,
@@ -1469,7 +1469,7 @@
         "nonFinite": 0,
         "maxSampleStep": 0.04836059361696243,
         "transientsPerSecond": 4.125,
-        "stereoCorrelation": 0.9852791106655716,
+        "stereoCorrelation": 0.9852791106655657,
         "spectralCentroid": 454.01489583328,
         "spectralSpread": 634.8041631790261,
         "bandEnergy": {
@@ -1503,11 +1503,11 @@
         "rms": 0.04119669722034568
       },
       "sha256": {
-        "left": "54d9508f7c155b4820c4bde11ec27c91c53455586b10ba9836794edfe3079785",
-        "right": "db9ff35db1c34f1871948d91fc79c6b7d97367129630c6227a2e4e3c55ebd97e",
+        "left": "82ba0bd0ae1ea8747a771b8c626b76c9242dba6cb6e0a142fc3ff4adc048c441",
+        "right": "b4f173033c1d3b394f29fa79340a99bcac2b78aa962011716ec8ad26ce1dd1a2",
         "wav": "aa99df5e857ea5286383dfeb4f9054e351bcdbe3be8a85e4736a0eebbf24276c"
       },
-      "elapsedMs": 884.5228729999999
+      "elapsedMs": 583.2167770000005
     },
     {
       "id": "night-transit",
@@ -1587,7 +1587,7 @@
         "right": "7ffd671e9ca47ddc0075873e614347eb2fe45f638d345e2db749f1f26895b53e",
         "wav": "ebf2e06c90ac1badd9ff6065965d2a7f6f4421c6992ec9c7d12fdcf1325ee97b"
       },
-      "elapsedMs": 787.7290439999997
+      "elapsedMs": 456.9179810000005
     },
     {
       "id": "still-current",
@@ -1667,7 +1667,7 @@
         "right": "b3dce7e29a0045ccfc1dbe950305e142f2b3c5e56b310cf9d5f2796a8026d267",
         "wav": "47df609112f1270c63fb459580a0bbfdf84df451fbd76c601c977a431fb14a38"
       },
-      "elapsedMs": 789.6743449999994
+      "elapsedMs": 556.5729449999999
     }
   ],
   "pass": true,

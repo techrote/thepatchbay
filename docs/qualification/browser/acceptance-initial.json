@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "kind": "patchbay-cloud-browser-acceptance",
+  "generatedAt": "2026-12-01T01:35:40.825Z",
+  "repository": "https://github.com/techrote/thepatchbay",
+  "source": {
+    "commit": "dbd6336012667921a189d7782eb37e28d80641f9",
+    "branch": "main"
+  },
+  "workflow": {
+    "id": 46553067522,
+    "name": "PATCHBAY qualification",
+    "runNumber": 4,
+    "attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "startedAt": "2026-12-01T01:24:24Z",
+    "updatedAt": "2026-12-01T01:27:43Z",
+    "url": "https://github.com/techrote/thepatchbay/actions/runs/46553067522"
+  },
+  "jobs": [
+    {
+      "id": 142321150819,
+      "name": "browser (firefox)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/thepatchbay/actions/runs/46553067522/job/142321150819"
+    },
+    {
+      "id": 142321151185,
+      "name": "browser (chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/thepatchbay/actions/runs/46553067522/job/142321151185"
+    },
+    {
+      "id": 142321151274,
+      "name": "instrument",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/thepatchbay/actions/runs/46553067522/job/142321151274"
+    }
+  ],
+  "instrument": {
+    "jobId": 142321151274,
+    "nodeVersion": "v22.23.5",
+    "testCommand": "npm test",
+    "tests": {
+      "tests": 87,
+      "suites": 0,
+      "pass": 87,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "build": {
+      "command": "npm run build",
+      "pass": true
+    },
+    "qualification": {
+      "command": "npm run qualify",
+      "pass": true
+    }
+  },
+  "browserEnvironment": {
+    "runner": "ubuntu-24.04",
+    "playwright": "1.56.1",
+    "headless": true,
+    "autoplayPolicyRelaxed": true,
+    "output": {
+      "server": "PulseAudio",
+      "version": "16.1",
+      "sink": "patchbay",
+      "module": "module-null-sink",
+      "sampleRate": 48000,
+      "channels": 2,
+      "format": "s16le",
+      "physicalDevice": false
+    }
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "141.0.7390.37",
+      "jobId": 142321151185,
+      "reportPath": "docs/qualification/browser/audio-chromium.json",
+      "reportGeneratedAt": "2026-12-01T01:27:29.334Z",
+      "audioPass": true,
+      "worklet": [
+        {
+          "id": "glasshouse",
+          "frames": 96000,
+          "sampleRate": 48000,
+          "comparedFrames": 95280,
+          "excludedFadeFrames": 720,
+          "peak": 0.3847438395023346,
+          "rms": 0.03990538153284571,
+          "finite": true,
+          "maxAbsoluteErrorAfterFade": 0,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "id": "rust-circuit",
+          "frames": 96000,
+          "sampleRate": 48000,
+          "comparedFrames": 95280,
+          "excludedFadeFrames": 720,
+          "peak": 0.22979570925235748,
+          "rms": 0.05216453471877412,
+          "finite": true,
+          "maxAbsoluteErrorAfterFade": 0,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "id": "clockwork-orchard",
+          "frames": 96000,
+          "sampleRate": 48000,
+          "comparedFrames": 95280,
+          "excludedFadeFrames": 720,
+          "peak": 0.18899700045585632,
+          "rms": 0.045020542956363215,
+          "finite": true,
+          "maxAbsoluteErrorAfterFade": 0,
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "host": {
+        "stopDuringInitialization": true,
+        "liveMeterCount": 1,
+        "liveFinite": true,
+        "staleTelemetrySuppressed": true,
+        "latestIntentWins": true,
+        "errors": [],
+        "pass": true
+      },
+      "worker": {
+        "bytes": 192044,
+        "peak": 0.29552680253982544,
+        "nonFinite": 0,
+        "pass": true
+      },
+      "pageErrors": [],
+      "product": {
+        "pass": true,
+        "passedChecks": 13,
+        "checks": [
+          "Welcome graph and 20-patch library",
+          "Desktop layout at 1440 pixels",
+          "AudioWorklet transport starts and reports rendered frames",
+          "Live macro edit and undo",
+          "Focused buttons and sockets keep native Space behavior",
+          "Every factory loads as a healthy editable graph",
+          "Create a patch, add nodes and connect typed audio/control cables",
+          "Typed cable disconnect, undo and redo",
+          "Save JSON and import round trip",
+          "Malformed import is explained and preserves the instrument",
+          "Sequencer grid edits musical structure",
+          "Browser worker renders a downloadable stereo WAV",
+          "Autosave restores graph, seed and edited sequence"
+        ]
+      }
+    },
+    {
+      "name": "firefox",
+      "version": "142.0.1",
+      "jobId": 142321150819,
+      "reportPath": "docs/qualification/browser/audio-firefox.json",
+      "reportGeneratedAt": "2026-12-01T01:26:49.269Z",
+      "audioPass": true,
+      "worklet": [
+        {
+          "id": "glasshouse",
+          "frames": 96000,
+          "sampleRate": 48000,
+          "comparedFrames": 95280,
+          "excludedFadeFrames": 720,
+          "peak": 0.3847438395023346,
+          "rms": 0.03990538153284571,
+          "finite": true,
+          "maxAbsoluteErrorAfterFade": 0,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "id": "rust-circuit",
+          "frames": 96000,
+          "sampleRate": 48000,
+          "comparedFrames": 95280,
+          "excludedFadeFrames": 720,
+          "peak": 0.22979570925235748,
+          "rms": 0.05216453471877412,
+          "finite": true,
+          "maxAbsoluteErrorAfterFade": 0,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "id": "clockwork-orchard",
+          "frames": 96000,
+          "sampleRate": 48000,
+          "comparedFrames": 95280,
+          "excludedFadeFrames": 720,
+          "peak": 0.18899700045585632,
+          "rms": 0.045020542956363215,
+          "finite": true,
+          "maxAbsoluteErrorAfterFade": 0,
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "host": {
+        "stopDuringInitialization": true,
+        "liveMeterCount": 1,
+        "liveFinite": true,
+        "staleTelemetrySuppressed": true,
+        "latestIntentWins": true,
+        "errors": [],
+        "pass": true
+      },
+      "worker": {
+        "bytes": 192044,
+        "peak": 0.29552680253982544,
+        "nonFinite": 0,
+        "pass": true
+      },
+      "pageErrors": [],
+      "product": {
+        "pass": true,
+        "passedChecks": 13,
+        "checks": [
+          "Welcome graph and 20-patch library",
+          "Desktop layout at 1440 pixels",
+          "AudioWorklet transport starts and reports rendered frames",
+          "Live macro edit and undo",
+          "Focused buttons and sockets keep native Space behavior",
+          "Every factory loads as a healthy editable graph",
+          "Create a patch, add nodes and connect typed audio/control cables",
+          "Typed cable disconnect, undo and redo",
+          "Save JSON and import round trip",
+          "Malformed import is explained and preserves the instrument",
+          "Sequencer grid edits musical structure",
+          "Browser worker renders a downloadable stereo WAV",
+          "Autosave restores graph, seed and edited sequence"
+        ]
+      }
+    }
+  ],
+  "scope": {
+    "established": [
+      "The recorded commit completed all three qualification jobs successfully.",
+      "All 87 Node tests passed with no failures, cancellations, skipped tests or TODO tests.",
+      "Three patches per browser produced finite nonzero AudioWorklet output and zero maximum error against each browser's main-thread GraphEngine after the deliberate 720-frame fade.",
+      "Both browsers passed live initialization cancellation, finite telemetry, stale telemetry suppression, latest-intent ordering and worker WAV checks.",
+      "All thirteen recorded product interaction checks passed in each browser."
+    ],
+    "notEstablished": [
+      "Subjective musical or acoustic quality.",
+      "Physical audio-output acceptance or hardware round-trip latency.",
+      "Real MIDI controllers, audio interfaces or owner listening environment.",
+      "Autoplay permission-prompt behavior under default browser policies.",
+      "Exhaustive browser/version/platform support, sustained load or long-duration live playback."
+    ],
+    "numericalComparison": {
+      "channels": 2,
+      "sampleRate": 48000,
+      "framesPerPatch": 96000,
+      "excludedStartupFadeFrames": 720,
+      "comparedFramesPerChannelPerPatch": 95280,
+      "allowedMaximumAbsoluteError": 0.000001,
+      "observedMaximumAbsoluteError": 0
+    },
+    "provenance": "Job states and commit read from the GitHub Actions API. Test totals, browser JSON and product PASS lines extracted from the completed job logs; browser report paths retain the original JSON evidence."
+  }
+}

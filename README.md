@@ -1,10 +1,14 @@
 # PATCHBAY
 
+[![Qualification](https://github.com/techrote/thepatchbay/actions/workflows/qualification.yml/badge.svg)](https://github.com/techrote/thepatchbay/actions/workflows/qualification.yml)
+
 ### The patch is the instrument, the composition and the performance system.
 
 PATCHBAY is a portable modular electronic-music workstation: typed signal graphs, polyphonic
 synthesis, physical-model voices, effects, precise sequencing and seeded generative composition.
 The browser instrument and offline renderer run the same audio engine.
+
+![PATCHBAY workspace: Glasshouse graph, typed cables, inspector and four performance macros](docs/screenshots/glasshouse.png)
 
 ## Start the instrument
 
@@ -17,9 +21,11 @@ npm start
 
 Windows users can also double-click **start-patchbay.cmd**. The complete evaluator artifact from
 [GitHub Actions](https://github.com/techrote/thepatchbay/actions) includes the static app, launchers,
-factory JSON files and reference WAV renders. Extract the whole artifact before launching.
+factory JSON files and reference WAV renders. Extract the whole artifact, open its `dist/` folder,
+and use the launcher there. The three 20-second reference recordings are in `renders/`.
 
-Open **http://127.0.0.1:4173** in a current desktop Firefox, Chrome, Edge or Safari. Click Play to
+Open **http://127.0.0.1:4173** in desktop Firefox or Chrome. Both browsers passed the actual audio
+and editor acceptance suites. Edge and Safari remain unverified for this release. Click Play to
 enable audio. Begin with **Glasshouse**, **Rust Circuit**, or **Clockwork Orchard**. The four macro
 controls make each factory patch immediately performable. Start with a comfortable listening level.
 
@@ -76,6 +82,8 @@ import/export, live metering and browser WAV export.
 - [GENESIS-001 mission report](docs/GENESIS-001-REPORT.md)
 - [Architecture and decisions](docs/ARCHITECTURE.md)
 - [Engine contract](docs/ENGINE-CONTRACT.md)
+- [Versioned patch format](docs/PATCH-FORMAT.md)
+- [Qualification evidence and exact commands](docs/qualification/README.md)
 - [DSP modules and technical boundaries](docs/DSP.md)
 - [Sequencing and generative composition](docs/COMPOSITION.md)
 - [Factory catalogue](docs/FACTORY.md)

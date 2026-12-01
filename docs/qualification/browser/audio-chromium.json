@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-01T01:35:30.775Z",
+  "browser": "chromium",
+  "url": "http://127.0.0.1:4173/",
+  "scope": "Browser-hosted AudioWorklet numerical processing and offline worker/transport checks. No acoustic, physical-output or latency acceptance.",
+  "checks": {
+    "worklet": [
+      {
+        "id": "glasshouse",
+        "frames": 96000,
+        "sampleRate": 48000,
+        "comparedFrames": 95280,
+        "excludedFadeFrames": 720,
+        "peak": 0.3847438395023346,
+        "rms": 0.03990538153284571,
+        "finite": true,
+        "maxAbsoluteErrorAfterFade": 0,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "id": "rust-circuit",
+        "frames": 96000,
+        "sampleRate": 48000,
+        "comparedFrames": 95280,
+        "excludedFadeFrames": 720,
+        "peak": 0.22979570925235748,
+        "rms": 0.05216453471877412,
+        "finite": true,
+        "maxAbsoluteErrorAfterFade": 0,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "id": "clockwork-orchard",
+        "frames": 96000,
+        "sampleRate": 48000,
+        "comparedFrames": 95280,
+        "excludedFadeFrames": 720,
+        "peak": 0.18899700045585632,
+        "rms": 0.045020542956363215,
+        "finite": true,
+        "maxAbsoluteErrorAfterFade": 0,
+        "errors": [],
+        "pass": true
+      }
+    ],
+    "host": {
+      "stopDuringInitialization": true,
+      "liveMeterCount": 1,
+      "liveFinite": true,
+      "staleTelemetrySuppressed": true,
+      "latestIntentWins": true,
+      "errors": [],
+      "pass": true
+    },
+    "worker": {
+      "bytes": 192044,
+      "peak": 0.29552680253982544,
+      "nonFinite": 0,
+      "pass": true
+    }
+  },
+  "browserVersion": "141.0.7390.37",
+  "pageErrors": [],
+  "pass": true
+}

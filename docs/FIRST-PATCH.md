@@ -1,6 +1,6 @@
 # Make your first PATCHBAY instrument
 
-This guide builds a small sequenced synthesizer, adds motion, and saves a reproducible composition. Allow about 15–30 minutes. Start the application with `npm start`, then open the local URL it prints. The browser must be served through localhost or HTTPS for live AudioWorklet playback.
+This guide builds a small sequenced synthesizer, adds motion, and saves a reproducible composition. Allow about 15–30 minutes. With Node.js 22 or newer installed, run `npm ci` and then `npm start` from the repository folder. Open the local URL it prints. The browser must be served through localhost or HTTPS for live AudioWorklet playback.
 
 ## First, confirm playback
 
@@ -16,7 +16,7 @@ Choose **New**, then **Blank canvas**, to begin an empty patch. A **Stereo Outpu
 | Step sequencer | Root 48; Scale minor; Gate 0.65; Velocity 0.75 |
 | Poly Voice | Wave saw; Attack 0.005 s; Decay 0.15 s; Sustain 0.35; Release 0.18 s; Level 0.3 |
 | State Variable Filter | Mode lowpass; Cutoff 1800 Hz; Resonance 0.25 |
-| Stereo Output | Gain 0.7 |
+| Stereo Output (already present) | Gain 0.7 |
 
 Set the transport tempo to **110 BPM**. Select each module to edit its controls in the inspector. Other parameters can remain at their defaults.
 
@@ -59,13 +59,13 @@ Press **F** to fit the graph. Select a cable and Delete to disconnect it. Undo a
 
 ## Save, reopen and render
 
-Give the patch a name, choose **Save**, and keep the downloaded `.patchbay.json` file. This is your durable editable composition. Browser autosave also remembers the current patch, but exporting gives you a portable copy.
+Click empty workspace background to open the **Patch inspector**, enter a **Patch name**, choose **Save**, and keep the downloaded `.patchbay.json` file. This is your durable editable composition. Browser autosave also remembers the current patch, but exporting gives you a portable copy.
 
 Stop, choose **Open**, and select the saved file. The graph, parameters, seed, tempo and macros return. Press Play to begin the seeded composition from the start. A saved patch stores the composition's starting state, not an exact mid-performance audio checkpoint.
 
 Choose **Render WAV**, select a duration such as 12 seconds and a sample rate such as 48000 Hz, then render. Browser offline rendering uses the same engine in a worker. The exported WAV captures the patch from its beginning, independently of the current playback position.
 
-The same file works at the command line:
+The same file works at the command line. Run these commands from the repository folder, with the saved file copied there or its actual path substituted:
 
 ```sh
 node tools/patchbay.mjs validate my-first-patch.patchbay.json

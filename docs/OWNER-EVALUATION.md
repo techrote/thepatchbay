@@ -27,7 +27,7 @@ output device. Monitor volume affects playback only; exported WAV levels come fr
 - Select a module to inspect its parameters and port types. Press **F** to fit the graph.
 - Stop and play again. The same patch seed starts the same composition from the beginning.
 - Load **Rust Circuit** for an immediate sequenced bass contrast, then **Clockwork Orchard** for
-  plucked-string generative phrasing.
+  voice-led chords and an independently clocked FM arpeggio.
 
 Record any audible clicks, bursts, dropouts, uncomfortable resonances or controls whose names do
 not match their apparent effect. Audio quality remains a listening judgement even when all meters
@@ -68,14 +68,15 @@ portable source of truth; browser storage can be cleared or unavailable.
 seeded evolving register. **Meridian Bells** and **Glasshouse** use remembered or constrained melodic
 processes. Run a patch for at least two minutes: a four-second test cannot reveal a long-form arc.
 
-Export a patch, keep its seed fixed and render two takes with identical settings:
+From the same checkout and runtime, render this factory example twice with identical settings:
 
 ```sh
-node tools/patchbay.mjs render glasshouse --duration 20 --seed 4242 --out renders/take-a.wav
-node tools/patchbay.mjs render glasshouse --duration 20 --seed 4242 --out renders/take-b.wav
+node tools/patchbay.mjs render glasshouse --duration 20 --rate 48000 --seed 4242 --out renders/take-a.wav
+node tools/patchbay.mjs render glasshouse --duration 20 --rate 48000 --seed 4242 --out renders/take-b.wav
 ```
 
-The printed SHA-256 values should match. Change the seed and repeat for a generative patch; its
+To compare your edited composition, export it and replace `glasshouse` in both commands with
+the saved JSON path. The printed SHA-256 values should match. Change the seed and repeat for a generative patch; its
 structure should remain recognizable while event choices or stochastic timbres change. For a
 fully deterministic oscillator-only patch, changing an unused seed need not change the audio.
 
@@ -96,7 +97,9 @@ node tools/patchbay.mjs analyze renders/rust-circuit.wav
 ```
 
 Qualification checks for finite output, nonzero energy, DC, clipping, graph bounds, event overflows,
-node failures and identical repeated renders. Benchmarks measure the machine running Node, with
+node failures and identical repeated renders. The benchmark command above measures synthetic
+1/4/8/16-lane graphs; supply a factory ID after `benchmark` to measure one instrument. Benchmarks
+measure the machine running Node, with
 a warm-up period and callback percentiles. They do not measure browser/device round-trip latency.
 
 ## Useful evaluation notes

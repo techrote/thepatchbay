@@ -1,0 +1,117 @@
+{
+  "generated": "2026-12-01T01:34:59.016Z",
+  "browser": "firefox",
+  "url": "http://127.0.0.1:4173/",
+  "checks": [
+    {
+      "name": "Welcome graph and 20-patch library",
+      "pass": true,
+      "elapsedMs": 139,
+      "details": null
+    },
+    {
+      "name": "Desktop layout at 1440 pixels",
+      "pass": true,
+      "elapsedMs": 230,
+      "details": {
+        "overflow": false,
+        "workspace": 930
+      }
+    },
+    {
+      "name": "AudioWorklet transport starts and reports rendered frames",
+      "pass": true,
+      "elapsedMs": 1309,
+      "details": {
+        "playing": true,
+        "sampleRate": 48000,
+        "frame": 6912,
+        "busy": false,
+        "contextState": "running",
+        "contextTime": 0.3253333333333333,
+        "pendingCommands": 0
+      }
+    },
+    {
+      "name": "Live macro edit and undo",
+      "pass": true,
+      "elapsedMs": 249,
+      "details": null
+    },
+    {
+      "name": "Focused buttons and sockets keep native Space behavior",
+      "pass": true,
+      "elapsedMs": 477,
+      "details": null
+    },
+    {
+      "name": "Every factory loads as a healthy editable graph",
+      "pass": true,
+      "elapsedMs": 2040,
+      "details": {
+        "loaded": 20
+      }
+    },
+    {
+      "name": "Create a patch, add nodes and connect typed audio/control cables",
+      "pass": true,
+      "elapsedMs": 1591,
+      "details": {
+        "modules": 3,
+        "cables": 2
+      }
+    },
+    {
+      "name": "Typed cable disconnect, undo and redo",
+      "pass": true,
+      "elapsedMs": 365,
+      "details": null
+    },
+    {
+      "name": "Save JSON and import round trip",
+      "pass": true,
+      "elapsedMs": 206,
+      "details": null
+    },
+    {
+      "name": "Malformed import is explained and preserves the instrument",
+      "pass": true,
+      "elapsedMs": 18,
+      "details": null
+    },
+    {
+      "name": "Sequencer grid edits musical structure",
+      "pass": true,
+      "elapsedMs": 350,
+      "details": null
+    },
+    {
+      "name": "Browser worker renders a downloadable stereo WAV",
+      "pass": true,
+      "elapsedMs": 749,
+      "details": {
+        "bytes": 192044,
+        "filename": "Rust-Circuit-303-1s.wav"
+      }
+    },
+    {
+      "name": "Autosave restores graph, seed and edited sequence",
+      "pass": true,
+      "elapsedMs": 1234,
+      "details": null
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "firefox-welcome-1920.png",
+    "firefox-welcome-1440.png",
+    "firefox-playing.png",
+    "firefox-clockwork-orchard.png",
+    "firefox-custom-patch.png",
+    "firefox-sequencer.png",
+    "firefox-render.png"
+  ],
+  "browserVersion": "142.0.1",
+  "pass": true
+}
