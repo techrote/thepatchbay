@@ -1,0 +1,17 @@
+{
+  "name": "thepatchbay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable modular synthesis and deterministic generative composition workstation",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "patchbay": "node tools/patchbay.mjs",
+    "qualify": "node tools/qualify.mjs",
+    "benchmark": "node tools/patchbay.mjs benchmark"
+  }
+}

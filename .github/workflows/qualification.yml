@@ -1,0 +1,34 @@
+name: PATCHBAY qualification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  instrument:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - run: npm run qualify
+      - run: node tools/patchbay.mjs benchmark --seconds 3 --out renders/benchmark.json
+      - run: node tools/patchbay.mjs render glasshouse --duration 20 --out renders/glasshouse.wav
+      - run: node tools/patchbay.mjs render rust-circuit --duration 20 --out renders/rust-circuit.wav
+      - run: node tools/patchbay.mjs render clockwork-orchard --duration 20 --out renders/clockwork-orchard.wav
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patchbay-genesis-evaluator
+          path: |
+            dist/
+            renders/
+          if-no-files-found: warn
+          retention-days: 30

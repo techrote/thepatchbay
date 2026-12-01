@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-01",
+  "scope": "Original vs optimized Poly Voice / FM Voice; fixed 16 sustained voices; 48 kHz, 128 frames; 2000 blocks; same host process; paired order alternates. Other shared-host work may affect tails.",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "sourceHashes": {
+    "before": "03d0545080c9b32020deb174798fe9b793cfbc62a3c72750d5c9bf83ec5b56ad",
+    "after": "a3b2ae20cfd9bdda86060e84ce6b4931684033e03a37954f34d1a867ff117fdd"
+  },
+  "results": [
+    {
+      "type": "voice",
+      "pairs": [
+        {
+          "beforeMs": 158.20219099999997,
+          "afterMs": 124.43654799999996,
+          "ratio": 1.2713482778387586,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 97.39285199999995,
+          "afterMs": 126.34833300000003,
+          "ratio": 0.7708281517255944,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 104.30200000000002,
+          "afterMs": 136.44707899999992,
+          "ratio": 0.764413578981783,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 128.21342099999993,
+          "afterMs": 102.92965800000002,
+          "ratio": 1.2456411834186791,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 145.45097600000008,
+          "afterMs": 111.09652400000004,
+          "ratio": 1.3092306650386292,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 111.63161600000012,
+          "afterMs": 87.08366500000011,
+          "ratio": 1.281889272804492,
+          "lastBlockIdentical": true
+        }
+      ],
+      "medianBeforeMs": 128.21342099999993,
+      "medianAfterMs": 124.43654799999996
+    },
+    {
+      "type": "fmVoice",
+      "pairs": [
+        {
+          "beforeMs": 586.5741960000003,
+          "afterMs": 299.05707699999994,
+          "ratio": 1.9614121888846001,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 618.7422589999996,
+          "afterMs": 313.4725020000001,
+          "ratio": 1.9738326489638938,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 501.0799299999999,
+          "afterMs": 285.31559000000016,
+          "ratio": 1.7562304604525802,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 520.3701799999999,
+          "afterMs": 282.1437910000004,
+          "ratio": 1.8443439005184386,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 430.42511300000024,
+          "afterMs": 273.55328499999996,
+          "ratio": 1.573459858104063,
+          "lastBlockIdentical": true
+        },
+        {
+          "beforeMs": 431.74351600000045,
+          "afterMs": 297.9658960000006,
+          "ratio": 1.448969569322791,
+          "lastBlockIdentical": true
+        }
+      ],
+      "medianBeforeMs": 520.3701799999999,
+      "medianAfterMs": 297.9658960000006
+    }
+  ],
+  "frozenPatchComparisons": [
+    {
+      "id": "glasshouse",
+      "pcmIdentical": true
+    },
+    {
+      "id": "rust-circuit",
+      "pcmIdentical": true
+    },
+    {
+      "id": "clockwork-orchard",
+      "pcmIdentical": true
+    },
+    {
+      "id": "basalt-engine",
+      "pcmIdentical": true
+    },
+    {
+      "id": "meridian-bells",
+      "pcmIdentical": true
+    },
+    {
+      "id": "driftwood",
+      "pcmIdentical": true
+    },
+    {
+      "id": "magnetic-fields",
+      "pcmIdentical": true
+    },
+    {
+      "id": "oxygen-ledger",
+      "pcmIdentical": true
+    },
+    {
+      "id": "capacity-4",
+      "pcmIdentical": true
+    }
+  ]
+}
