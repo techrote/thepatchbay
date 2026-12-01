@@ -12,7 +12,7 @@ const history=new History(80);
 const refs={};
 let serial=0,saveTimer=null,toastTimer=null,editing=false;
 let patch,graph,host;
-const state={selection:new Set(),cable:null,playing:false,busy:false,libraryMode:'patches',query:'',category:'All',sampleRate:48000,frame:0,load:null,meter:null,rendering:false};
+const state={selection:new Set(),cable:null,playing:false,busy:false,libraryMode:'patches',query:'',category:'All',sampleRate:48000,frame:0,load:null,meter:null,rendering:false,tempoEdited:false};
 const nextId=prefix=>`${prefix}-${Date.now().toString(36)}-${(++serial).toString(36)}`.slice(0,64);
 
 function initialize(){
@@ -48,8 +48,8 @@ function buildShell(){
   refs.play=button('Play',togglePlay,{icon:'play',className:'play-button',id:'play-button',title:'Play / restart the seeded composition (Space)'});
   refs.stop=button('Stop',()=>host.stop(),{icon:'stop',className:'icon-only stop-button',id:'stop-button',title:'Stop and reset transport'});
   refs.bpm=el('input',{type:'number',id:'bpm-input',min:20,max:300,step:1,value:patch.transport.bpm,'aria-label':'Tempo in beats per minute'});
-  refs.bpm.addEventListener('change',()=>{beginEdit('Change tempo');patch.transport.bpm=clamp(Number(refs.bpm.value)||110,20,300);refs.bpm.value=patch.transport.bpm;host.setBpm(patch.transport.bpm);endEdit();});
-  refs.position=el('span',{class:'transport-position',title:'Bar · beat'},'001 : 01');
+  refs.bpm.addEventListener('change',()=>{beginEdit('Change tempo');patch.transport.bpm=clamp(Number(refs.bpm.value)||110,20,300);refs.bpm.value=patch.transport.bpm;host.setBpm(patch.transport.bpm);state.tempoEdited=true;clearPlayheads();endEdit();});
+  refs.position=el('span',{class:'transport-position',title:'Estimated bar · beat at the current tempo. Live tempo changes may shift this display; event timing stays in the engine.'},'001 : 01');
   refs.audioStatus=el('span',{class:'audio-indicator',title:'Audio is stopped'},el('i'),el('span',{},'READY'));
   refs.undo=button('Undo',undo,{icon:'undo',className:'icon-only',title:'Undo (Ctrl / ⌘ Z)'});
   refs.redo=button('Redo',redo,{icon:'redo',className:'icon-only',title:'Redo (Ctrl / ⌘ Shift Z)'});
@@ -168,7 +168,7 @@ async function togglePlay(){
   try{const validation=validatePatch(patch);if(!validation.ok)throw new Error(validation.errors.join('\n'));await host.play(patch);}catch(error){showError(error.message);}finally{state.busy=false;refs.play.disabled=false;}
 }
 function audioState(value){
-  state.playing=Boolean(value.playing);state.sampleRate=value.sampleRate||48000;state.frame=value.frame||0;
+  state.playing=Boolean(value.playing);state.sampleRate=value.sampleRate||48000;state.frame=value.frame||0;state.tempoEdited=false;
   if(!refs.play)return;
   refs.play.classList.toggle('playing',state.playing);refs.play.replaceChildren(icon(state.playing?'stop':'play'),el('span',{},state.playing?'Playing':'Play'));refs.play.setAttribute('aria-label',state.playing?'Stop playback':'Play');
   refs.audioStatus.classList.toggle('live',state.playing);refs.audioStatus.lastChild.textContent=state.playing?'LIVE':'READY';refs.audioStatus.title=state.playing?'Audio engine is running':'Audio is stopped';
@@ -206,7 +206,7 @@ function deleteSelection(){
   if(!state.selection.size)return;
   mutate('Remove modules',()=>{patch=removeNodes(patch,state.selection);state.selection=new Set();});
 }
-function duplicateSelection(){if(!state.selection.size)return;const result=duplicateNodes(patch,state.selection,nextId);if(result.patch.nodes.length>256){showError('Duplicating these modules would exceed the 256-module limit.');return;}mutate('Duplicate modules',()=>{patch=result.patch;state.selection=new Set(result.ids);state.cable=null;});}
+function duplicateSelection(){if(!state.selection.size)return;const result=duplicateNodes(patch,state.selection,nextId);const validation=validatePatch(result.patch);if(!validation.ok){showError(validation.errors.join('\n'));return;}mutate('Duplicate modules',()=>{patch=result.patch;state.selection=new Set(result.ids);state.cable=null;});}
 function undo(){editing=false;const previous=history.undo(patch);if(!previous)return;patch=previous;state.selection=new Set();state.cable=null;renderAll({restoreView:true});reloadAudio();toast('Edit undone.');}
 function redo(){editing=false;const next=history.redo(patch);if(!next)return;patch=next;state.selection=new Set();state.cable=null;renderAll({restoreView:true});reloadAudio();toast('Edit restored.');}
 
@@ -406,6 +406,7 @@ function buildStarter(){
 
 function showRenderDialog(){
   if(state.rendering){toast('The previous WAV render is still running.');return;}
+  let previewUrl=null,dialogClosed=false;
   const duration=el('input',{type:'number',min:1,max:120,step:1,value:15,'aria-label':'Render duration in seconds'});
   const sampleRate=el('select',{'aria-label':'Render sample rate'},el('option',{value:48000},'48,000 Hz'),el('option',{value:44100},'44,100 Hz'),el('option',{value:96000},'96,000 Hz'));
   const seed=el('input',{type:'number',min:0,max:4294967295,step:1,value:patch.seed,'aria-label':'Render seed'});
@@ -414,12 +415,14 @@ function showRenderDialog(){
     const seconds=Number(duration.value),rate=Number(sampleRate.value),seedValue=Number(seed.value);
     if(!Number.isFinite(seconds)||seconds<1||seconds>120){showError('Choose a render duration from 1 to 120 seconds.');duration.focus();return;}
     if(!Number.isInteger(seedValue)||seedValue<0||seedValue>4294967295){showError('The seed must be an integer between 0 and 4294967295.');seed.focus();return;}
+    const renderDocument=clone(patch),filename=safeFilename(`${renderDocument.metadata.name}-${seedValue}-${seconds}s`,'wav');
+    if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
     state.rendering=true;run.disabled=true;run.replaceChildren(el('span',{class:'spinner'}),el('span',{},'Rendering…'));result.hidden=false;result.replaceChildren(el('p',{},'Rendering from the beginning in a background worker. You can continue exploring the instrument.'));
     try{
-      const rendered=await host.render(clone(patch),{duration:seconds,sampleRate:rate,seed:seedValue});
-      const filename=safeFilename(`${patch.metadata.name}-${seedValue}-${seconds}s`,'wav');
+      const rendered=await host.render(renderDocument,{duration:seconds,sampleRate:rate,seed:seedValue});
       download(rendered.blob,filename);
-      const url=URL.createObjectURL(rendered.blob);modal.element.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true});
+      if(dialogClosed){toast(`${renderDocument.metadata.name} rendered and downloaded.`);return;}
+      const url=previewUrl=URL.createObjectURL(rendered.blob);
       const a=rendered.analysis;
       result.replaceChildren(el('div',{class:'render-success'},icon('check',20),el('strong',{},'Your render is ready.')),el('audio',{controls:true,src:url,'aria-label':'Preview rendered audio'}),el('div',{class:'render-metrics'},metric('Peak',`${Number(a.peakDb).toFixed(1)} dB`),metric('RMS',`${Number(a.rmsDb).toFixed(1)} dB`),metric('Finite samples',a.nonFinite===0?'100%':`${a.nonFinite} invalid`),metric('Stereo WAV',`${(rendered.blob.size/1024/1024).toFixed(2)} MB`)),button('Download WAV again',()=>download(rendered.blob,filename),{icon:'download',className:'quiet-button'}),el('p',{class:'muted-note'},'These measurements describe the signal. Musical and listening quality are yours to evaluate.'));
       toast('WAV rendered and downloaded.');
@@ -427,6 +430,7 @@ function showRenderDialog(){
   },{icon:'download',className:'primary-button',id:'run-render-button'});
   const content=el('div',{},el('div',{class:'render-fields'},el('label',{class:'field-label'},'DURATION / SECONDS',duration),el('label',{class:'field-label'},'SAMPLE RATE',sampleRate),el('label',{class:'field-label'},'SEED',seed)),el('div',{class:'render-presets'},el('span',{},'DURATION'),...[10,30,60,120].map(seconds=>button(`${seconds}s`,()=>duration.value=seconds,{className:'quiet-button'}))),el('p',{class:'render-note'},'Stereo PCM WAV, rendered from frame zero with the same DSP engine as live playback. Patch output gain is included; monitor volume is not. For longer renders, use the CLI.'),run,result);
   const modal=dialog('Capture this composition.',patch.metadata.name,content,{className:'render-dialog'});
+  modal.element.addEventListener('close',()=>{dialogClosed=true;if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}},{once:true});
 }
 function metric(label,value){return el('div',{},el('span',{},label),el('strong',{},value));}
 
@@ -457,12 +461,13 @@ function showHelp(){
 
 function bindGlobal(){
   document.addEventListener('keydown',event=>{
+    if(event.defaultPrevented)return;
     const form=event.target.closest('input,textarea,select,[contenteditable="true"]'),command=event.ctrlKey||event.metaKey;
     if(document.querySelector('dialog[open]'))return;
     if(command&&event.key.toLowerCase()==='s'){event.preventDefault();savePatch();return;}
     if(command&&event.key.toLowerCase()==='o'){event.preventDefault();refs.fileInput.click();return;}
     if(form)return;
-    if(event.code==='Space'){event.preventDefault();togglePlay();}
+    if(event.code==='Space'){if(event.target.closest('button,a,[role="button"]'))return;event.preventDefault();togglePlay();}
     else if(command&&event.key.toLowerCase()==='z'){event.preventDefault();event.shiftKey?redo():undo();}
     else if(command&&event.key.toLowerCase()==='y'){event.preventDefault();redo();}
     else if(command&&event.key.toLowerCase()==='d'){event.preventDefault();duplicateSelection();}
@@ -501,7 +506,7 @@ function clearPlayheads(){lastPlayhead=-1;for(const cell of refs.inspector.query
 function updatePlayhead(beat){
   const grid=refs.inspector.querySelector('.step-grid');if(!grid)return;
   const sequence=patch.nodes.find(node=>node.id===grid.dataset.node),connection=patch.connections.find(c=>c.to.node===sequence?.id&&c.to.port==='clock'),clock=patch.nodes.find(node=>node.id===connection?.from.node);
-  if(clock?.type!=='clock'||sequence.params.direction==='random')return;
+  if(clock?.type!=='clock'||sequence.params.direction==='random'||clock.params.swing>0||state.tempoEdited)return;
   const length=sequence.params.pattern.length,index=Math.floor(Math.max(0,beat-(clock.params.phase||0))*clock.params.division);
   let step=index%length;if(sequence.params.direction==='reverse')step=length-1-step;else if(sequence.params.direction==='pendulum'){const pos=index%Math.max(1,2*length-2);step=pos<length?pos:2*length-2-pos;}
   if(lastPlayhead===step)return;lastPlayhead=step;for(const cell of grid.children)cell.classList.toggle('playhead',Number(cell.dataset.step)===step);

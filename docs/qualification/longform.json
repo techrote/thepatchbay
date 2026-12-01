@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T00:48:13.215Z",
+  "generated": "2026-12-01T01:09:30.568Z",
   "environment": {
     "node": "v24.22.3",
     "platform": "linux",
@@ -9,7 +9,64 @@
     "engine": "0.1.0",
     "note": "Hosted CPU measurements; not owner hardware or audio-device latency."
   },
-  "scope": "Three 90-second autonomous compositions, each re-rendered in full for exact float PCM equality. No listening or physical claims.",
+  "source": {
+    "sha256": "4a3170faea65910af1bcd4f4be5ea0511db68cf6850495427ecb2e3ce292e3ca",
+    "files": [
+      {
+        "path": "src/audio/dsp.js",
+        "sha256": "f4f2eb5d5dc43af5f793e21c8fb7eec0e56d5a2250d0f8d8dfe51b6cf831e1b9"
+      },
+      {
+        "path": "src/composition/harmony.js",
+        "sha256": "80f7a8e6265defc383d417b1dfdc535a3b6f94b7e574ca8e14c1f3ec1058fcb7"
+      },
+      {
+        "path": "src/composition/nodes.js",
+        "sha256": "c5baf3591bdbd244f0ab69c0af1897d65151daf963bff61dbae283ca0df61edd"
+      },
+      {
+        "path": "src/engine/analysis.js",
+        "sha256": "49a7ab36080aad9e68471e0aae82d8b5d18864fa7da4004e5b56e9a2a8835d49"
+      },
+      {
+        "path": "src/engine/math.js",
+        "sha256": "1acd55833a84795ede8f8ccf2c5fdbf7ff9a7b92d74358d2e3f74a1ce1bcaeeb"
+      },
+      {
+        "path": "src/engine/patch.js",
+        "sha256": "236e7fb1188d5dff05affe6c3923c26442be8f80b630895543c354836a127bc4"
+      },
+      {
+        "path": "src/engine/registry.js",
+        "sha256": "f7bcb0f8a8151478b51d4a9e5ef48b150810a8894fedcaa476bd32db3f94a921"
+      },
+      {
+        "path": "src/engine/render.js",
+        "sha256": "ab162e40c92e3d5936725ed0ff2206d414f8be9d3a229dc58692067a452c14c6"
+      },
+      {
+        "path": "src/engine/runtime.js",
+        "sha256": "12e78f6d996ea0f4c98089d2179e9ca9389222a1fcd408dcaaca27ef1c753634"
+      },
+      {
+        "path": "src/engine/wav.js",
+        "sha256": "69918dedd4d266ffaef4ffd95804d1da04cb10deaac6e707632bcef5b6e59c2d"
+      },
+      {
+        "path": "src/factory/builders.js",
+        "sha256": "384713bbef7a2d7a8a6f17d3b266b146176105a134b63a58ff73097fe64a954a"
+      },
+      {
+        "path": "src/factory/index.js",
+        "sha256": "c4ae92dd23c881206fd25c793a5f3858db361b99b8164e08be4433dc03dcfde2"
+      },
+      {
+        "path": "src/factory/population.js",
+        "sha256": "7b0f21b8631412199361c7ae3e8073d6e7873f7b28119b8ed86e5c1658eef210"
+      }
+    ]
+  },
+  "scope": "Three 90-second autonomous patches, each reproduced in full. Technical evidence; no listening or physical claims.",
   "results": [
     {
       "id": "tidal-garden",
@@ -89,7 +146,7 @@
         "right": "da327b10ddd51a69a6878c0949c19e46fae605f1a3ef21865813a787fcf83990",
         "wav": "0fbb22a4725b585cec266aa096775e1f539c014687878c0fa9b2b2956d0cf016"
       },
-      "elapsedMs": 15197.265139
+      "elapsedMs": 6058.949957
     },
     {
       "id": "night-transit",
@@ -169,7 +226,7 @@
         "right": "5baa0b79e67c7811355dc1674487e11b27282c1aca741482be6894162abd6843",
         "wav": "811277c7a68dcd8b67f9110693b253b44f47e255b80e29acbeba22409c68a12f"
       },
-      "elapsedMs": 13865.534794000001
+      "elapsedMs": 8444.717177999999
     },
     {
       "id": "still-current",
@@ -249,7 +306,8 @@
         "right": "5802013fc6fb33bd3f32b41e47cd515a1383ee5eb29cf61f7afe772a05a4c5c1",
         "wav": "b16ac2ebacfc9f395b287147431cb917422eb5e3c951150f443bb5146dc7b6e0"
       },
-      "elapsedMs": 24833.046694999997
+      "elapsedMs": 12813.943219
     }
-  ]
+  ],
+  "pass": true
 }

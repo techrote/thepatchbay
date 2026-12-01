@@ -74,6 +74,15 @@ test('tempo changes retain continuous musical phase', () => {
   assert.equal(events.find(e => e.index === 5).frame, 4096 + Math.round((1.25 - 1.024) * 8000 * 60 / 90));
 });
 
+test('sequencer plays every entry of a full schema-length motif before repeating', () => {
+  const pattern = Array(256).fill(0); pattern[128] = 2; pattern[255] = 4;
+  const notes = generated('sequencer', 123, { pattern, root: 60, scale: 'major' }, 257);
+  assert.equal(notes.length, 257);
+  assert.equal(notes[128], 64);
+  assert.equal(notes[255], 67);
+  assert.equal(notes[256], 60);
+});
+
 test('ratchets survive block boundaries, retain durations and remain ordered', () => {
   const r = rig('sequencer', { pattern: [0], root: 60, ratchet: 4, probability: 1, gate: 0.8 }), result = [];
   for (let frame = 0; frame < 1024; frame += 128) {

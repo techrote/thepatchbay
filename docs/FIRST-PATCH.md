@@ -41,7 +41,7 @@ Select the Step sequencer and set eight steps to:
 
 These numbers are scale degrees relative to Root; they are not MIDI note numbers. In the minor scale at Root 48, degree 0 is MIDI 48, degree 2 is MIDI 51, and degree 4 is MIDI 55. Leave a step input empty for a rest. The `null` in JSON means the same thing.
 
-Press **Play**, or **Space** while focus is outside a text field. You should hear a repeating phrase. Clock Division 4 produces four steps per beat: eight steps last two quarter-note beats. Try a seven-step pattern to make it travel across the four-beat bar. Increase Gate for overlap or lower it for separation. Open the filter to reveal more harmonics.
+Press **Play**, or **Space** while focus is outside an interactive control. You should hear a repeating phrase. Clock Division 4 produces four steps per beat: eight steps last two quarter-note beats. Try a seven-step pattern to make it travel across the four-beat bar. Increase Gate for overlap or lower it for separation. Open the filter to reveal more harmonics.
 
 ## Add modulation
 

@@ -87,7 +87,7 @@ export function createCompositionNode(type, initial, env) {
     let index = 0; const held = { value: initial.root ?? 48 }, pending = makePending();
     return { process(input, output, p, ctx) {
       pending.drain(output.out, ctx); const pattern = Array.isArray(p.pattern) && p.pattern.length ? p.pattern : [0];
-      const size = Math.min(pattern.length, 128), ratchet = Math.round(param(p, 'ratchet'));
+      const size = Math.min(pattern.length, 256), ratchet = Math.round(param(p, 'ratchet'));
       for (const tick of input.clock || []) {
         let step;
         if (p.direction === 'random') step = Math.floor(random() * size);

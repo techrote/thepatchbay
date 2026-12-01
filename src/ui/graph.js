@@ -33,12 +33,17 @@ export class GraphEditor {
     });
     document.addEventListener('pointermove', event => this.pointerMove(event));
     document.addEventListener('pointerup', event => this.pointerUp(event));
-    document.addEventListener('pointercancel', () => {this.drag = null; this.cancelConnection(); this.marquee.hidden = true;});
+    document.addEventListener('pointercancel', () => {
+      if(this.drag?.type==='nodes'&&this.drag.moved)this.callbacks.onMoveEnd?.();
+      if(this.drag?.type==='pan')this.callbacks.onView?.({...this.view});
+      this.drag=null;this.cancelConnection();this.marquee.hidden=true;this.container.classList.remove('panning');
+    });
     new ResizeObserver(() => { this.drawCables(); }).observe(container);
     this.applyView();
   }
 
   setPatch(patch, selection = this.selection, selectedCable = null, {restoreView = false} = {}) {
+    this.cancelConnection();
     this.patch = patch;
     this.selection = new Set(selection);
     this.selectedCable = selectedCable;
@@ -60,7 +65,7 @@ export class GraphEditor {
       if (event.target.closest('input,button,select,textarea,.port')) return;
       if (event.button !== 0) return;
       event.stopPropagation();
-      if (this.draft) { this.cancelConnection(); return; }
+      if (this.draft) { const draft={...this.draft}; this.select(new Set([node.id])); this.beginConnection(draft); return; }
       let next = new Set(this.selection);
       if (event.shiftKey) { if (next.has(node.id)) next.delete(node.id); else next.add(node.id); }
       else if (!next.has(node.id)) next = new Set([node.id]);
@@ -163,7 +168,7 @@ export class GraphEditor {
   pointerMove(event) {
     if(this.draft){
       this.draft.cursor=this.toWorld(event.clientX,event.clientY);
-      if(this.draft.start && Math.hypot(event.clientX-this.draft.start.x,event.clientY-this.draft.start.y)>5)this.draft.dragged=true;
+      if(event.buttons && this.draft.start && Math.hypot(event.clientX-this.draft.start.x,event.clientY-this.draft.start.y)>5)this.draft.dragged=true;
       this.drawDraft();
     }
     if(!this.drag)return;
@@ -191,7 +196,7 @@ export class GraphEditor {
 
   pointerUp(event) {
     if(this.draft){
-      const port=event.target.closest?.('.port');
+      const port=document.elementFromPoint(event.clientX,event.clientY)?.closest?.('.port')||event.target.closest?.('.port');
       if(port && port.dataset.direction!==this.draft.direction){this.finishConnection(port.dataset);}
       else if(this.draft.dragged)this.cancelConnection();
     }
@@ -258,7 +263,7 @@ export class GraphEditor {
       const domain=definition.outputs[cable.from.port],d=this.path(from,to);
       const focused=this.selection.has(cable.from.node)||this.selection.has(cable.to.node)||cable.id===this.selectedCable;
       const path=svgElement('path',{d,fill:'none',stroke:DOMAIN_COLORS[domain]||'#aaa',class:`cable ${focused?'focused':''} ${this.selection.size&&!focused?'dimmed':''} ${cable.to.port.startsWith('$')?'modulated':''}`, 'data-cable-id':cable.id});
-      const hit=svgElement('path',{d,fill:'none',stroke:'transparent','stroke-width':14,class:'cable-hit'});
+      const hit=svgElement('path',{d,fill:'none',stroke:'transparent','stroke-width':14,class:'cable-hit','data-cable-id':cable.id});
       hit.addEventListener('pointerdown',event=>{event.preventDefault();event.stopPropagation();this.select(new Set(),cable.id);});
       const title=svgElement('title');title.textContent=`${cable.from.node}.${cable.from.port} → ${cable.to.node}.${cable.to.port}`;hit.append(title);
       elements.push(path,hit);

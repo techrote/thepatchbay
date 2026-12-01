@@ -36,7 +36,7 @@ Ratchets and strums schedule absolute sample frames in bounded pending queues. N
 
 The `pattern` parameter contains scale degrees. `[0,2,4,null,7,4,2,1]` plays a tonic–third–fifth shape, a rest, then a higher continuation. Intervals come from the selected scale. Negative degrees are valid; `null` is a rest. Pattern length sets the repeating meter. Directions are forward, reverse, pendulum and seeded random. Pendulum avoids duplicate endpoints. The `pitch` output holds the most recent played note.
 
-The editor provides a step grid; saved patch JSON exposes the same pattern array. Event routes connect to voice `notes` inputs. Continuous `pitch` uses MIDI-note units; direct frequency parameters use Hz.
+The editor provides a step grid; saved patch JSON exposes the same pattern array. The schema and engine support up to 256 entries, and every imported entry participates in playback. The editor's add-step control builds sequences up to 64 entries; larger imported arrays remain visible and editable. Event routes connect to voice `notes` inputs. Continuous `pitch` uses MIDI-note units; direct frequency parameters use Hz.
 
 The Arpeggiator captures notes sharing an onset as one chord. Feed unstrummed Chord garden events into it; a strummed stream is captured one onset at a time. Its Root parameter controls the starting minor triad until an incoming chord replaces that fallback.
 
